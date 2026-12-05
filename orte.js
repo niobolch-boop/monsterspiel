@@ -983,5 +983,113 @@ window.ORTE=[
   "icon": "🌺",
   "lat": 49.013926,
   "lon": 8.399556
+ },
+ {
+  "name": "Cafeteria am Adenauerring",
+  "icon": "🛒",
+  "lat": 49.01159,
+  "lon": 8.41721
+ },
+ {
+  "name": "Forum",
+  "icon": "🌳",
+  "lat": 49.01177,
+  "lon": 8.41553
+ },
+ {
+  "name": "Ehrenhof",
+  "icon": "🏛️",
+  "lat": 49.00968,
+  "lon": 8.41244
+ },
+ {
+  "name": "Physik-Hochhaus",
+  "icon": "🔭",
+  "lat": 49.01295,
+  "lon": 8.4111
+ },
+ {
+  "name": "Gerthsen-Hörsaal",
+  "icon": "🎓",
+  "lat": 49.01243,
+  "lon": 8.41153
+ },
+ {
+  "name": "Fasanenschlösschen",
+  "icon": "🏰",
+  "lat": 49.01342,
+  "lon": 8.41284
+ },
+ {
+  "name": "Chinesisches Teehäuschen",
+  "icon": "🍵",
+  "lat": 49.01381,
+  "lon": 8.41273
+ },
+ {
+  "name": "Chemie-Turm",
+  "icon": "⚗️",
+  "lat": 49.01242,
+  "lon": 8.41423
+ },
+ {
+  "name": "Haber-Bosch-Denkmal",
+  "icon": "🗿",
+  "lat": 49.01132,
+  "lon": 8.41304
+ },
+ {
+  "name": "Hochspannungslabor",
+  "icon": "⚡",
+  "lat": 49.01205,
+  "lon": 8.41232
+ },
+ {
+  "name": "Windkanalhalle",
+  "icon": "🌬️",
+  "lat": 49.01053,
+  "lon": 8.41699
+ },
+ {
+  "name": "Informatikbau",
+  "icon": "💻",
+  "lat": 49.01402,
+  "lon": 8.41968
+ },
+ {
+  "name": "Botanischer Garten des KIT",
+  "icon": "🌺",
+  "lat": 49.01286,
+  "lon": 8.41902
+ },
+ {
+  "name": "AKK-Biergarten",
+  "icon": "🍽️",
+  "lat": 49.01111,
+  "lon": 8.41539
+ },
+ {
+  "name": "Kollegiengebäude Mathematik",
+  "icon": "➗",
+  "lat": 49.01105,
+  "lon": 8.40912
+ },
+ {
+  "name": "Ökologischer Lerngarten",
+  "icon": "🌱",
+  "lat": 49.01442,
+  "lon": 8.41898
+ },
+ {
+  "name": "Flussbaulabor",
+  "icon": "🌊",
+  "lat": 49.01068,
+  "lon": 8.41561
+ },
+ {
+  "name": "Fasanengarten",
+  "icon": "🌳",
+  "lat": 49.01467,
+  "lon": 8.4119
  }
 ];

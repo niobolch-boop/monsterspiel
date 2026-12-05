@@ -348,9 +348,17 @@ const REGIONEN = [
   { name: "Schlossviertel", kasten: { sued: 49.0045 + 552 / 110540, nord: 49.016, west: 8.395, ost: 8.407 }, start: [49.0112, 8.4010], laden: "Aldi Süd", starter: [], besuch: true,
     extraGras: 0.3,
     bild: "🏰", text: "Botanischer Garten, Najadenwäldchen, Schlossplatz und das Karlsruher Schloss" },
+  // Gebiet 7: die Uni (KIT Campus Süd) östlich vom Schloss – geht erst auf, wenn du das Geheimnis im Schloss gelöst hast
+  { name: "KIT-Campus", kasten: { sued: 49.0045 + 552 / 110540, nord: 49.016, west: 8.407, ost: 8.4205 }, start: [49.0118, 8.4155], laden: "Cafeteria am Adenauerring", starter: [], besuch: true,
+    nachSchloss: true, extraGras: 0.35, im: "auf dem KIT-Campus",
+    bild: "🎓", text: "Die Uni: Hörsäle, Labore, die Mensa, das Forum und der Fasanengarten" },
 ];
 const SCHRITTE_PRO_GEBIET = 5000; // für jedes neue Gebiet brauchst du 5000 Schritte mehr (1. neues Gebiet: 5000, 2.: 10000 …)
 const gebietFrei = (r) => stand.gebiete.includes(r);
+const imGebiet = (r) => REGIONEN[r].im || `in der ${REGIONEN[r].name}`; // „in der Zoostadt“, aber „auf dem KIT-Campus“
+const schlossGeschafft = () => stand.dex.includes(247) || stand.dex.includes(248); // Glubschy gefangen = Geheimnis im Schloss gelöst
+const gebietZu = (r) => r >= 0 && REGIONEN[r].nachSchloss && !schlossGeschafft(); // das KIT öffnet erst danach
+const GEBIET_ZU_TEXT = "🎓 Das KIT ist noch geschlossen – erst musst du das Geheimnis im Schloss lösen!";
 const schritteFuerNeuesGebiet = () => SCHRITTE_PRO_GEBIET * Math.max(1, stand.gebiete.length); // 5000, 10000, 15000 …
 function gebietBetreten(r) { // neues Gebiet freischalten
   if (r < 0 || gebietFrei(r)) return;
@@ -930,6 +938,31 @@ const MONSTER = [
     lernt: [[40, A("Goldsturzflug", "Flug", 22, 0.85)]] },
   { id: 262, name: "Drachno",         emoji: "🐉", typ: "Drache",  leben: 80, selten: 0,  region: 1, legendaer: true, nurEigene: true, riesig: true,
     attacken: [A("Goldener Drachenzorn", "Drache", 26, 0.85)] }, // lernt es bei der Entwicklung auf Stufe 45
+  // --- KIT-Campus (Gebiet 7): Monster aus Laboren, Hörsälen und Werkstätten der Uni
+  { id: 263, name: "Schaltkreisel",   emoji: "🔌", typ: "Elektro", leben: 18, selten: 18, region: 6, strasse: true, wird: { id: 264, stufe: 30 },
+    attacken: [A("Kurzschluss", "Elektro", 5), A("Funkenkreisel", "Elektro", 7, 0.9)] },
+  { id: 264, name: "Platinator",      emoji: "🤖", typ: "Elektro", leben: 42, selten: 0,  region: 6,
+    attacken: [A("Platinenblitz", "Elektro", 12, 0.9), A("Lötstrahl", "Feuer", 11, 0.85)] },
+  { id: 265, name: "Laserling",       emoji: "🔴", typ: "Licht",   leben: 17, selten: 16, region: 6, zeit: "nacht", wird: { id: 266, stufe: 30 },
+    attacken: [A("Laserpunkt", "Licht", 5), A("Prismenstrahl", "Licht", 7, 0.9)] },
+  { id: 266, name: "Photonix",        emoji: "🌈", typ: "Licht",   leben: 41, selten: 0,  region: 6,
+    attacken: [A("Photonensturm", "Licht", 13, 0.85), A("Spiegellaser", "Psycho", 11, 0.9)] },
+  { id: 267, name: "Formelfuchs",     emoji: "🦊", typ: "Psycho",  leben: 18, selten: 16, region: 6, zeit: "tag", strasse: true, wird: { id: 268, stufe: 32 },
+    attacken: [A("Kopfrechnen", "Psycho", 5), A("Formelwurf", "Psycho", 7, 0.9)] },
+  { id: 268, name: "Rechenmeister",   emoji: "🦉", typ: "Psycho",  leben: 43, selten: 0,  region: 6,
+    attacken: [A("Gleichungsschlag", "Psycho", 12, 0.9), A("Unendlichkeitsformel", "Psycho", 14, 0.8)] },
+  { id: 269, name: "Reagenzling",     emoji: "🧪", typ: "Gift",    leben: 17, selten: 16, region: 6, wird: { id: 270, stufe: 30 },
+    attacken: [A("Blubberblase", "Gift", 5), A("Säurespritzer", "Gift", 7, 0.9)] },
+  { id: 270, name: "Laborschleim",    emoji: "🟢", typ: "Gift",    leben: 44, selten: 0,  region: 6,
+    attacken: [A("Laborexplosion", "Gift", 13, 0.85), A("Schleimflut", "Wasser", 11, 0.9)] },
+  { id: 271, name: "Robobolt",        emoji: "🤖", typ: "Stahl",   leben: 19, selten: 14, region: 6, strasse: true, wird: { id: 272, stufe: 26 },
+    attacken: [A("Schraubenschlag", "Stahl", 5), A("Akkustoß", "Elektro", 7, 0.9)] },
+  { id: 272, name: "Mechatron",       emoji: "🦾", typ: "Stahl",   leben: 40, selten: 0,  region: 6, wird: { id: 273, stufe: 42 },
+    attacken: [A("Greifarm", "Stahl", 11, 0.9), A("Servohammer", "Stahl", 12, 0.85)] },
+  { id: 273, name: "Supercomputron",  emoji: "🖥️", typ: "Stahl",   leben: 78, selten: 0,  region: 6, riesig: true,
+    attacken: [A("Datenflut", "Psycho", 14, 0.85), A("Superrechner-Hammer", "Stahl", 14, 0.85)] },
+  { id: 274, name: "Atomino",         emoji: "⚛️", typ: "Elektro", leben: 34, selten: 3,  region: 6,
+    attacken: [A("Elektronenwirbel", "Elektro", 9), A("Kernspaltung", "Elektro", 12, 0.85)] },
 ];
 for (const m of MONSTER) m.region ??= 0;
 
@@ -973,8 +1006,12 @@ const BEKANNTE_HAEUSER = [
   { name: "Kiosk Galerie",             art: "kiosk",      lat: 49.00926, lon: 8.39518 },
   { name: "Kinderglück",               art: "kiosk",      lat: 49.00901, lon: 8.39714 },
   { name: "Badische Backstub'",        art: "baeckerei",  lat: 49.00792, lon: 8.39508 },
+  // KIT-Campus
+  { name: "KIT-Bibliothek",            art: "bibliothek", lat: 49.01115, lon: 8.41654 },
+  { name: "Hörsaalgebäude am Forum - Audimax", art: "schule", lat: 49.01275, lon: 8.41561, schwer: true, schild: "Audimax" },
+  { name: "Mensa am Adenauerring",     art: "mensa",      lat: 49.01196, lon: 8.41641 },
 ];
-const HAUS_SYMBOL = { schule: "🏫", fahrschule: "🚲", konzert: "🎵", theater: "🎭", kino: "🎬", hotel: "🏨", markt: "🛒", apotheke: "💊", kiosk: "🗞️", baeckerei: "🥐", museum: "🦕", bibliothek: "📚" };
+const HAUS_SYMBOL = { schule: "🏫", fahrschule: "🚲", konzert: "🎵", theater: "🎭", kino: "🎬", hotel: "🏨", markt: "🛒", apotheke: "💊", kiosk: "🗞️", baeckerei: "🥐", museum: "🦕", bibliothek: "📚", mensa: "🍽️" };
 // Was es in welchem Laden gibt (Supermärkte haben alles)
 const SORTIMENT = {
   apotheke:  ["traenke", "supertraenke", "vollheiler", "beleber"],
@@ -982,7 +1019,7 @@ const SORTIMENT = {
   baeckerei: ["bonbons", "kraftriegel", "traenke"],
 };
 const HAUS_FARBE = { schule: "#1565c0", fahrschule: "#2e7d32", konzert: "#6a1b9a", theater: "#b71c1c", kino: "#212121", hotel: "#00897b", markt: "#f9a825",
-  apotheke: "#43a047", kiosk: "#ef6c00", baeckerei: "#8d6e63", museum: "#5d4037", bibliothek: "#283593" };
+  apotheke: "#43a047", kiosk: "#ef6c00", baeckerei: "#8d6e63", museum: "#5d4037", bibliothek: "#283593", mensa: "#e65100" };
 
 // Die Gehege im Zoo: Monster mit "gehege" kommen NUR dort vor
 const GEHEGE = {
@@ -1276,6 +1313,31 @@ const NPCS = [
     text: "Im Schlossgarten summen meine Bienen. Und nachts leuchten hier die Glühpilze – tagsüber findest du keinen einzigen!" },
   { id: "opa_kurt", name: "Opa Kurt", region: 5, aussehen: L("#f5d0b5", "#eeeeee", "#5d4037", "#424242", "#3e2723"),
     text: "Im Sommer leuchten nachts bunte Filme auf der Schlossfassade, die Schlosslichtspiele. Die gibt es seit 2015. Ich war bei jeder Vorstellung!" },
+  // ===== Leute auf dem KIT-Campus (Gebiet 7, erst nach dem Schloss) =====
+  { id: "kit_prof_quantina", name: "Professorin Quantina", region: 6, aussehen: L("#f5d0b5", "#9e9e9e", "#ffffff", "#37474f", null, { langeHaare: true }),
+    team: [[274, 32], [266, 33], [268, 34]], preis: 400, vorher: "Ich forsche hier an winzigen Teilchen. Mal sehen, ob deine Monster meiner Theorie standhalten!", nachher: "Faszinierend – das Ergebnis widerspricht meiner Theorie. Ich muss neu rechnen!" },
+  { id: "kit_prof_ohm", name: "Professor Ohm", region: 6, aussehen: L("#e8b48a", "#eeeeee", "#ffffff", "#263238", null),
+    team: [[264, 33], [272, 33], [273, 35]], preis: 450, vorher: "Im Hochspannungslabor fliegen die Funken! Meine Roboter sind bereit.", nachher: "Widerstand ist zwecklos … gegen dich jedenfalls." },
+  { id: "kit_doktorand_ben", name: "Doktorand Ben", region: 6, aussehen: L("#f2c49b", "#5d4037", "#1565c0", "#37474f", null),
+    team: [[271, 28], [263, 29]], preis: 260, vorher: "Ich schreibe meine Doktorarbeit über Roboter-Monster. Du bist mein nächstes Experiment!", nachher: "Das kommt als Fehler in meine Doktorarbeit …" },
+  { id: "kit_studentin_lea", name: "Informatik-Studentin Lea", region: 6, aussehen: L("#d8a47f", "#212121", "#7e57c2", "#263238", null, { langeHaare: true }),
+    team: [[263, 28], [267, 29], [271, 29]], preis: 270, vorher: "Ich habe ein Programm geschrieben, das jeden Kampf gewinnt. Glaube ich.", nachher: "Da war wohl ein Bug in meinem Programm." },
+  { id: "kit_chemiker_kai", name: "Chemie-Student Kai", region: 6, aussehen: L("#f2c49b", "#ff8a65", "#ffffff", "#455a64", null),
+    team: [[269, 29], [270, 31]], preis: 280, vorher: "Vorsicht, meine Monster blubbern! Ich habe sie im Chemie-Turm gemischt.", nachher: "Puh, das ist mir um die Ohren geflogen." },
+  { id: "kit_physikerin_nora", name: "Physik-Studentin Nora", region: 6, aussehen: L("#f5d0b5", "#3e2723", "#ef5350", "#263238", null, { langeHaare: true }),
+    team: [[265, 29], [266, 31]], preis: 280, vorher: "Licht ist schneller als alles andere – auch als deine Monster!", nachher: "Da war ich wohl nicht schnell genug." },
+  { id: "kit_mathe_jakob", name: "Mathe-Student Jakob", region: 6, aussehen: L("#e8b48a", "#8d6e63", "#43a047", "#263238", null),
+    team: [[267, 30], [268, 32]], preis: 290, vorher: "Ich habe ausgerechnet: Meine Chance zu gewinnen ist 100 Prozent!", nachher: "Ich habe mich verrechnet. Ein Vorzeichenfehler!" },
+  { id: "kit_maschinenbauer_tim", name: "Maschinenbau-Student Tim", region: 6, aussehen: L("#c68642", "#212121", "#ff9800", "#37474f", "#fdd835"),
+    team: [[271, 30], [272, 31]], preis: 290, vorher: "Im Windkanal teste ich, wie schnell meine Roboter sind. Jetzt teste ich dich!", nachher: "Da muss ich wohl nochmal an die Werkbank." },
+  { id: "kit_hausmeister_rolf", name: "Hausmeister Rolf", region: 6, aussehen: L("#e8b48a", "#9e9e9e", "#1565c0", "#263238", "#455a64"),
+    text: "Nachts blinken im Rechenzentrum die Lämpchen – und manchmal laufen kleine Roboter durch die Gänge. Robobolts nennen die Studis die." },
+  { id: "kit_mensa_frieda", name: "Köchin Frieda", region: 6, aussehen: L("#f5d0b5", "#5d4037", "#ffffff", "#37474f", "#ffffff", { langeHaare: true }),
+    text: "In der Mensa am Adenauerring kannst du essen. Für 10 Münzen werden alle deine Monster satt und wieder fit!" },
+  { id: "kit_erstie_emil", name: "Erstsemester Emil", region: 6, aussehen: L("#f2c49b", "#fdd835", "#29b6f6", "#3949ab", null),
+    text: "Ich habe mich schon dreimal auf dem Campus verlaufen. Aber ich habe einen Laserling gesehen – die kommen nur nachts raus!" },
+  { id: "kit_bibliothekarin_sophie", name: "Bibliothekarin Sophie", region: 6, aussehen: L("#f5d0b5", "#6d4c41", "#8d6e63", "#4e342e", null, { langeHaare: true }),
+    text: "Die KIT-Bibliothek hat Tag und Nacht offen. Hier lernen die Studis – und die Formelfüchse lesen heimlich mit." },
 ];
 // Mitglieder der Donut-Gang: überall in der Stadt verteilt (erkennst du an der rosa Mütze).
 // Wenn du selbst in der Gang bist, werden sie deine Freunde und schenken dir etwas.
@@ -1474,7 +1536,7 @@ function speichere() {
 //    Die echte Karte wird in ein Raster aus Kacheln (je 2 x 2 Meter) zerlegt,
 //    wie in klassischen Monster-Rollenspielen.
 // =====================================================================
-const SUED = 48.9995, WEST = 8.3850, OST = 8.4070; // die Karte reicht jetzt bis zum Zoo im Osten
+const SUED = 48.9995, WEST = 8.3850, OST = 8.4205; // die Karte reicht jetzt bis zum KIT im Osten (vorher 8.4070)
 const NORD = 49.0045 + (552 + 600) / 110540; // 552 m nördlich der Südweststadt + 600 m (= 300 Kacheln) bis hinter das Schloss
 const METER_PRO_GRAD_X = 111320 * Math.cos(49.002 * Math.PI / 180);
 const METER_PRO_GRAD_Y = 110540;
@@ -1483,6 +1545,7 @@ const HOEHE  = Math.ceil((NORD - SUED) * METER_PRO_GRAD_Y);  // ca. 550 m
 const T = 2;                       // 1 Kachel = 2 Meter
 const KW = Math.floor(BREITE / T); // Kacheln in der Breite
 const KH = Math.floor(HOEHE / T);  // Kacheln in der Höhe
+const KW_ALT = Math.floor(Math.ceil((8.4070 - WEST) * METER_PRO_GRAD_X) / T); // so breit war die Karte vor dem KIT (für die alten Gebiete bleibt alles am selben Platz)
 // Jedes Gebiet als Kachel-Rechteck: x0 bis x1 (links/rechts), y0 bis y1 (oben/unten)
 const REGION_KASTEN = REGIONEN.map(({ kasten: k }) => ({
   x0: Math.max(0, Math.round((k.west - WEST) * METER_PRO_GRAD_X / T)), x1: Math.min(KW, Math.round((k.ost - WEST) * METER_PRO_GRAD_X / T)),
@@ -1498,7 +1561,7 @@ function regionBei(tx, ty) {
 }
 function gebietsRahmen(r) { // das Rechteck eines Gebiets, ohne den Kartenrand
   const k = REGION_KASTEN[r];
-  return { oben: Math.max(k.y0, RAND), unten: Math.min(k.y1, KH - RAND), links: Math.max(k.x0, RAND), rechts: Math.min(k.x1, KW - RAND) };
+  return { oben: Math.max(k.y0, RAND), unten: Math.min(k.y1, KH - RAND), links: Math.max(k.x0, RAND), rechts: Math.min(k.x1, KW - RAND, REGIONEN[r].kasten.ost <= 8.4070 ? KW_ALT - RAND : Infinity) };
 }
 const RAND = 3;                    // so viele Kacheln vom Kartenrand liegt die Grenze (dahinter: Wald)
 
@@ -1738,10 +1801,12 @@ function begehbar(tx, ty) {
 // Fundstationen an echten Orten. Liegt der Ort in einem Haus, kommt die Station auf den Weg davor.
 const STATIONEN = ORTE.map((ort) => {
   const m = zuMeter(ort.lat, ort.lon);
-  const mx = Math.floor(m.x / T), my = Math.floor(m.y / T);
+  const mx = Math.floor(m.x / T), my = Math.floor(m.y / T), gebiet = regionBei(mx, my);
   for (let r = 0; r < 15; r++)
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const a = artBei(mx + dx, my + dy);
+      const hier = regionBei(mx + dx, my + dy);
+      if (hier >= 0 && hier !== gebiet && REGIONEN[hier].nachSchloss) continue; // Stationen von außen rutschen nicht ins (anfangs gesperrte) KIT
       if (a === ART.STRASSE || a === ART.WEG || a === ART.WIESE)
         return { ...ort, tx: mx + dx, ty: my + dy, laden: REGIONEN.some(g => g.laden === ort.name) };
     }
@@ -1793,6 +1858,7 @@ const PROFESSOREN = [
   ["Professor Fächer", "Professorin Pyramide", "Professor Ettlinger"], // Innenstadt
   ["Professorin Palette", "Professor Staffelei", "Professorin Skizze"], // Akademieviertel
   ["Professor Farn", "Professorin Magnolie", "Professor Ginkgo"],     // Schlossviertel
+  ["Professorin Kelvin", "Professor Ampère", "Professorin Volta"],     // KIT-Campus
 ];
 const LABOR_PLAETZE = [[0.35, 0.5], [0.65, 0.2], [0.2, 0.8]]; // so weit links/oben im Gebiet (0 bis 1)
 const LABORE = [];
@@ -2224,11 +2290,12 @@ function bewege(dt) {
     if (von !== nach && nach >= 0) {
       if (von >= 0 && !gebietFrei(von)) stand.gebiete.push(von); // (alte Spielstände: wo du gerade bist, ist frei)
       if (sucheZuhause()) { zeigeMeldung(`🏠 Such dir zuerst ein Zuhause in der ${REGIONEN[stand.heimat].name}!`); return; }
+      if (gebietZu(nach)) { zeigeMeldung(GEBIET_ZU_TEXT); return; } // das KIT ist erst nach dem Schloss offen
       if (!gebietFrei(nach)) { // ein neues Gebiet: erst nach genug Schritten
         const fehlen = schritteFuerNeuesGebiet() - stand.schritte;
         if (fehlen > 0) { zeigeMeldung(`🚧 Für ein neues Gebiet brauchst du ${schritteFuerNeuesGebiet()} Schritte – dir fehlen noch ${fehlen}!`); return; }
         gebietBetreten(nach);
-      } else zeigeMeldung(`➡️ Willkommen in der ${REGIONEN[nach].name}!`);
+      } else zeigeMeldung(`➡️ Willkommen ${imGebiet(nach)}!`);
     }
     spieler.ziel = { tx: nx, ty: ny };
   }
@@ -2633,6 +2700,18 @@ RAEUME.museum = { name: "Museum", hinweis: "🦕 Sprich mit der Museumsführerin
     "#E.E.....E.E#",
     "#...........#",
     "#EE.......EE#",
+    "######D######",
+  ] };
+RAEUME.mensa = { name: "Mensa", hinweis: "🍽️ Sprich mit der Köchin an der Essensausgabe (Leertaste).",
+  person: L("#f5d0b5", "#5d4037", "#ffffff", "#37474f", "#ffffff", { langeHaare: true }),
+  farben: { wand: "#fff3e0", boden1: "#eceff1", boden2: "#e0e4e6", theke: "#e65100", thekeOben: "#ffccbc" },
+  plan: [ // B = Tische mit Bänken
+    "#############",
+    "#....N......#",
+    "#TTTTTTTTT..#",
+    "#...........#",
+    "#B.B.B.B.B.B#",
+    "#...........#",
     "######D######",
   ] };
 RAEUME.bibliothek = { name: "Bibliothek", hinweis: "📚 Sprich mit der Bibliothekarin an der Theke (Leertaste).",
@@ -3190,7 +3269,7 @@ function zeichne(zeit) {
     if (x < -kp * 4 || y < -kp * 2 || x > canvas.width + kp * 4 || y > canvas.height + kp) continue;
     zeichneHausEingang(x, y, haus.art);
     if (Math.abs(haus.tx - fx) <= 4 && Math.abs(haus.ty - fy) <= 4) {
-      const schild = HAUS_SYMBOL[haus.art] + " " + haus.name;
+      const schild = HAUS_SYMBOL[haus.art] + " " + (haus.schild || haus.name);
       ctx.font = "bold 14px system-ui"; ctx.textAlign = "center"; ctx.lineWidth = 4; ctx.strokeStyle = "white";
       ctx.strokeText(schild, x + kp / 2, y - kp * 0.65); ctx.fillStyle = HAUS_FARBE[haus.art]; ctx.fillText(schild, x + kp / 2, y - kp * 0.65);
     }
@@ -3621,7 +3700,7 @@ function holeAusDex(id) {
 // --- Straßenbahn fahren
 const FAHRPREIS = 5; // Münzen für eine Fahrkarte
 function fahrtGesperrt(von, nach) { // in ein neues Gebiet erst nach genug Schritten (wie beim Laufen)
-  return !gebietFrei(nach.region) && (stand.schritte < schritteFuerNeuesGebiet() || sucheZuhause());
+  return gebietZu(nach.region) || (!gebietFrei(nach.region) && (stand.schritte < schritteFuerNeuesGebiet() || sucheZuhause()));
 }
 function fahrtMinuten(von, nach) { return 2 + Math.round(Math.hypot(nach.tx - von.tx, nach.ty - von.ty) * T / 250); }
 function besucheHaltestelle(i) {
@@ -3660,7 +3739,7 @@ async function fahre(i, j) {
   gebietBetreten(nach.region);
   speichere(); aktualisiereHud();
   document.getElementById("fahrtText").innerHTML = `Nächster Halt: <b>${nach.name}</b>. Bitte aussteigen!`
-    + (nach.region !== von.region ? `<br>➡️ Willkommen in der ${REGIONEN[nach.region].name}!` : "");
+    + (nach.region !== von.region ? `<br>➡️ Willkommen ${imGebiet(nach.region)}!` : "");
   document.getElementById("fahrtKnopf").innerHTML = `<button onclick="schliesseFenster()">Aussteigen</button>`;
 }
 
@@ -3698,6 +3777,7 @@ function hausAktion(haus) {
   else if (haus.art === "theater") zeigeTheater(haus);
   else if (haus.art === "kino") zeigeKino(haus);
   else if (haus.art === "hotel") zeigeHotel(haus);
+  else if (haus.art === "mensa") zeigeMensa(haus);
   else zeigeLaden(undefined, SORTIMENT[haus.art] || null); // Läden: jeder hat sein eigenes Angebot
 }
 
@@ -3708,6 +3788,8 @@ const KARLSRUHE_FRAGEN = [
   ["In welchem Bundesland liegt Karlsruhe?", "Baden-Württemberg", ["Bayern", "Hessen", "Sachsen"], "Karlsruhe liegt in Baden-Württemberg."],
   ["Wie heißt der Zoo in Karlsruhe?", "Zoologischer Stadtgarten", ["Wilhelma", "Tierpark am Meer", "Bergzoo"], "Im Zoologischen Stadtgarten fahren auf dem See sogar Gondolettas."],
   ["Was fährt in Karlsruhe überall durch die Straßen?", "Straßenbahn", ["Seilbahn", "Schiff", "Rakete"], "Karlsruhe ist berühmt für seine Straßenbahnen."],
+  ["Wofür steht KIT?", "Karlsruher Institut für Technologie", ["Karlsruher Insel-Theater", "Kinder im Turm", "Kunst in Tüten"], "Das KIT ist die große Uni in Karlsruhe – gleich neben dem Schloss."],
+  ["Welcher berühmte Physiker hat am KIT die Radiowellen entdeckt?", "Heinrich Hertz", ["Albert Einstein", "Isaac Newton", "Marie Curie"], "Heinrich Hertz hat 1886 in Karlsruhe die elektromagnetischen Wellen nachgewiesen."],
 ];
 const VERKEHR_FRAGEN = [
   ["Bei welcher Ampelfarbe darfst du über die Straße gehen?", "Grün", ["Rot", "Gelb", "Blau"], "Bei Grün darfst du gehen, bei Rot musst du stehen bleiben."],
@@ -3807,7 +3889,7 @@ function zeigeBibliothek(haus) {
   if (!unbekannt.length) { oeffneFenster(`<div>${personBild()}</div><h2>📚 ${haus.name}</h2><p>„Du kennst schon alle wilden Monster – du könntest selbst ein Buch schreiben!“</p>${weiterKnopf}`); return; }
   stand.besuche[haus.name] = Date.now(); speichere();
   const m = zufallAus(unbekannt);
-  const wo = m.gehege ? (GEHEGE[m.gehege].ort || `im ${GEHEGE[m.gehege].name} im Zoo`) : `in der ${REGIONEN[m.region].name}`;
+  const wo = m.gehege ? (GEHEGE[m.gehege].ort || `im ${GEHEGE[m.gehege].name} im Zoo`) : `${imGebiet(m.region)}`;
   const wann = m.zeit === "nacht" ? ", aber nur nachts" : m.zeit === "tag" ? ", aber nur tagsüber" : "";
   oeffneFenster(`<h2>📖 „Das große Buch der Monster“</h2>
     <div class="leinwand"><div class="film-monster">${monsterBild(m.id, "gross")}</div></div>
@@ -3826,6 +3908,21 @@ function zeigeKonzert(haus) {
     <div class="noten">${"♪♫♩♬♪♫".split("").map((n, i) => `<span style="animation-delay:${i * 0.3}s">${n}</span>`).join("")}</div>
     <p>Die Musik ist wunderschön! Deine Monster lauschen ganz entspannt …</p>
     <p><b>💗 Alle deine Monster sind wieder fit!</b></p>${weiterKnopf}`);
+}
+// --- Mensa am KIT: ein Essen kostet ein paar Münzen und macht alle Monster wieder fit
+const MENSA_PREIS = 10;
+function zeigeMensa(haus) {
+  const essen = zufallAus(["Linie 1: Spätzle mit Soße", "Linie 2: Gemüse-Curry", "Linie 6: Pommes und Schnitzel", "Salatbuffet", "Pizza aus dem [pizza]werk", "Kaiserschmarrn"]);
+  oeffneFenster(`<div>${personBild()}</div><h2>🍽️ ${haus.name}</h2>
+    <p>„Hallo! Heute gibt es <b>${essen}</b>. Ein Essen für dich und deine Monster kostet ${MENSA_PREIS} Münzen.“</p>
+    <div class="aktionen"><button ${stand.muenzen >= MENSA_PREIS ? "" : "disabled"} onclick="esseInMensa('${essen.replace(/'/g, "")}')">🍽️ Essen (${MENSA_PREIS} 💰)</button><button onclick="schliesseFenster()">Nein danke</button></div>`);
+}
+function esseInMensa(essen) {
+  if (stand.muenzen < MENSA_PREIS) return;
+  stand.muenzen -= MENSA_PREIS;
+  for (const t of stand.team) t.lp = maxLeben(t);
+  speichere(); aktualisiereHud();
+  oeffneFenster(`<h2>😋 Lecker!</h2><p>Ihr esst ${essen}. Deine Monster schmatzen zufrieden.</p><p><b>💗 Alle deine Monster sind wieder fit!</b></p>${weiterKnopf}`);
 }
 // --- Theater: ein Stück ansehen, alle Monster lernen etwas (EP)
 function zeigeTheater(haus) {
@@ -3850,7 +3947,7 @@ function filmAnsehen(preis) {
   if (!unbekannt.length) { oeffneFenster(`<h2>🎬 Monster-Doku</h2><p>Du kennst schon alle wilden Monster – Respekt!</p>${weiterKnopf}`); return; }
   stand.muenzen -= preis; speichere(); aktualisiereHud();
   const m = zufallAus(unbekannt);
-  const wo = m.gehege ? (GEHEGE[m.gehege].ort || `im ${GEHEGE[m.gehege].name} im Zoo`) : `in der ${REGIONEN[m.region].name}`;
+  const wo = m.gehege ? (GEHEGE[m.gehege].ort || `im ${GEHEGE[m.gehege].name} im Zoo`) : `${imGebiet(m.region)}`;
   const wann = m.zeit === "nacht" ? " – aber nur nachts" : m.zeit === "tag" ? " – aber nur tagsüber" : "";
   oeffneFenster(`<h2>🎬 Monster-Doku</h2>
     <div class="leinwand"><div class="film-monster">${monsterBild(m.id, "gross")}</div></div>
@@ -4435,7 +4532,7 @@ function kampfUmgebung() {
   if (drinnen) return { boden: drinnen.art === "unterwasser" ? "unterwasser" : "innen", kulisse: drinnen.art };
   const { tx, ty } = spieler, a = artBei(tx, ty), r = regionBei(tx, ty), imGehege = gehegeKachel.has(ty * KW + tx);
   const boden = imGehege ? "gras" : a === ART.WASSER ? "wasser" : a === ART.STRASSE || a === ART.WEG ? "strasse" : "gras";
-  const kulisse = imGehege ? "zoo" : ["vorstadt", "stadt", "zoo", "stadt", "akademie", "schloss"][r] || "vorstadt";
+  const kulisse = imGehege ? "zoo" : ["vorstadt", "stadt", "zoo", "stadt", "akademie", "schloss", "akademie"][r] || "vorstadt";
   return { boden, kulisse };
 }
 // Farben für den Boden und die runden Plattformen unter den Monstern: [hell, dunkel]
@@ -6021,8 +6118,8 @@ function schlossAktion(ch) {
     } else if (karlsMonsterGefunden() && !s.fertig) {
       s.fertig = true; stand.muenzen += 500; stand.tasche.meisterkugeln += 1;
       schlossFenster(wer, raum.person, "„Du hast es geschafft! Das Monster aus Karls Traum ist aufgewacht – und es hat DICH ausgesucht! Seit über 300 Jahren hat das niemand geschafft. Ich schreibe deinen Namen in das Schloss-Buch. Hier, das ist für dich: 500 Münzen und ein Meisterkristall.“",
-        `<div>${monsterBild(247, "gross")}</div><p class="klein">🕊️ Mit <b>Zerstörflug</b> kann Glubschy dich durch die Luft tragen – drück <b>G</b> zum Abheben und Landen (Glubschy muss im Team sein).</p><p class="klein">✅ Geschichte geschafft: <b>Das Geheimnis von Karls Traum</b></p>`);
-    } else if (s.fertig) schlossFenster(wer, raum.person, "„Pass gut auf Karls Monster auf! Es wacht jetzt über die ganze Stadt – und über dich.“");
+        `<div>${monsterBild(247, "gross")}</div><p class="klein">🎓 Jetzt ist auch der <b>KIT-Campus</b> östlich vom Schloss offen – mit neuen Monstern aus den Uni-Laboren!</p><p class="klein">🕊️ Mit <b>Zerstörflug</b> kann Glubschy dich durch die Luft tragen – drück <b>G</b> zum Abheben und Landen (Glubschy muss im Team sein).</p><p class="klein">✅ Geschichte geschafft: <b>Das Geheimnis von Karls Traum</b></p>`);
+    } else if (s.fertig) schlossFenster(wer, raum.person, "„Pass gut auf Karls Monster auf! Es wacht jetzt über die ganze Stadt – und über dich. Übrigens: Östlich vom Schlossgarten liegt das KIT, die große Uni. Dort haben die Forscher ganz neue Monster entdeckt!“");
     else if (seitenZahl() < 3) schlossFenster(wer, raum.person, `„Du hast schon <b>${seitenZahl()} von 3</b> Tagebuchseiten. Such noch ${[1, 2, 3].filter(n => !s.seiten.includes(n)).map(n => KARL_SEITEN[n].wo).join(" und ")}!“`);
     else if (!schlossBaronWeg()) schlossFenster(wer, raum.person, "„Alle drei Seiten! Aber oh nein – im Thronsaal sitzt dieser Baron von Finster auf Karls Thron und hat die Treppe zum Turm abgesperrt! Er will das Monster für seine Schattenbande. Halt ihn auf!“");
     else schlossFenster(wer, raum.person, "„Der Weg zum Turm ist frei! Geh hinauf, lies dem Monster Karls Traum vor – und dann versuch, es zu fangen. Es ist sehr stark, also schwäch es zuerst!“");
@@ -6360,7 +6457,7 @@ function wechsleFliegen() {
   speichere();
 }
 // --- Teleport
-const darfInGebiet = (r) => gebietFrei(r); // Teleport nur in Gebiete, die du schon betreten hast
+const darfInGebiet = (r) => gebietFrei(r) && !gebietZu(r); // Teleport nur in Gebiete, die du schon betreten hast
 function teleportZiele() {
   const z = [], dazu = (gruppe, name, o) => o && z.push({ gruppe, name, tx: o.tx, ty: o.ty });
   dazu("🏠 Zuhause", "Dein Zuhause", ZUHAUSE);
