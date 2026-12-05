@@ -1010,6 +1010,52 @@ const MONSTER = [
     attacken: [A("Anziehung", "Stahl", 8), A("Magnetfeld", "Elektro", 11, 0.85)] },
   { id: 292, name: "Bitgeist",        emoji: "👾", typ: "Geist",   leben: 28, selten: 4,  region: 6, zeit: "nacht",
     attacken: [A("Datengeist", "Geist", 9), A("Absturz", "Psycho", 12, 0.85)] },
+  // --- Werkzeug-Monster aus den KIT-Werkstätten (gezeichnet vom Spieler): 7 Familien mit je 3 Stufen.
+  //     Alle 7 Endformen + der Werkzeugkasten ergeben in der Kombinier-Maschine den Werkzeugtitan.
+  { id: 293, name: "Gabelini",        emoji: "🔧", typ: "Stahl",   leben: 18, selten: 10, region: 6, wird: { id: 294, stufe: 30 },
+    attacken: [A("Maulschlag", "Stahl", 5), A("Gabelgriff", "Normal", 6, 0.9)] },
+  { id: 294, name: "Doppelschlüssler", emoji: "🔧", typ: "Stahl",  leben: 38, selten: 0,  region: 6, wird: { id: 295, stufe: 45 },
+    attacken: [A("Doppelzange", "Stahl", 10, 0.9), A("Schlüsseldreher", "Stahl", 11, 0.85)] },
+  { id: 295, name: "Kreuzschlüssor",  emoji: "✖️", typ: "Stahl",   leben: 64, selten: 0,  region: 6,
+    attacken: [A("Kreuzwirbel", "Stahl", 15, 0.85), A("Vierfachgriff", "Kampf", 14, 0.9)] },
+  { id: 296, name: "Geodreiecki",     emoji: "📐", typ: "Psycho",  leben: 17, selten: 10, region: 6, wird: { id: 297, stufe: 30 },
+    attacken: [A("Spitzwinkel", "Psycho", 5), A("Dreieckskante", "Stahl", 6, 0.9)] },
+  { id: 297, name: "Linealix",        emoji: "📏", typ: "Psycho",  leben: 37, selten: 0,  region: 6, wird: { id: 298, stufe: 45 },
+    attacken: [A("Linealhieb", "Normal", 10, 0.9), A("Messlatte", "Psycho", 11, 0.85)] },
+  { id: 298, name: "Wasserwaagon",    emoji: "🫧", typ: "Psycho",  leben: 62, selten: 0,  region: 6,
+    attacken: [A("Blasenblick", "Psycho", 15, 0.85), A("Wasserwaagenwelle", "Wasser", 14, 0.9)] },
+  { id: 299, name: "Nägelchen",       emoji: "📌", typ: "Stahl",   leben: 16, selten: 11, region: 6, wird: { id: 300, stufe: 30 },
+    attacken: [A("Nagelpiks", "Stahl", 5), A("Nageltreffer", "Normal", 6, 0.9)] },
+  { id: 300, name: "Schraubolino",    emoji: "🔩", typ: "Stahl",   leben: 36, selten: 0,  region: 6, wird: { id: 301, stufe: 45 },
+    attacken: [A("Gewindebohrung", "Stahl", 10, 0.9), A("Schraubenwirbel", "Stahl", 11, 0.85)] },
+  { id: 301, name: "Propellor",       emoji: "🌀", typ: "Flug",    leben: 60, selten: 0,  region: 6,
+    attacken: [A("Propellersturm", "Flug", 15, 0.85), A("Rotorschnitt", "Stahl", 14, 0.9)] },
+  { id: 302, name: "Hämmerchen",      emoji: "🔨", typ: "Kampf",   leben: 19, selten: 10, region: 6, wird: { id: 303, stufe: 30 },
+    attacken: [A("Hämmerchenhieb", "Kampf", 5), A("Nagelhammer", "Stahl", 6, 0.9)] },
+  { id: 303, name: "Dreherich",       emoji: "🪛", typ: "Kampf",   leben: 39, selten: 0,  region: 6, wird: { id: 304, stufe: 45 },
+    attacken: [A("Schraubendreh", "Kampf", 10, 0.9), A("Klingenstich", "Stahl", 11, 0.85)] },
+  { id: 304, name: "Bohrmax",         emoji: "🛠️", typ: "Kampf",   leben: 65, selten: 0,  region: 6,
+    attacken: [A("Bohrangriff", "Kampf", 15, 0.85), A("Turbobohrer", "Elektro", 14, 0.9)] },
+  { id: 305, name: "Kettensägling",   emoji: "🪚", typ: "Stahl",   leben: 18, selten: 8,  region: 6, wird: { id: 306, stufe: 30 },
+    attacken: [A("Kettenrasseln", "Stahl", 5), A("Sägezahn", "Stahl", 6, 0.9)] },
+  { id: 306, name: "Akkusurr",        emoji: "🔋", typ: "Elektro", leben: 38, selten: 0,  region: 6, wird: { id: 307, stufe: 45 },
+    attacken: [A("Akkusurren", "Elektro", 10, 0.9), A("Drehmoment", "Stahl", 11, 0.85)] },
+  { id: 307, name: "Kreissägor",      emoji: "⚙️", typ: "Stahl",   leben: 63, selten: 0,  region: 6,
+    attacken: [A("Kreissägenschnitt", "Stahl", 15, 0.85), A("Sägeblattwirbel", "Stahl", 14, 0.9)] },
+  { id: 308, name: "Kügelchen",       emoji: "⚪", typ: "Normal",  leben: 17, selten: 11, region: 6, wird: { id: 309, stufe: 30 },
+    attacken: [A("Kugelrollen", "Normal", 5), A("Abprallen", "Normal", 6, 0.9)] },
+  { id: 309, name: "Federling",       emoji: "🌀", typ: "Normal",  leben: 37, selten: 0,  region: 6, wird: { id: 310, stufe: 45 },
+    attacken: [A("Federsprung", "Normal", 10, 0.9), A("Spiralschuss", "Stahl", 11, 0.85)] },
+  { id: 310, name: "Ringolos",        emoji: "⭕", typ: "Normal",  leben: 66, selten: 0,  region: 6,
+    attacken: [A("Reifenwalze", "Normal", 15, 0.85), A("Ringwurf", "Stahl", 14, 0.9)] },
+  { id: 311, name: "Pinzetti",        emoji: "🥢", typ: "Stahl",   leben: 16, selten: 10, region: 6, wird: { id: 312, stufe: 30 },
+    attacken: [A("Pinzettenzwick", "Stahl", 5), A("Pinzettengriff", "Normal", 6, 0.9)] },
+  { id: 312, name: "Scherix",         emoji: "✂️", typ: "Stahl",   leben: 36, selten: 0,  region: 6, wird: { id: 313, stufe: 45 },
+    attacken: [A("Schnippschnapp", "Stahl", 10, 0.9), A("Scherenschnitt", "Stahl", 11, 0.85)] },
+  { id: 313, name: "Scherenkönig",    emoji: "✂️", typ: "Stahl",   leben: 62, selten: 0,  region: 6,
+    attacken: [A("Königsschnitt", "Stahl", 15, 0.85), A("Doppelklinge", "Kampf", 14, 0.9)] },
+  { id: 314, name: "Werkzeugtitan",   emoji: "🧰", typ: "Stahl",   leben: 96, selten: 0,  region: 6, legendaer: true, riesig: true, nurEigene: true,
+    attacken: [A("Werkzeugsturm", "Stahl", 24, 0.85), A("Titanhammer", "Kampf", 22, 0.9), A("Kreissägensturm", "Stahl", 26, 0.8)] },
 ];
 for (const m of MONSTER) m.region ??= 0;
 
@@ -1444,6 +1490,8 @@ NPCS.push(
   { id: "kitstory_computron", name: "Supercomputron", region: 6, lat: 49.01395, lon: 8.42025, kitStory: "computron", aussehen: L("#90a4ae", "#455a64", "#455a64", "#263238", null),
     text: "Der Rechner summt zufrieden. Hier stand einmal Supercomputron." },
 );
+// Die Kombinier-Maschine im Hochspannungslabor (ebenfalls ganz hinten)
+NPCS.push({ id: "kombi_maschine", name: "Kombinier-Maschine", region: 6, lat: 49.01205, lon: 8.41232, kombi: true, aussehen: L("#90a4ae", "#455a64", "#455a64", "#263238", null) });
 
 // Preise im Laden (in Münzen)
 // Alle Gegenstände (Items): Preis im Laden, was sie tun und wo man sie benutzen kann
@@ -1498,7 +1546,7 @@ const monsterMit = (id) => MONSTER.find(m => m.id === id);
 
 // Ein Monster in deinem Team (oder ein wildes) sieht so aus: { art: 1, lp: 24, stufe: 1, ep: 0 }
 const art = (t) => monsterMit(t.art);
-const maxLeben = (t) => art(t).leben + (t.stufe - 1) * 3;  // pro Stufe 3 Lebenspunkte mehr
+const maxLeben = (t) => art(t).leben + (t.stufe - 1) * 3 + (t.stark || 0) * 2; // kombinierte Monster haben mehr Leben  // pro Stufe 3 Lebenspunkte mehr
 const epFuerStufe = (stufe) => 5 + stufe * 4;                    // so viele EP braucht man zum Aufsteigen
 
 // =====================================================================
@@ -2405,7 +2453,8 @@ function bewege(dt) {
     if (pruefeTrainerBlick()) return; // hat dich ein Trainer gesehen?
     if (pruefeBande()) return;        // lauert die Schattenbande in der Nähe?
     if (pruefeStrassenKampf()) return; // Donut-Gang gegen Schattenbande!
-    if (pruefeNebenFund()) return;     // etwas für eine Nebengeschichte gefunden?
+    if (pruefeNebenFund()) return;
+    if (pruefeWerkzeugkasten()) return; // den Werkzeugkasten auf dem KIT-Campus gefunden?     // etwas für eine Nebengeschichte gefunden?
     if (brunnenBei(spieler.tx, spieler.ty) >= 0) { besucheBrunnen(brunnenBei(spieler.tx, spieler.ty)); return; } // Wunschbrunnen
     if (spieler.tx === ZUHAUSE.tx && spieler.ty === ZUHAUSE.ty) besucheZuhause();
     else if (heilBei(spieler.tx, spieler.ty) >= 0) betrete("heil", heilBei(spieler.tx, spieler.ty));
@@ -3258,6 +3307,11 @@ function zeichneNPCs(kx, ky, kp, zeit) {
     if (!npc.team && !(npc.schautBis > zeit)) // Leute ohne Kampf schauen sich ab und zu um
       npc.richtung = ["unten", "links", "unten", "rechts"][Math.floor(zeit / 2200 + npc.tx) % 4];
     if (npc.kitStory === "computron") { zeichneComputron(x, y, zeit); continue; }
+    if (npc.kombi) {
+      zeichneKombiMaschine(x, y, zeit);
+      if (Math.abs(npc.tx - spieler.tx) <= 5 && Math.abs(npc.ty - spieler.ty) <= 5) beschrifte("⚡ Kombinier-Maschine", x + kp / 2, y - 17 * ZOOM, "#4527a0");
+      continue;
+    }
     zeichnePerson(ctx, x, y, ZOOM, npc.aussehen, npc.richtung, 0);
     if (npc.ausrufBis > zeit) { // "!" über dem Kopf, wenn ein Trainer dich entdeckt
       const u = ZOOM;
@@ -3407,6 +3461,7 @@ function zeichne(zeit) {
   zeichneTechniken(kx, ky, kp, zeit, fx, fy);
   zeichneNeben(kx, ky, kp, zeit, fx, fy);
   zeichneKitStory(kx, ky, kp, zeit, fx, fy);
+  zeichneWerkzeugkasten(kx, ky, kp, zeit, fx, fy);
   zeichneSchlossTuer(kx, ky, kp, fx, fy);
   zeichneDrachennest(kx, ky, kp, zeit, fx, fy);
   zeichneSpieler(fx * kp - kx, fy * kp - ky);
@@ -4351,6 +4406,7 @@ function teamKnopf(t, i, klick, gesperrt = false) {
     <div class="monster-bild">${monsterBild(t.art)}</div>${aktiv ? "⭐ " : ""}${m.name}
     <div class="typ">Stufe ${t.stufe} · ❤️ ${t.lp}/${maxLeben(t)}</div>
     <div class="typ">EP ${t.ep}/${epFuerStufe(t.stufe)}</div>
+    ${t.stark ? `<div class="typ">✨ Kombiniert (+${t.stark})</div>` : ""}
     <div class="typ">⚔️ ${attackenVon(t).map(a => a.name).join(", ")}</div>
     <div class="typ">${naechsteAttacke(t) ? `Lernt ${naechsteAttacke(t)[1]} bei Stufe ${naechsteAttacke(t)[0]}` : ""}</div>
     <div class="typ">${entw}</div></button>`;
@@ -4438,6 +4494,7 @@ function redeMit(i) {
   const npc = NPCS[i];
   npc.richtung = richtungZu(npc, spieler);
   npc.schautBis = performance.now() + 4000;
+  if (npc.kombi) { zeigeKombi(); return; }             // die Kombinier-Maschine
   if (npc.kitStory) { kitGespraech(npc); return; }    // gehört zur KIT-Geschichte
   if (npc.id === "kit_prof_quantina" && kitQuantina(npc)) return;
   if (npc.team && !stand.besiegt[npc.id]) { trainerHerausforderung(npc); return; }
@@ -5284,7 +5341,7 @@ async function zug(angreifer, ziel, a, seite) {
   await spieleAttacke(a, seite); // jede Attacke hat ihre eigene Animation
   if (!trifft) { await ausweichen(zielSeite); await sage(`${wer} setzt <b>${a.name}</b> ein… Daneben!`, 900); return; }
   const w = wirkung(a.typ, art(ziel).typ);
-  const bonus = Math.floor((angreifer.stufe - 1) / 2); // höhere Stufe = mehr Schaden
+  const bonus = Math.floor((angreifer.stufe - 1) / 2) + Math.floor((angreifer.stark || 0) / 5); // höhere Stufe (und Kombinieren) = mehr Schaden
   const riegel = seite === "p" && kampf.kraft ? kampf.kraft : 1; // Kraftriegel macht deine Attacken stärker
   let schaden = Math.max(1, Math.round((a.kraft + bonus + Math.floor(Math.random() * 3)) * w * riegel));
   const sofort = a.sofortBis && ziel.stufe <= a.sofortBis; // z. B. Ultra-Lichtstrahl: bis Stufe 20 sofort besiegt
@@ -6706,6 +6763,173 @@ function kitFortschrittHtml() {
     : !computronGefangen() ? "Geh zum Informatikbau, gib den Neustart-Code ein und fang Supercomputron!"
     : "Erzähl Professorin Quantina, dass Supercomputron wieder ruhig ist!";
   return `<p>🔸 <b>${titel}</b><br><span class="klein">${schritt}</span></p>`;
+}
+
+// =====================================================================
+// 10g) DIE KOMBINIER-MASCHINE (KIT, Hochspannungslabor)
+//      Zwei Monster werden zu einem: Es sieht aus wie das erste, bekommt die stärkste Attacke vom zweiten
+//      und wird stärker. Das dauert ein bisschen. Mit allen 7 Werkzeug-Endformen und dem Werkzeugkasten
+//      baut die Maschine den Werkzeugtitan (Stufe 70).
+// =====================================================================
+const KOMBI_ZEIT = 3 * 60000, ULTRA_ZEIT = 5 * 60000; // Wartezeit in Millisekunden
+const KOMBI_PLUS = 5, KOMBI_MAX = 30;                 // so viel stärker wird ein Monster pro Kombination (höchstens 30)
+const WERKZEUG_ENDEN = [295, 298, 301, 304, 307, 310, 313];
+const WERKZEUGKASTEN_PLATZ = freierPlatzBei(49.01053, 8.41699); // bei der Windkanalhalle
+stand.kombi ??= null; // was gerade in der Maschine ist
+const kombiListe = () => [...stand.team.map((t, i) => ({ t, wo: "t" + i })), ...stand.lager.map((t, i) => ({ t, wo: "l" + i }))];
+const kombiMonster = (wo) => (wo[0] === "t" ? stand.team : stand.lager)[+wo.slice(1)];
+const hatWerkzeugEnde = (id) => [...stand.team, ...stand.lager].some(t => t.art === id);
+const ultraBereit = () => stand.werkzeugkasten && WERKZEUG_ENDEN.every(hatWerkzeugEnde);
+function kombiErgebnis(a, b) { // was kommt heraus? (verändert a und b nicht)
+  const neu = JSON.parse(JSON.stringify(a));
+  neu.stufe = Math.max(a.stufe, b.stufe); neu.ep = 0;
+  neu.stark = Math.min(KOMBI_MAX, (a.stark || 0) + KOMBI_PLUS + Math.floor((b.stark || 0) / 2));
+  neu.mit = [...(a.mit || []), b.art].slice(-4);
+  const eigene = [...(neu.attacken || standardAttacken(neu.art, neu.stufe))];
+  const fremd = attackenVon(b).filter(x => !eigene.includes(x.name)).sort((x, y) => y.kraft - x.kraft)[0];
+  if (fremd) {
+    if (eigene.length < 3) eigene.push(fremd.name);
+    else { // die schwächste eigene Attacke wird ersetzt
+      let schwach = 0;
+      eigene.forEach((n, i) => { if ((ATTACKEN[n]?.kraft ?? 0) < (ATTACKEN[eigene[schwach]]?.kraft ?? 0)) schwach = i; });
+      eigene[schwach] = fremd.name;
+    }
+  }
+  neu.attacken = eigene; neu.lp = maxLeben(neu);
+  return { neu, fremd };
+}
+function entferneMonster(liste) { // liste = [{wo}] – aus Team/Lager nehmen, Partner richtig halten
+  const partner = stand.team[stand.partner];
+  const weg = liste.map(x => x.wo).sort((p, q) => +q.slice(1) - +p.slice(1));
+  for (const wo of weg) (wo[0] === "t" ? stand.team : stand.lager).splice(+wo.slice(1), 1);
+  const i = stand.team.indexOf(partner);
+  stand.partner = i >= 0 ? i : Math.max(0, stand.team.findIndex(t => t.lp > 0));
+}
+const restZeit = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)} Min. ${s % 60} Sek.`; };
+function kombiKarte(t, klick, aus = false) {
+  return `<button ${aus ? "disabled" : ""} onclick="${klick}">${monsterBild(t.art)}<br>${art(t).name}
+    <div class="typ">Stufe ${t.stufe}${t.stark ? ` · ✨+${t.stark}` : ""}</div></button>`;
+}
+function zeigeKombi() {
+  const k = stand.kombi;
+  if (k) { // es läuft schon etwas
+    const rest = k.fertig - Date.now();
+    if (rest > 0) {
+      oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2><p>Die Maschine brummt und blitzt … <b>${k.ultra ? "Der Werkzeugtitan" : art(k.ergebnis).name}</b> wird gerade gebaut.</p>
+        <div>${monsterBild(k.ergebnis.art, "gross")}</div><p>⏳ Noch <b>${restZeit(rest)}</b>. Komm später wieder!</p>${weiterKnopf}`);
+      return;
+    }
+    oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2><p>🔔 Pling! Die Maschine ist fertig!</p><div>${monsterBild(k.ergebnis.art, "gross")}</div>
+      <div class="aktionen"><button onclick="kombiAbholen()">🎁 Abholen</button></div>`);
+    return;
+  }
+  const liste = kombiListe();
+  const ultra = ultraBereit() ? `<p>🧰 Du hast den <b>Werkzeugkasten</b> und alle 7 Werkzeug-Monster auf der letzten Stufe!</p>
+      <div class="aktionen"><button onclick="ultraFrage()">🧰 Werkzeugtitan bauen</button></div>`
+    : `<p class="klein">🧰 Werkzeugtitan: ${WERKZEUG_ENDEN.filter(hatWerkzeugEnde).length} von 7 Werkzeug-Endformen${stand.werkzeugkasten ? " · Werkzeugkasten ✔" : " · der Werkzeugkasten fehlt noch (bei der Windkanalhalle soll einer liegen …)"}</p>`;
+  oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2>
+    <p>Hier kannst du <b>zwei Monster zu einem</b> kombinieren. Das neue Monster sieht aus wie das <b>erste</b>, lernt die stärkste Attacke vom <b>zweiten</b> und wird stärker (✨ mehr Leben und mehr Schaden). Das zweite Monster ist danach weg. Die Maschine braucht <b>${KOMBI_ZEIT / 60000} Minuten</b>.</p>
+    ${ultra}
+    ${liste.length < 2 ? "<p>Du brauchst mindestens 2 Monster.</p>" : `<p><b>Welches Monster soll bleiben (Aussehen)?</b></p>
+    <div class="auswahl">${liste.map(x => kombiKarte(x.t, `kombiWahl('${x.wo}')`)).join("")}</div>`}
+    <div class="aktionen"><button onclick="schliesseFenster()">Zurück</button></div>`);
+}
+function kombiWahl(woA) {
+  const a = kombiMonster(woA);
+  const andere = kombiListe().filter(x => x.wo !== woA);
+  oeffneFenster(`<h2>⚡ ${art(a).name} kombinieren mit …</h2>
+    <p>Welches Monster gibt seine Kraft ab? <span class="klein">(Es ist danach weg.)</span></p>
+    <div class="auswahl">${andere.map(x => kombiKarte(x.t, `kombiVorschau('${woA}', '${x.wo}')`, x.wo[0] === "t" && woA[0] === "t" && stand.team.length <= 2)).join("")}</div>
+    <p class="klein">Ein Monster muss immer in deinem Team bleiben.</p>
+    <div class="aktionen"><button onclick="zeigeKombi()">Zurück</button></div>`);
+}
+function kombiVorschau(woA, woB) {
+  const a = kombiMonster(woA), b = kombiMonster(woB), { neu, fremd } = kombiErgebnis(a, b);
+  oeffneFenster(`<h2>⚡ Kombinieren?</h2>
+    <div>${monsterBild(a.art)} ➕ ${monsterBild(b.art)} ➡️ ${monsterBild(neu.art, "gross")}</div>
+    <p><b>${art(neu).name}</b> · Stufe ${neu.stufe} · ❤️ ${maxLeben(neu)} (vorher ${maxLeben(a)}) · ✨ +${neu.stark}</p>
+    <p>${fremd ? `Lernt <b>${fremd.name}</b> von ${art(b).name}.` : `${art(b).name} hat keine neue Attacke für ${art(a).name}.`}<br>⚔️ ${neu.attacken.join(", ")}</p>
+    <p class="klein">⏳ Dauert ${KOMBI_ZEIT / 60000} Minuten. ${art(b).name} ist danach weg.</p>
+    <div class="aktionen"><button onclick="kombiStart('${woA}', '${woB}')">⚡ Los!</button><button onclick="zeigeKombi()">Doch nicht</button></div>`);
+}
+function kombiStart(woA, woB) {
+  const a = kombiMonster(woA), b = kombiMonster(woB);
+  if (!a || !b || stand.kombi) return;
+  const inTeam = [woA, woB].filter(w => w[0] === "t").length;
+  if (stand.team.length - inTeam < 1) { zeigeMeldung("Ein Monster muss immer in deinem Team bleiben!"); return; }
+  const { neu } = kombiErgebnis(a, b);
+  entferneMonster([{ wo: woA }, { wo: woB }]);
+  stand.kombi = { ergebnis: neu, fertig: Date.now() + KOMBI_ZEIT };
+  speichere(); aktualisiereHud(); zeigeKombi();
+}
+function ultraFrage() {
+  oeffneFenster(`<h2>🧰 Werkzeugtitan bauen?</h2>
+    <div>${WERKZEUG_ENDEN.map(id => monsterBild(id)).join(" ")}</div><p>➡️</p><div>${monsterBild(314, "gross")}</div>
+    <p>Alle <b>7 Werkzeug-Monster</b> klettern in den Werkzeugkasten. Die Maschine schweißt sie zu einem riesigen <b>Werkzeugtitan</b> (Stufe 70) zusammen. Die 7 Monster sind danach weg. Das dauert <b>${ULTRA_ZEIT / 60000} Minuten</b>.</p>
+    <div class="aktionen"><button onclick="ultraStart()">🧰 Los!</button><button onclick="zeigeKombi()">Doch nicht</button></div>`);
+}
+function ultraStart() {
+  if (!ultraBereit() || stand.kombi) return;
+  const liste = WERKZEUG_ENDEN.map(id => { // lieber aus dem Lager nehmen, damit dein Team voll bleibt
+    const l = stand.lager.findIndex(t => t.art === id);
+    return { wo: l >= 0 ? "l" + l : "t" + stand.team.findIndex(t => t.art === id) };
+  });
+  if (stand.team.length - liste.filter(x => x.wo[0] === "t").length < 1) { zeigeMeldung("Ein Monster muss in deinem Team bleiben! Hol vorher noch ein anderes Monster ins Team."); return; }
+  entferneMonster(liste);
+  stand.werkzeugkasten = false; // der Kasten wird zum Brustpanzer
+  stand.kombi = { ultra: true, ergebnis: neuesMonster(314, 70), fertig: Date.now() + ULTRA_ZEIT };
+  speichere(); aktualisiereHud(); zeigeKombi();
+}
+function kombiAbholen() {
+  const k = stand.kombi;
+  if (!k || k.fertig > Date.now()) return;
+  const neu = k.ergebnis, insTeam = stand.team.length < TEAM_MAX;
+  (insTeam ? stand.team : stand.lager).push(neu);
+  if (!stand.dex.includes(neu.art)) stand.dex.push(neu.art);
+  stand.kombi = null; speichere(); aktualisiereHud();
+  oeffneFenster(`<h2>${k.ultra ? "🧰 Der Werkzeugtitan ist erwacht!" : "⚡ Fertig kombiniert!"}</h2><div>${monsterBild(neu.art, "gross")}</div>
+    <p><b>${art(neu).name}</b> (Stufe ${neu.stufe})${neu.stark ? ` · ✨ +${neu.stark}` : ""} ${insTeam ? "ist jetzt in deinem Team." : "ist im Lager, weil dein Team voll ist."}</p>${weiterKnopf}`);
+}
+// Der Werkzeugkasten: liegt bei der Windkanalhalle (nur einmal, bis man den Werkzeugtitan baut)
+const werkzeugkastenDa = () => !!WERKZEUGKASTEN_PLATZ && schlossGeschafft() && !stand.werkzeugkasten && !stand.dex.includes(314) && !stand.kombi?.ultra;
+function pruefeWerkzeugkasten() {
+  if (!werkzeugkastenDa() || spieler.tx !== WERKZEUGKASTEN_PLATZ.tx || spieler.ty !== WERKZEUGKASTEN_PLATZ.ty) return false;
+  stand.werkzeugkasten = true; speichere();
+  oeffneFenster(`<h2>🧰 Ein alter Werkzeugkasten!</h2><p>Hier liegt ein schwerer, roter Werkzeugkasten. Auf dem Deckel steht: <i>„Für die Kombinier-Maschine – nur für die 7 stärksten Werkzeuge.“</i></p>
+    <p class="klein">Bring alle 7 Werkzeug-Monster auf ihre letzte Stufe und geh damit zur ⚡ Kombinier-Maschine im Hochspannungslabor.</p>${weiterKnopf}`);
+  return true;
+}
+function zeichneKombiMaschine(x, y, zeit) { // großer Kasten mit zwei Glasröhren, Lämpchen und Blitzen
+  const u = ZOOM, k = stand.kombi, laeuft = k && k.fertig > Date.now(), fertig = k && !laeuft;
+  const R = (px, py, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x + px * u, y + py * u, w * u, h * u); };
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(x + 8 * u, y + 15 * u, 12 * u, 3 * u, 0, 0, Math.PI * 2); ctx.fill();
+  R(-5, -9, 26, 25, "#1d1d28"); R(-4, -8, 24, 23, "#607d8b"); R(-4, -8, 24, 2, "#90a4ae"); R(-4, 13, 24, 2, "#455a64");
+  for (const rx of [-2, 12]) { // zwei Röhren
+    R(rx, -6, 6, 12, "#1d1d28"); R(rx + 1, -5, 4, 10, laeuft ? (Math.floor(zeit / 120) % 2 ? "#b388ff" : "#e1bee7") : "#b3e5fc");
+    R(rx + 1, -5, 1, 10, "rgba(255,255,255,.6)");
+  }
+  R(6, -3, 4, 6, "#ffd54f"); R(7, -2, 2, 4, laeuft ? "#ff1744" : "#fff59d");                          // Blitz-Symbol in der Mitte
+  for (let i = 0; i < 4; i++) R(-2 + i * 5, 9, 2, 2, laeuft && Math.floor(zeit / 200 + i) % 2 ? "#76ff03" : "#33691e"); // Lämpchen
+  if (laeuft) { // Blitze und Fortschrittsbalken
+    if (Math.floor(zeit / 90) % 4 === 0) { ctx.strokeStyle = "#fff59d"; ctx.lineWidth = u; ctx.beginPath(); ctx.moveTo(x + 2 * u, y - 10 * u); ctx.lineTo(x + 6 * u, y - 14 * u); ctx.lineTo(x + 9 * u, y - 11 * u); ctx.lineTo(x + 13 * u, y - 16 * u); ctx.stroke(); }
+    const anteil = 1 - (k.fertig - Date.now()) / (k.ultra ? ULTRA_ZEIT : KOMBI_ZEIT);
+    R(-4, -14, 24, 3, "#1d1d28"); R(-3, -13, 22 * Math.max(0, Math.min(1, anteil)), 1, "#76ff03");
+  }
+  if (fertig) { // gelbes „!“: abholen
+    const hy = y - 12 * u - Math.abs(Math.sin(zeit / 300)) * 3 * u;
+    ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 4 * u, hy - 12 * u, 8 * u, 10 * u);
+    ctx.fillStyle = "#ffd54f"; ctx.fillRect(x + 5 * u, hy - 11 * u, 6 * u, 8 * u);
+    ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 7 * u, hy - 10 * u, 2 * u, 4 * u); ctx.fillRect(x + 7 * u, hy - 5 * u, 2 * u, u);
+  }
+}
+function zeichneWerkzeugkasten(kx, ky, kp, zeit, fx, fy) {
+  if (!werkzeugkastenDa()) return;
+  const u = ZOOM, x = WERKZEUGKASTEN_PLATZ.tx * kp - kx, y = WERKZEUGKASTEN_PLATZ.ty * kp - ky;
+  if (x < -kp || y < -kp || x > canvas.width + kp || y > canvas.height + kp) return;
+  const R = (px, py, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x + px * u, y + py * u, w * u, h * u); };
+  R(2, 6, 12, 9, "#1d1d28"); R(3, 7, 10, 7, "#d32f2f"); R(3, 7, 10, 2, "#ef5350"); R(5, 3, 6, 4, "#1d1d28"); R(6, 4, 4, 2, "#d32f2f"); R(7, 10, 2, 2, "#ffd54f");
+  const glanz = (Math.sin(zeit / 250) + 1) / 2; R(13, 3, 1, 3, `rgba(255,255,255,${glanz})`); R(12, 4, 3, 1, `rgba(255,255,255,${glanz})`);
+  if (Math.abs(WERKZEUGKASTEN_PLATZ.tx - fx) <= 4 && Math.abs(WERKZEUGKASTEN_PLATZ.ty - fy) <= 4) beschrifte("🧰 Werkzeugkasten", x + kp / 2, y - 4 * u, "#c62828");
 }
 
 // Fortschritt für das Buch der Nebengeschichten
