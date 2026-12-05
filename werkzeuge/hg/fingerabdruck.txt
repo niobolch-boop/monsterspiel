@@ -1,0 +1,3 @@
+(function(){ var h = 0; function mische(arr){ for (var i = 0; i < arr.length; i++) h = (Math.imul(h, 31) + arr[i]) | 0; }
+mische(kachel); mische(hausNr); mische(block); var pos = []; [STATIONEN, HEILSTATIONEN, LABORE, HALTESTELLEN, HAUS_EINGAENGE, MARKTSTAENDE, NPCS].forEach(function(l){ l.forEach(function(s){ pos.push(s.tx|0, s.ty|0); }); }); mische(pos);
+return 'Fingerabdruck ' + h + ' | Blöcke ' + blockAnzahl + ' | Gras ' + kachel.filter(function(k){return k===ART.GRAS}).length; })()

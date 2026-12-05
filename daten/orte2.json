@@ -1,0 +1,5562 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T17:41:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 21486818,
+  "lat": 48.9993133,
+  "lon": 8.3849406,
+  "tags": {
+    "name": "Südweststadt",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 29990270,
+  "lat": 49.0085599,
+  "lon": 8.3931649,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "name": "Spalato",
+    "opening_hours": "Mo-Sa 08:00-02:00; Su 10:00-02:00",
+    "outdoor_seating": "sidewalk",
+    "phone": "+49 721 22855",
+    "smoking": "yes",
+    "toilets": "yes",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufe am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 30023735,
+  "lat": 49.0074245,
+  "lon": 8.3885008,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59b",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "restaurant",
+    "check_date": "2026-05-12",
+    "check_date:opening_hours": "2026-05-12",
+    "diet:halal": "yes",
+    "halal": "yes",
+    "level": "0",
+    "name": "Arena Balkan Bäckerei",
+    "old_name": "Badischer Hofladen;Pizzeria Centrale",
+    "opening_hours": "Mo-Sa 06:00-21:00; Su 08:00-21:00",
+    "panoramax": "64c2c03f-20a1-4258-89c1-a9e7390386e7",
+    "shop": "bakery",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 30023736,
+  "lat": 49.0074097,
+  "lon": 8.3896500,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "53",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "pharmacy",
+    "check_date:opening_hours": "2026-04-28",
+    "dispensing": "yes",
+    "name": "Leopold-Apotheke",
+    "opening_hours": "Mo-Fr 08:30-13:00,14:30-18:30; PH off",
+    "operator": "Robert Schieber",
+    "phone": "+49 721 9211020",
+    "website": "https://www.leopold-apotheke-karlsruhe.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 30030244,
+  "lat": 49.0081887,
+  "lon": 8.3894816,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "18",
+    "addr:postcode": "76133",
+    "addr:street": "Leopoldstraße",
+    "amenity": "restaurant",
+    "brewery": "König Pilsner",
+    "check_date": "2026-09-10",
+    "contact:email": "eberhardt.sunisa@gmail.com",
+    "contact:phone": "+49 721 1305738;+49 721 60999977",
+    "contact:website": "https://www.bangkok-foodland.com",
+    "cuisine": "thai",
+    "delivery": "yes",
+    "diet:vegan": "no",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "no",
+    "level": "0",
+    "name": "Bangkok Foodland",
+    "opening_hours": "Mo-Su 11:30-23:00",
+    "outdoor_seating": "yes",
+    "panoramax": "d2bb8743-0c7c-4090-91f8-12feb1b77a7e",
+    "payment:cards": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "reservation": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:female": "yes",
+    "toilets:male": "yes",
+    "toilets:unisex": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 30030245,
+  "lat": 49.0079222,
+  "lon": 8.3897145,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:floor": "0",
+    "addr:housenumber": "15",
+    "addr:postcode": "76133",
+    "addr:street": "Leopoldstraße",
+    "amenity": "pub",
+    "brewery": "Murphys;Bitburger;Benediktiner;Licher;Flensburger;Köstritzer",
+    "check_date": "2025-12-17",
+    "contact:email": "volker.gumsheimer@diepinte-karlsruhe.de",
+    "contact:phone": "+49 721 28649",
+    "contact:website": "https://diepinte-karlsruhe.de/",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "Die Pinte",
+    "opening_hours": "Tu-Th 18:00+; Fr,Sa 19:00+; Mo,Su,PH off",
+    "operator": "Volker Gumsheimer",
+    "outdoor_seating": "yes",
+    "outdoor_seating:capacity": "22",
+    "panoramax": "69ca0b2b-d6f8-4891-8819-1fb63b0a8d0b",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:paypal": "yes",
+    "smoking": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 30030247,
+  "lat": 49.0068580,
+  "lon": 8.3912945,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "pub",
+    "brewery": "Alpirsbacher Klosterbräu",
+    "check_date": "2025-07-21",
+    "check_date:internet_access": "2025-07-21",
+    "check_date:opening_hours": "2025-07-21",
+    "check_date:smoking": "2025-06-16",
+    "check_date:toilets:wheelchair": "2025-07-21",
+    "cuisine": "tapas",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "name": "Heilige Sophie",
+    "opening_hours": "Mo-Th 17:30-24:00; Fr-Sa 17:30-01:00; Su off",
+    "outdoor_seating": "sidewalk",
+    "outdoor_seating:capacity": "55",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "outside",
+    "surveillance": "indoor",
+    "toilets": "yes",
+    "toilets:wheelchair": "no",
+    "website": "https://www.heilige-sophie.de",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 30030248,
+  "lat": 49.0070477,
+  "lon": 8.3913163,
+  "tags": {
+    "check_date": "2024-08-02",
+    "contact:phone": "+49 721 1831780",
+    "name": "Gasthaus Alte Münze",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 96039197,
+  "lat": 49.0075120,
+  "lon": 8.3930389,
+  "tags": {
+    "amenity": "restaurant",
+    "contact:email": "reservierung@tascadojose.de",
+    "contact:facebook": "https://www.facebook.com/tascadojose/",
+    "contact:phone": "+49 721 96316246",
+    "contact:website": "http://www.tascadojose.de",
+    "cuisine": "portuguese",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Tasca do José",
+    "old_name": "Portale 50 Ristorante",
+    "opening_hours": "Tu-Fr 17:00-23:00, Sa 12:00-15:00, Sa 17:00-23:00; Su,Mo off",
+    "operator": "José Vasconcelos",
+    "outdoor_seating": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 96039200,
+  "lat": 49.0073503,
+  "lon": 8.3927521,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "restaurant",
+    "brewery": "Hoepfner",
+    "check_date": "2026-01-27",
+    "cuisine": "burger;regional",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "0",
+    "mapillary": "3048207468735675",
+    "name": "Stövchen",
+    "opening_hours": "Tu-Th 12:00-22:00; Fr, Sa 12:00-23:00",
+    "outdoor_seating": "yes",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:girocard": "yes",
+    "payment:mastercard_contactless": "yes",
+    "phone": "+49 721 29241",
+    "smoking": "outside",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "no",
+    "website": "https://www.stoevchen.com/",
+    "website:menu": "https://www.stoevchen.com/speisen",
+    "wheelchair": "limited",
+    "wheelchair:description": "Innenraum nur über mehrere Stufen erreichbar. Innenhof, an dem auch bedient wird, ebenerdig erreichbar. Keine barrierefreien Toiletten."
+  }
+},
+{
+  "type": "node",
+  "id": 96039204,
+  "lat": 49.0071764,
+  "lon": 8.3927955,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "87",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "restaurant",
+    "brewery": "Fürstenberg",
+    "check_date:opening_hours": "2026-04-28",
+    "cuisine": "italian",
+    "name": "Pomodoro",
+    "opening_hours": "Mo-Sa 12:00-14:30,18:00-23:00",
+    "phone": "+49 721 20272",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 96039206,
+  "lat": 49.0069124,
+  "lon": 8.3919724,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "66",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "cafe",
+    "check_date": "2026-04-27",
+    "check_date:opening_hours": "2026-04-27",
+    "name": "La Poesia",
+    "old_name": "Le Renard",
+    "opening_hours": "Tu-Sa 09:00-22:00; Su 10:00-17:00; Mo,PH off"
+  }
+},
+{
+  "type": "node",
+  "id": 96039207,
+  "lat": 49.0062716,
+  "lon": 8.3936414,
+  "tags": {
+    "check_date": "2024-08-02",
+    "name": "Pension Central",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 279252272,
+  "lat": 49.0022525,
+  "lon": 8.3918324,
+  "tags": {
+    "amenity": "fountain",
+    "artist_name": "Friedrich Beichel;Karl Wahl",
+    "description": "Benannt nach dem gleichnamigen Märchen von Wilhelm Hauff.",
+    "drinking_water": "yes",
+    "karlsruhe_brunnen_ref": "38",
+    "material": "stone",
+    "name": "Zwerg-Nase-Brunnen",
+    "note": "Jollystr./Sonntagstr.",
+    "start_date": "1930-11-04"
+  }
+},
+{
+  "type": "node",
+  "id": 279252368,
+  "lat": 49.0085418,
+  "lon": 8.3898649,
+  "tags": {
+    "artist_name": "W. Strieder;F. W. Volke",
+    "historic": "memorial",
+    "karlsruhe_brunnen_ref": "135",
+    "memorial": "obelisk",
+    "name": "Großherzog-Leopold-Denkmal",
+    "note": "Leopoldplatz/Schulhof",
+    "start_date": "1888"
+  }
+},
+{
+  "type": "node",
+  "id": 310531541,
+  "lat": 49.0071752,
+  "lon": 8.3924478,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "58",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2025-07-21",
+    "contact:email": "info@radundtat.net",
+    "contact:fax": "+49 721 26458",
+    "contact:phone": "+49 721 22238",
+    "contact:website": "http://www.radundtat.net/",
+    "name": "Rad & Tat",
+    "opening_hours": "Mo-Tu,Th-Fr 09:00-13:00,14:00-18:00; Sa 10:00-17:00; PH off",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "service:bicycle:pump": "no",
+    "service:bicycle:repair": "yes",
+    "service:bicycle:retail": "yes",
+    "service:bicycle:second_hand": "no",
+    "shop": "bicycle",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 310531544,
+  "lat": 49.0068747,
+  "lon": 8.3918873,
+  "tags": {
+    "addr:floor": "0",
+    "addr:housenumber": "66",
+    "addr:street": "Waldstraße",
+    "check_date": "2026-11-08",
+    "level": "0",
+    "name": "Grabows",
+    "old_name": "Giulietta Patou - Ballett- und Tanzbedarf",
+    "opening_hours": "24/7",
+    "payment:cash": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "website": "https://grabows24-7.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 317821979,
+  "lat": 49.0082730,
+  "lon": 8.3914405,
+  "tags": {
+    "amenity": "nightclub",
+    "check_date:opening_hours": "2026-06-10",
+    "name": "Topsy Turvy",
+    "opening_hours:signed": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 320238064,
+  "lat": 49.0032737,
+  "lon": 8.3938680,
+  "tags": {
+    "amenity": "parking",
+    "name": "gebaka"
+  }
+},
+{
+  "type": "node",
+  "id": 320238195,
+  "lat": 49.0027406,
+  "lon": 8.3938570,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "22",
+    "addr:postcode": "76133",
+    "addr:street": "Mathystraße",
+    "check_date": "2026-11-24",
+    "fax": "+49 721 8280888",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Hotel Astoria",
+    "phone": "+49 721 828080",
+    "tourism": "hotel",
+    "website": "http://hotelastoria-karlsruhe.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 609221254,
+  "lat": 49.0083569,
+  "lon": 8.3914462,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "fast_food",
+    "check_date": "2026-10-16",
+    "check_date:opening_hours": "2026-10-16",
+    "contact:website": "https://www.euphratkarlsruhe.de/",
+    "cuisine": "kebab;pizza",
+    "indoor_seating": "yes",
+    "name": "Euphrat Döner",
+    "opening_hours": "Su-Th 11:00-24:00, Fr,Sa 11:00-24:00, Sa,Su 00:00-03:30",
+    "outdoor_seating": "no",
+    "takeaway": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 815366924,
+  "lat": 49.0052079,
+  "lon": 8.3938670,
+  "tags": {
+    "amenity": "adult_gaming_centre",
+    "check_date": "2025-10-21",
+    "leisure": "adult_gaming_centre",
+    "name": "Casino"
+  }
+},
+{
+  "type": "node",
+  "id": 816366889,
+  "lat": 49.0056491,
+  "lon": 8.3876361,
+  "tags": {
+    "female": "yes",
+    "male": "yes",
+    "name": "haarmonie",
+    "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-13:00; Mo off",
+    "phone": "+49 721 25508",
+    "shop": "hairdresser",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 824586026,
+  "lat": 49.0077802,
+  "lon": 8.3874701,
+  "tags": {
+    "addr:housenumber": "64",
+    "addr:street": "Sophienstraße",
+    "amenity": "cafe",
+    "check_date": "2025-11-19",
+    "check_date:opening_hours": "2025-11-19",
+    "level": "0",
+    "name": "Mikro Café Bar",
+    "old_name": "Shiraz",
+    "opening_hours": "Mo-Su 10:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 824719215,
+  "lat": 49.0088779,
+  "lon": 8.3915232,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "51",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "fast_food",
+    "check_date": "2025-02-18",
+    "contact:phone": "+49 721 82107200",
+    "contact:website": "https://city.kolo.de/",
+    "cuisine": "turkish",
+    "diet:vegetarian": "yes",
+    "drive_through": "no",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "KOLO-GAST",
+    "level": "0",
+    "name": "KOLO Pizza & Kebabhaus",
+    "opening_hours": "Mo off; Tu-Th 12:00-23:00; Fr-Sa 16:00-03:00, Su 16:00-23:00, PH -1 day 23:00-03:00",
+    "outdoor_seating": "yes",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website:menu": "https://city.kolo.de/index.php/city-home",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 824719319,
+  "lat": 49.0088538,
+  "lon": 8.3910857,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "adult_gaming_centre",
+    "name": "Casino Royal"
+  }
+},
+{
+  "type": "node",
+  "id": 825443421,
+  "lat": 49.0077580,
+  "lon": 8.3868753,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "66",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "check_date:opening_hours": "2026-08-03",
+    "mobile": "+49 152 13697575",
+    "name": "Paramee Thai Massage",
+    "opening_hours": "Mo-Fr 11:00-19:00; Sa 10:00-17:00; PH off",
+    "panoramax": "5ab4c3a5-62ab-4579-9d3b-0cf8dc0ee1f7",
+    "phone": "+49 721 96495556",
+    "shop": "massage",
+    "website": "https://www.parramee-buahomthaimassage.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 826219800,
+  "lat": 49.0077945,
+  "lon": 8.3863207,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "70",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "name": "Almas Shargh Lebensmittel",
+    "opening_hours": "Mo-Fr 11:15-19:00; Sa 10:15-19:30",
+    "shop": "deli"
+  }
+},
+{
+  "type": "node",
+  "id": 826219801,
+  "lat": 49.0077850,
+  "lon": 8.3864789,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "70",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "air_conditioning": "yes",
+    "branch": "Karlsruhe Weststadt-Mitte",
+    "brand": "Wash&Go",
+    "contact:facebook": "https://www.facebook.com/washandgowaschsalon",
+    "contact:instagram": "https://www.instagram.com/washandgo_waschsalon/",
+    "contact:youtube": "https://www.youtube.com/@washandgo_waschsalon",
+    "description": "SB-Waschsalon in Karlsruhe Weststadt-Mitte an der Sophienstraße: Waschmaschinen 8 kg und 18 kg, Trockner, kostenloses WLAN",
+    "email": "service@washandgo.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Waschsalon Karlsruhe Weststadt-Mitte Wash&Go",
+    "opening_hours": "Mo-Sa 06:00-23:00; Su,PH off",
+    "operator": "Wash&Go",
+    "panoramax": "89d96eee-c4a8-4c95-ae59-a6348de616a8",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:notes": "yes",
+    "phone": "+49 721 47009966",
+    "self_service": "yes",
+    "shop": "laundry",
+    "source": "survey",
+    "surveillance": "indoor",
+    "website": "https://washandgo-karlsruhe.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 968497755,
+  "lat": 49.0075924,
+  "lon": 8.3896620,
+  "tags": {
+    "contact:instagram": "https://www.instagram.com/mickyundmaus_hundesalon/",
+    "name": "Micky + Maus",
+    "opening_hours": "Mo-Fr 10:00-17:00",
+    "pet": "dog",
+    "shop": "pet_grooming"
+  }
+},
+{
+  "type": "node",
+  "id": 990930815,
+  "lat": 49.0077724,
+  "lon": 8.3867283,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "68",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "check_date:opening_hours": "2026-08-03",
+    "female:signed": "no",
+    "male:signed": "no",
+    "name": "Kamm'in",
+    "opening_hours": "Tu-Fr 10:00-19:00; Sa 09:00-14:00",
+    "phone": "+49 721 22548",
+    "shop": "hairdresser",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1005874619,
+  "lat": 49.0074557,
+  "lon": 8.3879260,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59b",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "check_date:opening_hours": "2026-05-12",
+    "contact:facebook": "https://www.facebook.com/KODi-Besser-haushalten-1764267543875607/",
+    "name": "KODi",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:30-18:00",
+    "operator": "KODi Diskontläden GmbH",
+    "phone": "+49 721 1205480",
+    "shop": "houseware",
+    "website": "https://www.kodi.de/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1005874625,
+  "lat": 49.0074078,
+  "lon": 8.3889948,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59a",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "dancing_school",
+    "name": "Ballettverein Pirouette",
+    "old_name": "Coiffeur Abt",
+    "opening_hours": "\"nach Stundenplan\"",
+    "phone": "+49 721 9158 1748",
+    "wheelchair": "no",
+    "wheelchair:description": "1 Stufe"
+  }
+},
+{
+  "type": "node",
+  "id": 1005874649,
+  "lat": 49.0074029,
+  "lon": 8.3891847,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "alt_name": "Ümit Supermarkt",
+    "check_date": "2025-12-01",
+    "check_date:opening_hours": "2025-12-01",
+    "contact:facebook": "https://www.facebook.com/umitmarket/",
+    "level": "0",
+    "name": "Ümit Supermarket",
+    "opening_hours": "Mo-Fr 08:00-20:00; Sa 08:00-20:00",
+    "origin": "turkish",
+    "phone": "+49 721 1516973",
+    "shop": "convenience",
+    "website": "http://www.ümit-supermarket.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094795,
+  "lat": 49.0086211,
+  "lon": 8.3929373,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "name": "Schrankladen",
+    "opening_hours": "Tu-Fr 13:00-18:30; Sa 11:00-15:00",
+    "shop": "furniture",
+    "website": "https://www.schrankladen.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094796,
+  "lat": 49.0087237,
+  "lon": 8.3919634,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "name": "Cabinet Einbauschränke",
+    "opening_hours": "Mo-Fr 10:00-18:30; Sa 10:00-14:00",
+    "shop": "furniture",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094819,
+  "lat": 49.0081131,
+  "lon": 8.3936955,
+  "tags": {
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "name": "Next Haircut",
+    "opening_hours": "Tu-Fr 10:00-19:00; Sa 09:00-17:00; PH off",
+    "shop": "hairdresser",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094829,
+  "lat": 49.0086692,
+  "lon": 8.3927831,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "description": "Auch Schuster und Stempelarbeiten",
+    "name": "Schlüsseldienst",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:00-14:00",
+    "shop": "doityourself",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094841,
+  "lat": 49.0069441,
+  "lon": 8.3910776,
+  "tags": {
+    "check_date:opening_hours": "2026-04-25",
+    "name": "Eden Cosmetic Spa",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-15:00; PH off",
+    "shop": "beauty",
+    "website": "https://www.eden-cosmetic-spa.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094861,
+  "lat": 49.0089030,
+  "lon": 8.3909609,
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "name": "Autosilo Meyer",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094899,
+  "lat": 49.0080278,
+  "lon": 8.3939076,
+  "tags": {
+    "check_date:opening_hours": "2026-04-27",
+    "name": "Roter Punkt.",
+    "opening_hours": "Tu-Fr 10:00-18:30; Sa 10:00-16:00; PH off",
+    "shop": "furniture",
+    "website": "https://www.roter-punkt.de/",
+    "wheelchair": "no",
+    "wheelchair:description": "Drei kleine Stufen am Eingang und sehr eng"
+  }
+},
+{
+  "type": "node",
+  "id": 1007094910,
+  "lat": 49.0082423,
+  "lon": 8.3933399,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "name": "Küchenkultur Reinhardt",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:00-13:00; PH off",
+    "opening_hours:signed": "no",
+    "shop": "kitchen",
+    "surveillance": "indoor",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1051771770,
+  "lat": 49.0098337,
+  "lon": 8.3780147,
+  "tags": {
+    "name": "Weststadt",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1374424280,
+  "lat": 49.0018082,
+  "lon": 8.3909909,
+  "tags": {
+    "amenity": "social_facility",
+    "check_date": "2026-05-16",
+    "name": "AKD Ambulanter Krankenpflege-Dienst Karlsruhe GmbH",
+    "social_facility": "ambulatory_care"
+  }
+},
+{
+  "type": "node",
+  "id": 1442805057,
+  "lat": 49.0088309,
+  "lon": 8.3932080,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "34",
+    "addr:postcode": "76133",
+    "addr:street": "Douglasstraße",
+    "amenity": "language_school",
+    "name": "Sprachschule Kraft",
+    "phone": "+49 721 9213072",
+    "website": "https://www.polish-your-english.de/",
+    "wheelchair": "no",
+    "wheelchair:description": "Befindet sich im vierten Stock. Kein Aufzug vorhanden"
+  }
+},
+{
+  "type": "node",
+  "id": 1589010439,
+  "lat": 49.0047077,
+  "lon": 8.3910329,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:floor": "0",
+    "addr:housenumber": "70",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "pub",
+    "check_date": "2026-04-10",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Linden's Irish Pubs",
+    "opening_hours": "Tu-Sa 17:00-01:00",
+    "outdoor_area": "yes",
+    "outdoor_seating": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+49 721 47009398",
+    "pub": "irish",
+    "theme": "irish",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1731670167,
+  "lat": 49.0033386,
+  "lon": 8.3902854,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:street": "Mathystraße",
+    "amenity": "veterinary",
+    "check_date": "2026-04-17",
+    "check_date:opening_hours": "2026-04-17",
+    "contact:phone": "+49 721 843065",
+    "description": "Kleintierpraxis",
+    "name": "Tierarzt Praxis Christine Illmer",
+    "opening_hours": "We 09:00-12:00; Tu 15:00-18:00; Mo, Th, Fr 09:00-12:00, 15:00-18:00",
+    "website": "https://tierarztpraxis-illmer.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 1744031939,
+  "lat": 49.0085461,
+  "lon": 8.3940758,
+  "tags": {
+    "access": "yes",
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "16",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "parking",
+    "capacity": "322",
+    "capacity:disabled": "10",
+    "capacity:women": "yes",
+    "fee": "yes",
+    "layer": "-1",
+    "level": "-1;-2;-3",
+    "lit": "24/7",
+    "name": "Postgalerie",
+    "opening_hours": "24/7",
+    "operator": "APCOA Parking Deutschland GmbH",
+    "parking": "underground",
+    "surface": "paved",
+    "website": "https://www.apcoa.de/parken/karlsruhe/postgalerie/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1749651555,
+  "lat": 49.0088688,
+  "lon": 8.3932132,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "34",
+    "addr:postcode": "76133",
+    "addr:street": "Douglasstraße",
+    "check_date": "2019-05",
+    "name": "Sauberland Reinigung",
+    "opening_hours": "Mo-Fr 08:00-18:30; Sa 09:00-13:00",
+    "shop": "dry_cleaning",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1749651556,
+  "lat": 49.0080986,
+  "lon": 8.3927228,
+  "tags": {
+    "access": "yes",
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "parking",
+    "capacity": "190",
+    "capacity:disabled": "yes",
+    "check_date": "2026-10-28",
+    "fee": "yes",
+    "maxheight": "1.9",
+    "motorcycle": "no",
+    "name": "Stephanplatz",
+    "opening_hours": "Mo-Sa 06:30-24:00, Su,PH 12:00-20:00",
+    "parking": "multi-storey",
+    "surveillance": "indoor",
+    "trailer": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1960061512,
+  "lat": 49.0018531,
+  "lon": 8.3914356,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "check_date:opening_hours": "2026-05-16",
+    "contact:phone": "+49 721 6697590",
+    "name": "Hell Yeah Tattoos",
+    "opening_hours": "Mo-Fr 13:00-20:00",
+    "shop": "tattoo",
+    "website": "https://hellyeah-tattoos.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2037347943,
+  "lat": 49.0075621,
+  "lon": 8.3864147,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "65",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "dentist",
+    "check_date:opening_hours": "2026-05-12",
+    "contact:email": "info@zahnarztpraxis-reiss.de",
+    "contact:phone": "+49 721 859060",
+    "contact:website": "https://zahnarztpraxis-reiss.de/",
+    "healthcare": "dentist",
+    "name": "Dr. Simone Reiß",
+    "opening_hours": "Mo-Th 08:00-19:00; Fr 08:00-15:00",
+    "panoramax": "c21cbfbb-ca95-46b4-b5e7-8f3a74a6ac63",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2050369525,
+  "lat": 49.0086726,
+  "lon": 8.3915020,
+  "tags": {
+    "female:signed": "no",
+    "male:signed": "no",
+    "name": "Abschnitt 22",
+    "shop": "hairdresser",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2051866644,
+  "lat": 49.0087528,
+  "lon": 8.3918802,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "49",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "fast_food",
+    "check_date": "2026-05-15",
+    "check_date:opening_hours": "2026-05-15",
+    "contact:instagram": "https://www.instagram.com/cheesy_doener/",
+    "cuisine": "kebab",
+    "diet:vegetarian": "yes",
+    "level": "0",
+    "name": "Cheesy Döner",
+    "opening_hours": "Mo-Th 11:30-00:00; Fr-Sa 11:30-05:00; Su 12:00-00:00",
+    "toilets": "yes",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufe am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 2051866654,
+  "lat": 49.0081909,
+  "lon": 8.3934367,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "27",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "check_date:opening_hours": "2026-10-31",
+    "image": "https://www.google.com/maps/uv?pb=!1s0x479707d3a805630b%3A0x4dab019991dbe78c!3m1!7e115!4shttps%3A%2F%2Flh5.googleusercontent.com%2Fp%2FAF1QipP2p5Vd_LSTdgfzEclKkrmTP1CONK05c-3hCQUm%3Dw284-h160-k-no!5sgoogle%20maps%20studidruck%20-%20Google%20Suche!15sCgIgA",
+    "name": "Studidruck Copyshop Karlsruhe",
+    "note": "Karlsruher Copyshop für Studenten",
+    "opening_hours": "Mo-Sa 10:00-16:00",
+    "operator": "Studidruck GmbH",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:paypal": "yes",
+    "payment:visa": "yes",
+    "phone": "+4972198614155",
+    "shop": "copyshop",
+    "website": "https://studidruck-copyshop.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2055876816,
+  "lat": 49.0077470,
+  "lon": 8.3934543,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "44",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "contact:email": "ausstellung.stilimpulse-ka@pum.de",
+    "contact:phone": "+49 721 8602500",
+    "contact:website": "https://pfeiffer-may.de/badausstellungen/karlsruhe-waldstrasse-pfeiffer-may",
+    "name": "stil.impulse",
+    "opening_hours": "We-Sa 13:00-18:00; Su,PH off",
+    "operator": "Pfeiffer&May",
+    "shop": "furniture",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2055876818,
+  "lat": 49.0069576,
+  "lon": 8.3920802,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "64",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2026-04-27",
+    "clothes": "women",
+    "disused:shop": "shoes",
+    "email": "esther@minette-store.de",
+    "name": "Minette Concept Store",
+    "old_name": "Schuh Roth;Emil und Greta",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-17:00; PH off",
+    "operator": "Esther Laut",
+    "phone": "+49 721 97690646",
+    "shop": "clothes",
+    "website": "https://minette-store.de",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2147671183,
+  "lat": 49.0000926,
+  "lon": 8.3941722,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "73",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "check_date:opening_hours": "2026-04-18",
+    "level": "0",
+    "name": "Sanjas Cosmetics",
+    "opening_hours:signed": "no",
+    "shop": "cosmetics",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2147671188,
+  "lat": 49.0001609,
+  "lon": 8.3941717,
+  "tags": {
+    "addr:housenumber": "73",
+    "addr:street": "Karlstraße",
+    "check_date": "2026-06-06",
+    "check_date:opening_hours": "2026-06-06",
+    "contact:phone": "+49 721 47044810",
+    "level": "0",
+    "name": "Käsehütte",
+    "opening_hours": "Tu-Fr 09:00-18:30; Sa 08:30-14:00; Mo off",
+    "shop": "cheese",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2270772940,
+  "lat": 49.0001906,
+  "lon": 8.3939187,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Franziska Klein geb. Wolf Jg. 1883 deportiert Gurs 1940 Auschwitz 1942 ???",
+    "memorial": "stolperstein",
+    "memorial:addr": "Karlstraße 92, Karlsruhe",
+    "name": "Franziska Klein",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1883-02-21",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2159",
+    "wikidata": "Q129767792",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Franziska Klein Karlstr 92 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2270772972,
+  "lat": 49.0001895,
+  "lon": 8.3939186,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Simund Klein Jg. 1880 deportiert 1940 Gurs tot 12.5.1941",
+    "memorial": "stolperstein",
+    "memorial:addr": "Karlstraße 92, Karlsruhe",
+    "name": "Simund Klein",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1880-10-02",
+    "person:date_of_death": "1941-05-12",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2173",
+    "wikidata": "Q129768107",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Simund Klein Karlstr 92 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956888,
+  "lat": 49.0056055,
+  "lon": 8.3879013,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Adele Rieser geb. Behr Jg. 1883 deportiert 1940 Gurs 1943 Masseube tot 23.10.1943",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Adele Rieser",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1883-06-21",
+    "person:date_of_death": "1943-10-23",
+    "start_date": "2009-05-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3519",
+    "wikidata": "Q129767608",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Adele Rieser Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956908,
+  "lat": 49.0030670,
+  "lon": 8.3893130,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Adolf Hess Jg. 1883 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 49, Karlsruhe",
+    "name": "Adolf Heß",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1883-12-09",
+    "start_date": "2012-10-31",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/1627",
+    "wikidata": "Q129767612",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Adolf Hess Jollystr 49 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956913,
+  "lat": 49.0056034,
+  "lon": 8.3878996,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Alfred Wilhelm Behr Jg. 1882 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Alfred Wilhelm Behr",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1882-06-29",
+    "start_date": "2009-05-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/219",
+    "wikidata": "Q129767636",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Alfred Wilhelm Behr Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956919,
+  "lat": 49.0030671,
+  "lon": 8.3893114,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Blanka Hess geb. Simon Jg. 1885 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 49, Karlsruhe",
+    "name": "Blanka Heß",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1885-01-01",
+    "start_date": "2012-10-31",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/1629",
+    "wikidata": "Q129767681",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Blanka Hess Jollystr 49 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956929,
+  "lat": 49.0056045,
+  "lon": 8.3878882,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Dr. Arnold Seeligmann Jg. 1861 deportiert 1940 Gurs tot 28.7.1941",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Dr. Arnold Seeligmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1861-08-19",
+    "person:date_of_death": "1941-07-28",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3960",
+    "wikidata": "Q129767707",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Arnold Seeligmann Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956939,
+  "lat": 49.0079040,
+  "lon": 8.3874066,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Erna Nachmann geb. Haas Jg. 1899 Flucht 1938 Holland interniert Westerbork deportiert 1944 ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Reinhold-Frank-Straße 24, Karlsruhe",
+    "name": "Erna Nachmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1899-04-10",
+    "start_date": "2012-10-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3150",
+    "wikidata": "Q129767761",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Erna Nachmann Reinhold-Frank-Str 24 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956944,
+  "lat": 49.0056055,
+  "lon": 8.3878996,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Eugen Rieser Jg. 1916 verlegt 1940 aus St. Josephs-Anstalt Herten ermordet in 'Heilanstalt' Grafeneck",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Eugen Rieser",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1916-03-16",
+    "start_date": "2009-05-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3503",
+    "wikidata": "Q129767774",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Eugen Rieser Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956947,
+  "lat": 49.0056055,
+  "lon": 8.3878980,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Ferdinand Rieser Jg. 1874 deportiert 1940 Gurs 1943 Masseube tot 10.3.1944",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Ferdinand Rieser",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1874-12-17",
+    "person:date_of_death": "1944-03-10",
+    "start_date": "2009-05-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3515",
+    "wikidata": "Q129767788",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Ferdinand Rieser Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956955,
+  "lat": 49.0028447,
+  "lon": 8.3900222,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Hannelore Billigheimer Jg. 1929 deportiert 22.10.1940 Gurs 1943 ermordet 1942 in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 41, Karlsruhe",
+    "name": "Hannelore Billigheimer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1929-10-28",
+    "start_date": "2008-03-19",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/331",
+    "wikidata": "Q129767823",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Hannelore Billigheimer Jollystr 41 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956962,
+  "lat": 49.0079041,
+  "lon": 8.3874049,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Hannelore Nachmann Jg. 1927 Flucht 1938 Holland interniert Westerbork deportiert 1944 ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Reinhold-Frank-Straße 24, Karlsruhe",
+    "name": "Hannelore Nachmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1927-02-25",
+    "start_date": "2012-10-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3165",
+    "wikidata": "Q129767827",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Hannelore Nachmann Reinhold-Frank-Str 24 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956971,
+  "lat": 49.0020073,
+  "lon": 8.3873208,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Heinz Hans Loewenthal Jg. 1921 deportiert 1940 Gurs ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Nokkstraße 2",
+    "name": "Heinz Hans Loewenthal",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1921-03-06",
+    "start_date": "2005-03-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2555",
+    "wikidata": "Q129767840",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Heinz Hans Loewenthal.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956987,
+  "lat": 49.0079029,
+  "lon": 8.3874064,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Hugo Nachmann geb. Haas Jg. 1889 Flucht 1938 Holland interniert Westerbork deportiert 1944 ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Reinhold-Frank-Straße 24, Karlsruhe",
+    "name": "Hugo Nachmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1889-07-23",
+    "start_date": "2012-10-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3149",
+    "wikidata": "Q129767874",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Hugo Nachmann Reinhold-Frank-Str 24 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310956997,
+  "lat": 49.0028397,
+  "lon": 8.3900343,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Ingrid Billigheimer Jg. 1928 deportiert 22.10.1940 Gurs 1943 ermordet 1942 in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 41, Karlsruhe",
+    "name": "Ingrid Billigheimer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1928-09-05",
+    "start_date": "2008-03-19",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/333",
+    "wikidata": "Q129767884",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Ingrid Billigheimer Jollystr 41 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957006,
+  "lat": 49.0028395,
+  "lon": 8.3900319,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Irma Billigheimer geb. Hochherr Jg. 1901 deportiert 22.10.1940 Gurs 1943 ermordet 1942 in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 41, Karlsruhe",
+    "name": "Irma Billigheimer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1901-04-27",
+    "start_date": "2008-03-19",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/334",
+    "wikidata": "Q129767886",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Irma Billigheimer Jollystr 41 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957017,
+  "lat": 49.0028388,
+  "lon": 8.3900333,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Kurt Billigheimer Jg. 1897 deportiert 22.10.1940 Gurs 1943 Auschwitz ermordet 14.2.1944",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 41, Karlsruhe",
+    "name": "Kurt Billigheimer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1897-07-20",
+    "person:date_of_death": "1944-02-14",
+    "start_date": "2008-03-19",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/335",
+    "wikidata": "Q129767948",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Kurt Billigheimer Jollystr 41 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957028,
+  "lat": 49.0056034,
+  "lon": 8.3879013,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Lilli Behr geb. Jöhlinger Jg. 1880 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Lilli Behr",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1880-11-25",
+    "start_date": "2009-05-29",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/239",
+    "wikidata": "Q129767971",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Lilli Behr Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957038,
+  "lat": 49.0020062,
+  "lon": 8.3873207,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Lilly Charlotte Loewenthal geb. Gutenstein Jg. 1897 deportiert 1940 Gurs ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Nokkstraße 2",
+    "name": "Lilly Charlotte Loewenthal",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1897-01-29",
+    "start_date": "2005-03-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2599",
+    "wikidata": "Q129767973",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Lilly Charlotte Loewenthal.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957058,
+  "lat": 49.0020051,
+  "lon": 8.3873206,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Otto Josef Loewenthal Jg. 1885 deportiert 1940 Gurs ermordet in Auschwitz",
+    "memorial": "stolperstein",
+    "memorial:addr": "Nokkstraße 2",
+    "name": "Otto Josef Loewenthal",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1885-01-14",
+    "start_date": "2005-03-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2559",
+    "wikidata": "Q129768051",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Otto Josef Loewenthal.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2310957097,
+  "lat": 49.0056045,
+  "lon": 8.3878898,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Rosalie Seeligmann geb. Mayer Jg. 1872 deportiert 1940 Gurs tot 28.12.1940",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 192, Karlsruhe",
+    "name": "Rosalie Seeligmann geb. Mayer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1872-09-07",
+    "person:date_of_death": "1940-12-28",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/3953",
+    "wikidata": "Q129768076",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Rosalie Seeligmann Kriegsstr 192 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2311185789,
+  "lat": 49.0052734,
+  "lon": 8.3917343,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Alice Kullmann geb. Katz Jg. 1887 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 69, Karlsruhe",
+    "name": "Alice Kullmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1887-06-13",
+    "start_date": "2013-04-16",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2284",
+    "wikidata": "Q129767638",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Alice Kullmann Kriegsstr 69 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2311185797,
+  "lat": 49.0052734,
+  "lon": 8.3917376,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Dr. Leopold Kullmann Jg. 1877 deportiert 1940 Gurs tot 20.1.1941",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 69, Karlsruhe",
+    "name": "Dr. Leopold Kullmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1877-11-01",
+    "person:date_of_death": "1941-01-20",
+    "start_date": "2013-04-16",
+    "subject:wikidata": "Q1417591",
+    "wikidata": "Q130220433",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Leopold Kullmann Kriegsstr 69 (fcm).jpg",
+    "wikipedia": "de:Leo Kullmann"
+  }
+},
+{
+  "type": "node",
+  "id": 2311185807,
+  "lat": 49.0055987,
+  "lon": 8.3921025,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Flora Kirchheimer geb. Herbst Jg. 1907 deportiert 1940 Gurs Auschwitz 1942 ???",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 154, Karlsruhe",
+    "name": "Flora Kirchheimer geb. Herbst",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1907-04-13",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2134",
+    "wikidata": "Q129767790",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Flora Kirchheimer Kriegsstr 154 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2311185808,
+  "lat": 49.0052734,
+  "lon": 8.3917359,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Gertrud Kullmann Jg. 1911 deportiert 1940 Gurs 1942 Auschwitz ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 69, Karlsruhe",
+    "name": "Gertrud Kullmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1911-07-04",
+    "start_date": "2013-04-16",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2263",
+    "wikidata": "Q129767811",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Gertrud Kullmann Kriegsstr 69 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2311185814,
+  "lat": 49.0055986,
+  "lon": 8.3921010,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Hier wohnte Sali Kirchheimer Jg. 1894 deportiert 1940 Gurs Auschwitz 1942 ???",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 154, Karlsruhe",
+    "name": "Sali Kirchheimer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1894-12-03",
+    "start_date": "2006-11-09",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/2144",
+    "wikidata": "Q129768082",
+    "wikimedia_commons": "File:Stolperstein Karlsruhe Sali Kirchheimer Kriegsstr 154 (fcm).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 2412914314,
+  "lat": 49.0089503,
+  "lon": 8.3941438,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "217",
+    "addr:postcode": "76133",
+    "addr:street": "Kaiserstraße",
+    "amenity": "restaurant",
+    "cuisine": "burger",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "Alex",
+    "opening_hours": "Mo-Th 07:00-24:00; Fr-Sa 09:00-01:00; Su,PH 09:00-24:00",
+    "operator": "ALEX Gaststätten Management mbH",
+    "outdoor_seating": "yes",
+    "payment:american_express": "yes",
+    "payment:diners_club": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 721 5695780",
+    "source": "https://www.dein-alex.de/dein-alex-karlsruhe",
+    "website": "https://www.dein-alex.de/karlsruhe",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2419104337,
+  "lat": 49.0061688,
+  "lon": 8.3933803,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "11",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "check_date:opening_hours": "2026-04-25",
+    "contact:phone": "+49 721 21251",
+    "name": "Harrer Orthopädie-Schuhtechnik",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-14:00",
+    "shop": "shoes",
+    "website": "https://www.harrer-ka.de",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095620,
+  "lat": 49.0078111,
+  "lon": 8.3935132,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "42",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "brand": "Faber Women, Frank Leyman, XOX, ESISTO, Manisa, Coeur de Lion, Bluefire, Blueberry",
+    "clothes": "women;damenmode;fashion;schmuck;accessiores;geschenkideen;schals",
+    "name": "Cepaka Avant_Garde_Exlusive Damenmode",
+    "opening_hours": "Mo-Fr 11:00-14:00,14:30-18:00; Sa 11:00-16:00",
+    "opening_hours:signed": "yes",
+    "operator": "Avant_Garde_Exlusive",
+    "payment:american_express": "yes",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+49 721 23 817",
+    "shop": "clothes",
+    "stroller": "yes",
+    "website": "https://avantgardeexclusive.com",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095629,
+  "lat": 49.0016746,
+  "lon": 8.3940149,
+  "tags": {
+    "contact:phone": "+49 721 812493",
+    "female:signed": "no",
+    "male:signed": "no",
+    "name": "Frisör Garage",
+    "note": "heißt wirklich so, mit Deppenleerzeichen",
+    "opening_hours": "Tu-Fr 09:00-12:00,13:15-18:00; Sa 09:00-14:00",
+    "shop": "hairdresser",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095638,
+  "lat": 49.0013639,
+  "lon": 8.3939776,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "78",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "brand": "Tipico",
+    "brand:wikidata": "Q15851003",
+    "brand:wikipedia": "en:Tipico",
+    "level": "0",
+    "name": "Tipico",
+    "old_name": "Magic Palace Casino",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "shop": "bookmaker"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095639,
+  "lat": 49.0013114,
+  "lon": 8.3939747,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "80",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "check_date:opening_hours": "2026-04-06",
+    "level": "0",
+    "name": "Color Video - Neue Medien",
+    "old_name": "Mail Boxes etc.",
+    "opening_hours": "Mo-Sa 11:00-18:30; Su,PH off",
+    "shop": "video",
+    "website": "http://www.neuemedien-ka.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095641,
+  "lat": 49.0017368,
+  "lon": 8.3940143,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "72",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "restaurant",
+    "contact:email": "info@hanami-gastro.de",
+    "contact:phone": "+49 721 47034115",
+    "contact:website": "https://hanami-gastro.de/",
+    "cuisine": "sushi;vietnamese",
+    "name": "Hanami",
+    "old_name": "Hanoi Bistro",
+    "opening_hours": "Mo-Su 11:30-15:00,17:00-22:00",
+    "opening_hours:signed": "no",
+    "takeaway": "yes",
+    "wheelchair": "no",
+    "wheelchair:description": "Mindestens zwei Stufen am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095645,
+  "lat": 49.0029530,
+  "lon": 8.3941580,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "60",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "check_date": "2025-11-07",
+    "check_date:opening_hours": "2025-11-07",
+    "contact:instagram": "https://instagram.com/waffenrummer",
+    "currency:EUR": "yes",
+    "level": "0",
+    "name": "Waffen Rummer",
+    "opening_hours": "Mo-Sa 10:00-13:00, Mo,Tu,Th,Fr 14:00-18:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+49 721 813355",
+    "shop": "weapons",
+    "source": "survey",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2474095646,
+  "lat": 49.0015876,
+  "lon": 8.3940244,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "74",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "pharmacy",
+    "check_date:opening_hours": "2025-11-07",
+    "name": "Augusta Nova",
+    "old_name": "infinity PC & Handy Service Center",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-13:00",
+    "phone": "+49 721 818293",
+    "website": "https://www.augustanova-apo.de"
+  }
+},
+{
+  "type": "node",
+  "id": 2639843185,
+  "lat": 49.0089025,
+  "lon": 8.3914446,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "51",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "fast_food",
+    "baby_feeding": "no",
+    "catering": "yes",
+    "changing_table": "no",
+    "cuisine": "hot_dog",
+    "email": "info@streetfoodkitchenpf.de",
+    "indoor_seating": "no",
+    "level": "0",
+    "name": "Loaded & More",
+    "opening_hours": "Tu-Th 14:00-22:00, Fr,Sa 17:00-05:00, Su 14:00-22:00; Mo off",
+    "outdoor_seating": "yes",
+    "payment:coins": "yes",
+    "payment:girocard": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "payment:visa_electron": "yes",
+    "phone": "+49 176 70475264",
+    "takeaway": "yes",
+    "website": "https://streetfoodkitchenpf.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2960936257,
+  "lat": 49.0056613,
+  "lon": 8.3872731,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:floor": "0",
+    "addr:housenumber": "196",
+    "addr:postcode": "76133",
+    "addr:street": "Kriegsstraße",
+    "amenity": "restaurant",
+    "check_date": "2026-04-09",
+    "cuisine": "korean",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Soban",
+    "opening_hours": "Tu-Fr 12:00-15:00; Sa 12:00-22:00; Su,Mo off; Tu-Fr 17:00-22:00",
+    "operator": "Soban Karlsruhe GmbH",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+4972146728312",
+    "website": "https://soban-karlsruhe.com/",
+    "website:menu": "https://soban-karlsruhe.com/speisekarte/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3046334852,
+  "lat": 49.0051923,
+  "lon": 8.3919683,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "67",
+    "addr:postcode": "76133",
+    "addr:street": "Kriegsstraße",
+    "amenity": "brothel",
+    "contact:phone": "+49 721 96699561",
+    "contact:website": "http://kronengirls.de/",
+    "fixme": "A mapcomplete user marked this feature to be deleted (not found)",
+    "name": "Kronengirls"
+  }
+},
+{
+  "type": "node",
+  "id": 3082570833,
+  "lat": 49.0067922,
+  "lon": 8.3921917,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "95",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2026-04-28",
+    "contact:email": "info@galerie-elwert.de",
+    "contact:phone": "+49 721 5307593",
+    "contact:website": "https://www.galerie-elwert.de/",
+    "description": "Kunsthandlung mit Rahmungsatelier",
+    "name": "Galerie Elwert",
+    "opening_hours": "Tu-Fr 10:00-13:00,14:00-18:30; Sa 11:00-16:00; Mo,Su off",
+    "operator": "Jo Elwert",
+    "shop": "art",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3082570933,
+  "lat": 49.0069578,
+  "lon": 8.3923893,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "93",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2026-04-27",
+    "contact:email": "donato.argentieri@t-online.de",
+    "contact:phone": "+49 721 26576",
+    "contact:website": "https://www.donato-haircreations.de/",
+    "female": "yes",
+    "male": "yes",
+    "name": "Donato Hair Creations",
+    "opening_hours": "Tu-Fr 08:30-18:00; Sa 08:00-14:00; PH off",
+    "shop": "hairdresser",
+    "wheelchair": "limited",
+    "wheelchair:description": "kleine Stufe am Eingang. Nur mit Geschick oder Hilfe."
+  }
+},
+{
+  "type": "node",
+  "id": 3082571033,
+  "lat": 49.0073017,
+  "lon": 8.3930242,
+  "tags": {
+    "check_date:opening_hours": "2026-04-28",
+    "name": "Goldschmiede & Galerie Georg Nitzschke",
+    "opening_hours": "Mo-Fr 10:00-18:30; Sa 11:00-18:00",
+    "shop": "jewelry",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3174774961,
+  "lat": 49.0082800,
+  "lon": 8.3931520,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "31",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "contact:email": "info@naehzentrum-senci.de",
+    "contact:phone": "+49 721 23491",
+    "description": "Nähmaschinen, Kurzwaren, Stoffe, Wolle",
+    "name": "Senci Nähzentrum",
+    "opening_hours": "Sa 09:30-18:00; Mo-Fr 09:30-19:00; PH off",
+    "operator": "Hamdin Senci",
+    "shop": "fabric",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3182793202,
+  "lat": 49.0082667,
+  "lon": 8.3916813,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "17",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "alt_name": "Der KofferRaum",
+    "amenity": "bar",
+    "bar": "cocktail",
+    "cocktails": "yes",
+    "email": "info@derkofferraum.de",
+    "indoor_seating": "yes",
+    "name": "Kofferraum",
+    "opening_hours": "Mo-Sa 19:00+; Su off",
+    "operator": "Roman Koffer",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 18043803",
+    "smoking": "isolated",
+    "website": "http://www.derkofferraum.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3195570057,
+  "lat": 49.0030726,
+  "lon": 8.3941862,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "58",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-11-07",
+    "contact:email": "info@kaiseki-restaurant.de",
+    "contact:phone": "+49 721 91588992",
+    "contact:website": "https://kaisekiking-restaurant.de/",
+    "contact:whatsapp": "+49 1521 1559284",
+    "cuisine": "asian;japanese;sushi",
+    "indoor_seating": "yes",
+    "name": "Kaiseki",
+    "opening_hours": "Mo-Su 11:00-15:00,17:30-22:30",
+    "outdoor_seating": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3338239281,
+  "lat": 49.0019546,
+  "lon": 8.3940268,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "70",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "restaurant",
+    "contact:facebook": "https://www.facebook.com/Mediterrane-Karlsruhe-164388970244764/",
+    "contact:instagram": "mediterrane_karlsruhe",
+    "cuisine": "italian",
+    "email": "ka@mediterrane.eu",
+    "fax": "+49 721 8196979",
+    "indoor_seating": "yes",
+    "name": "Mediterrane",
+    "opening_hours": "Mo-Sa 11:00-14:30,17:30+; Su,PH \"by appointment\"",
+    "opening_hours:signed": "no",
+    "operator": "IB Food & Life GmbH",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 8196978",
+    "ref:vatin": "DE278839602",
+    "website": "https://mediterrane.eu/ka/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3394524393,
+  "lat": 49.0034409,
+  "lon": 8.3888182,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:floor": "0",
+    "addr:housenumber": "51",
+    "addr:postcode": "76137",
+    "addr:street": "Jollystraße",
+    "check_date": "2026-04-07",
+    "check_date:opening_hours": "2026-04-07",
+    "female:signed": "no",
+    "level": "0",
+    "male:signed": "no",
+    "name": "Tydora Hair",
+    "opening_hours": "Mo-Th 10:00-19:00; Fr 08:00-16:00; Su off",
+    "shop": "hairdresser",
+    "website": "https://tydorahair.de/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3395478136,
+  "lat": 49.0021037,
+  "lon": 8.3910489,
+  "tags": {
+    "direction": "270",
+    "historic": "memorial",
+    "inscription": "Hirschbrücke 1889-1891…",
+    "memorial": "plaque",
+    "name": "Hirschbrücke"
+  }
+},
+{
+  "type": "node",
+  "id": 3398396545,
+  "lat": 49.0047952,
+  "lon": 8.3913081,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "51",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "dentist",
+    "check_date:opening_hours": "2025-06-05",
+    "contact:phone": "+49 721 98613091",
+    "name": "Dres. Rüdiger und Winfried Klein",
+    "opening_hours": "Mo,Tu 08:00-12:00,13:00-17:00; We 08:00-13:00; Th 08:00-12:00,14:00-19:00; Fr 08:00-13:00"
+  }
+},
+{
+  "type": "node",
+  "id": 3470222951,
+  "lat": 49.0081810,
+  "lon": 8.3916679,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "19",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "place_of_worship",
+    "check_date": "2025-01-18",
+    "name": "Dreiraum",
+    "operator": "Dreiraum e.V.",
+    "religion": "christian",
+    "website": "https://www.dreiraum-ka.de"
+  }
+},
+{
+  "type": "node",
+  "id": 3473615496,
+  "lat": 49.0074293,
+  "lon": 8.3928954,
+  "tags": {
+    "check_date:opening_hours": "2026-04-28",
+    "clothes": "women;men;children;babies",
+    "contact:email": "hello_ka@glore.de",
+    "contact:fax": "+49 721 470 53 554",
+    "contact:website": "https://www.glore.de/Concept-Stores/Karlsruhe/",
+    "name": "glore",
+    "official_name": "glore Karlsruhe",
+    "old_name": "M. Öhlinger",
+    "opening_hours": "Mo-Fr 10:00-19:00; Sa 10:00-18:00",
+    "organic": "only",
+    "shop": "clothes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3473662393,
+  "lat": 49.0075915,
+  "lon": 8.3931673,
+  "tags": {
+    "check_date:opening_hours": "2026-04-28",
+    "clothes": "women",
+    "name": "Staudt",
+    "opening_hours": "Mo-Fr 10:00-18:30; Sa 11:00-17:00; PH off",
+    "operator": "Claudia Staudt",
+    "shop": "clothes",
+    "website": "https://www.staudt-mode.de/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3473662593,
+  "lat": 49.0078896,
+  "lon": 8.3936553,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "42a",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2026-04-27",
+    "name": "Bassmann Optik",
+    "opening_hours": "Tu-Fr 11:00-18:00; Sa 10:00-16:00",
+    "shop": "optician",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3473662693,
+  "lat": 49.0079289,
+  "lon": 8.3937508,
+  "tags": {
+    "check_date:opening_hours": "2026-04-27",
+    "name": "Sentner's",
+    "opening_hours": "Sa 10:00-16:00; Tu-Fr 10:00-13:00,14:00-18:00; PH off",
+    "shop": "jewelry",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3473662893,
+  "lat": 49.0081747,
+  "lon": 8.3934873,
+  "tags": {
+    "check_date:opening_hours": "2026-10-31",
+    "name": "Elli Banu",
+    "opening_hours": "Mo-Fr 10:30-18:00; Sa 10:30-16:00; PH off",
+    "shop": "boutique",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3490703434,
+  "lat": 49.0072302,
+  "lon": 8.3928891,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "85",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "ice_cream",
+    "check_date": "2026-01-27",
+    "description": "Yollie - the Popice Café",
+    "disused:amenity": "cafe",
+    "name": "Yollie",
+    "old_name": "Pâtisserie Ludwig",
+    "opening_hours": "Mo,Tu,Th,Fr 10:00-18:00; Sa,Su 09:30-18:00; We off",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 96884458",
+    "takeaway": "yes",
+    "website": "https://www.yollie.cafe/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3506002985,
+  "lat": 49.0010669,
+  "lon": 8.3939134,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "82",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "social_facility",
+    "check_date": "2025-11-07",
+    "check_date:opening_hours": "2025-11-07",
+    "contact:email": "atelier.b@bodelschwingh.de",
+    "contact:phone": "+49 721 3504920",
+    "contact:website": "https://bodelschwingh.de/atelier-b/",
+    "craft": "handicraft",
+    "description": "Kreativwerkstatt des Haus Bodelschwingh mit Ladenwerkstatt",
+    "level": "0",
+    "name": "atelier B:",
+    "opening_hours": "Mo-Fr 08:30-18:30; Sa,Su,PH off",
+    "operator": "Verein für evangelische Heimfürsorge Karlsruhe e.V.",
+    "shop": "art",
+    "social_facility": "workshop",
+    "social_facility:for": "mental_health",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3538953117,
+  "lat": 49.0032698,
+  "lon": 8.3940575,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "56",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "brand": "comazo",
+    "check_date:opening_hours": "2025-06-05",
+    "clothes": "underwear",
+    "contact:website": "http://www.comazo.de/",
+    "fair_trade": "yes",
+    "name": "comazo",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-16:00; Su,PH off",
+    "operator": "Comazo GmbH",
+    "organic": "yes",
+    "shop": "clothes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3609171303,
+  "lat": 49.0068340,
+  "lon": 8.3922461,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "95",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "check_date:opening_hours": "2024-04-22",
+    "name": "el corazón",
+    "opening_hours": "Mo-Fr 11:00-18:00, Sa 11:00-17:00",
+    "opening_hours:signed": "no",
+    "shop": "deli",
+    "website": "https://feinkost-karlsruhe.de/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3611324604,
+  "lat": 49.0012411,
+  "lon": 8.3939657,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "80",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "driving_school",
+    "branch": "City-Büro",
+    "contact:website": "http://www.fahrschule-vonbaeckmann.de/",
+    "level": "0",
+    "name": "Fahrschule von Baeckmann",
+    "opening_hours": "Mo-We,Fr 08:00-10:00, Mo-Th 11:00-18:00, Fr 11:00-16:00",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3634042231,
+  "lat": 49.0007913,
+  "lon": 8.3911723,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "27",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "check_date:opening_hours": "2026-01-01",
+    "clothes": "women;men",
+    "contact:email": "highstyle.karlsruhe@web.de",
+    "contact:facebook": "https://www.facebook.com/high.style.karlsruhe",
+    "contact:phone": "+49 721 3548785",
+    "name": "high style",
+    "official_name": "high style Karlsruhe",
+    "opening_hours": "Tu-Fr 15:00-18:30; Sa 10:00-13:30",
+    "second_hand": "only",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 3634042232,
+  "lat": 49.0007762,
+  "lon": 8.3913142,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "25",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "check_date:opening_hours": "2025-04-22",
+    "contact:phone": "+49 721 358060",
+    "contact:website": "https://www.metzgerei-brath.de/",
+    "name": "Brath",
+    "opening_hours": "Tu-Fr 07:00-13:00,15:00-18:30; Sa 07:30-12:30",
+    "operator": "Heiko Brath",
+    "shop": "butcher",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3634042233,
+  "lat": 49.0007347,
+  "lon": 8.3925614,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "13",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "amenity": "cafe",
+    "check_date:opening_hours": "2025-11-07",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Café Konditorei Bäckerei Lasch",
+    "opening_hours": "Mo-Fr 07:00-18:00; Sa 07:00-13:00",
+    "outdoor_seating": "yes",
+    "shop": "bakery",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3634042234,
+  "lat": 49.0008743,
+  "lon": 8.3935246,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "amenity": "ice_cream",
+    "check_date:opening_hours": "2026-01-01",
+    "indoor_seating": "yes",
+    "name": "Eiscafé Memo",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited",
+    "wheelchair:description": "Innenraum nur über eine Stufe erreichbar. Außenbewirtungsbereich, an dem auch bedient wird, ebenerdig erreichbar."
+  }
+},
+{
+  "type": "node",
+  "id": 3634042236,
+  "lat": 49.0009278,
+  "lon": 8.3935409,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "76137",
+    "addr:street": "Jollystraße",
+    "amenity": "fast_food",
+    "check_date:opening_hours": "2026-01-01",
+    "cuisine": "kebab;pizza",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Mayda",
+    "opening_hours": "11:00-22:00; Sa off",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 8203669",
+    "takeaway": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited",
+    "wheelchair:description": "Innenraum nur über mehrere Stufen erreichbar. Außenbewirtungsbereich an dem auch bedient wird ebenerdig erreichbar."
+  }
+},
+{
+  "type": "node",
+  "id": 3634042242,
+  "lat": 49.0010020,
+  "lon": 8.3909699,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "87",
+    "addr:postcode": "76137",
+    "addr:street": "Hirschstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2025-03-08",
+    "cuisine": "french",
+    "email": "info@lamer-karlsruhe.de",
+    "indoor_seating": "yes",
+    "name": "La Mer Fischrestaurant",
+    "opening_hours": "We-Fr,Su 11:30-14:00,17:30-22:00; Sa 17:30-22:00; Mo,Tu off",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 82477444",
+    "smoking": "no",
+    "website": "http://www.lamer-karlsruhe.de",
+    "website:menu": "http://www.lamer-karlsruhe.de/menu.html",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3656667026,
+  "lat": 49.0027665,
+  "lon": 8.3941302,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "64",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "name": "Ab Edelmetallhandel",
+    "shop": "watches"
+  }
+},
+{
+  "type": "node",
+  "id": 3686189870,
+  "lat": 49.0006503,
+  "lon": 8.3938840,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "84",
+    "addr:postcode": "76137",
+    "addr:street": "Karlstraße",
+    "amenity": "doctors",
+    "check_date:opening_hours": "2023-08-16",
+    "healthcare": "doctor",
+    "healthcare:speciality": "neurology",
+    "name": "Neurologische Gemeinschaftspraxis",
+    "opening_hours": "Mo-Fr 08:30-12:30, Mo,Tu,Th 15:00-17:30",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3700169303,
+  "lat": 49.0078965,
+  "lon": 8.3941337,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "23",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "doctors",
+    "check_date:opening_hours": "2026-04-28",
+    "description": "Schwerpunktpraxis Pneumologie",
+    "healthcare": "doctor",
+    "healthcare:speciality": "pulmonology",
+    "level": "2",
+    "name": "Praxis Dr. Schulz",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3708646408,
+  "lat": 49.0037735,
+  "lon": 8.3901069,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "42c",
+    "addr:postcode": "76133",
+    "addr:street": "Mathystraße",
+    "amenity": "doctors",
+    "contact:website": "http://www.psychotherapie-dr-feldhoff.de/",
+    "fixme": "in welchem Gebäude?",
+    "healthcare": "doctor",
+    "healthcare:speciality": "psychotherapist",
+    "healthcare:speciality:de": "Ärztin und ärztliche Psychotherapeutin",
+    "name": "Dr. med Ruth Feldhoff",
+    "opening_hours": "\"Sprechzeiten nach Vereinbarung\""
+  }
+},
+{
+  "type": "node",
+  "id": 3718877126,
+  "lat": 49.0028640,
+  "lon": 8.3941217,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "62",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "beauty": "nails",
+    "check_date:opening_hours": "2025-10-10",
+    "contact:website": "http://wanidas.de/",
+    "name": "Wanida's Thaimassage",
+    "opening_hours": "Mo-Fr 09:00-19:00; Sa 09:00-16:00",
+    "shop": "beauty",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3735254828,
+  "lat": 49.0046186,
+  "lon": 8.3923368,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "29a",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "amenity": "community_centre",
+    "amenity:note": "Laut Webseite finden hier keine Gottesdienste statt. Die Gottesdienste sind meistens in der kleinen Kirche. Daher haben die Räume wohl eher die Funktion eines Pfarrheims/Gemeindezentrums.",
+    "check_date:opening_hours": "2024-10-12",
+    "contact:website": "http://www.esg-karlsruhe.de",
+    "denomination": "protestant",
+    "level": "0",
+    "name": "Evangelische Studierendengemeinde Karlsruhe",
+    "opening_hours:signed": "no",
+    "operator": "ESG Karlsruhe",
+    "phone": "+49 721 816255",
+    "religion": "christian",
+    "short_name": "ESG",
+    "toilets:wheelchair": "yes",
+    "website": "https://esg-karlsruhe.de/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4246410043,
+  "lat": 49.0074151,
+  "lon": 8.3887987,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59a",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "restaurant",
+    "check_date:opening_hours": "2026-05-12",
+    "contact:email": "ka.himalayaspicy@gmail.com",
+    "contact:phone": "+49 721 47042529",
+    "contact:website": "https://www.himalayaspicy.de/",
+    "cuisine": "indian",
+    "diet:vegetarian": "yes",
+    "name": "Himalaya Spicy",
+    "opening_hours": "Tu-Fr 11:30-14:30,17:00-22:00, Sa,Su,PH 11:30-22:00, Mo 11:30-14:30, Mo 17:30-22:00; Tu off",
+    "operator": "Rajnesh Vashisht",
+    "outdoor_seating": "yes",
+    "payment:cards": "yes",
+    "payment:contactless": "yes",
+    "payment:debit_cards": "yes",
+    "start_date": "2025-04-22"
+  }
+},
+{
+  "type": "node",
+  "id": 4434725393,
+  "lat": 49.0076432,
+  "lon": 8.3936495,
+  "tags": {
+    "alt_name": "Marc Cain Store Karlsruhe",
+    "check_date:opening_hours": "2026-04-27",
+    "name": "Marccain",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-16:00; PH off",
+    "operator": "Marc Cain GmbH",
+    "shop": "boutique",
+    "surveillance": "indoor",
+    "wheelchair": "limited",
+    "wheelchair:description": "Umkleiden nicht geprüft, daher limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4434727191,
+  "lat": 49.0075934,
+  "lon": 8.3935251,
+  "tags": {
+    "check_date:opening_hours": "2026-04-27",
+    "name": "Lui's",
+    "opening_hours": "Mo-Fr 10:00-18:30; Sa 11:00-17:00",
+    "shop": "boutique",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4434768590,
+  "lat": 49.0074025,
+  "lon": 8.3931914,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "81",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "contact:email": "enagoldjuwelier@t-online.de",
+    "contact:website": "https://ena-gold.de/",
+    "level": "0",
+    "name": "Ena Gold",
+    "opening_hours": "Tu-Sa 11:00-16:00 || \"Öffnungszeiten nach Vereinbarung\"",
+    "operator": "Berna Senozan",
+    "shop": "jewelry"
+  }
+},
+{
+  "type": "node",
+  "id": 4434783689,
+  "lat": 49.0077447,
+  "lon": 8.3937720,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "name": "Serkan Sari",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-14:00; PH off",
+    "phone": "+49 721 26713",
+    "shop": "carpet",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4687035889,
+  "lat": 49.0079720,
+  "lon": 8.3859693,
+  "tags": {
+    "addr:housenumber": "8",
+    "addr:street": "Hans-Sachs-Straße",
+    "amenity": "dancing_school",
+    "check_date:opening_hours": "2026-09-07",
+    "level": "0",
+    "name": "Tanzgeist Karlsruhe",
+    "opening_hours:signed": "no",
+    "website": "https://tanzgeist-karlsruhe.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 4715572957,
+  "lat": 49.0057167,
+  "lon": 8.3903494,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "166",
+    "addr:postcode": "76133",
+    "addr:street": "Kriegsstraße",
+    "amenity": "studio",
+    "check_date": "2025-07-21",
+    "email": "studio.karlsruhe@SWR.de",
+    "name": "SWR Studio Karlsruhe",
+    "operator": "Südwestrundfunk",
+    "phone": "+49 721 1760",
+    "studio": "radio;television",
+    "website": "https://www.swr.de/unternehmen/organisation/studio-karlsruhe-104.html"
+  }
+},
+{
+  "type": "node",
+  "id": 4749076044,
+  "lat": 49.0065166,
+  "lon": 8.3873189,
+  "tags": {
+    "female": "no",
+    "male": "yes",
+    "name": "Brose Barbershop",
+    "opening_hours": "Mo-Fr 08:30-19:00; Sa 08:30-18:00",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 4759826701,
+  "lat": 49.0089579,
+  "lon": 8.3895319,
+  "tags": {
+    "amenity": "fast_food",
+    "check_date": "2026-06-02",
+    "cuisine": "pizza;pasta;turkish",
+    "diet:vegetarian": "yes",
+    "drive_through": "no",
+    "name": "Olala",
+    "opening_hours": "Tu-Su 09:00-22:00; PH 11:00-21:00",
+    "phone": "+49 721 93796426"
+  }
+},
+{
+  "type": "node",
+  "id": 4763718921,
+  "lat": 49.0046099,
+  "lon": 8.3938989,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "26",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "check_date:opening_hours": "2024-10-12",
+    "name": "Textilpflege am Karlstor",
+    "name:de": "Textilpflege am Karlstor",
+    "opening_hours": "Mo-Fr 08:30-18:00; Sa 09:00-12:30",
+    "payment:cash": "yes",
+    "shop": "dry_cleaning"
+  }
+},
+{
+  "type": "node",
+  "id": 4773499445,
+  "lat": 49.0030252,
+  "lon": 8.3889138,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "1",
+    "addr:postcode": "76137",
+    "addr:street": "Putlitzstraße",
+    "amenity": "post_office",
+    "brand": "Hermes",
+    "name": "Tabakhaus Batzler",
+    "opening_hours": "Mo-Fr 07:30-12:00, Sa 07:30-14:00; Su,PH off, Mo-Fr 14:00-19:00",
+    "phone": "+49 1522 3671951",
+    "post_office:brand": "Hermes",
+    "post_office:type": "post_partner",
+    "ref:Hermes": "660569",
+    "shop": "kiosk",
+    "source": "https://paketshop.myhermes.de/int/hpsf.html?shopid=660569",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4891909540,
+  "lat": 49.0087662,
+  "lon": 8.3897805,
+  "tags": {
+    "amenity": "cafe",
+    "check_date": "2026-03-02",
+    "check_date:opening_hours": "2026-03-02",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "mats",
+    "opening_hours": "Mo-Fr 11:00-24:00; Sa,Su,PH 14:00-24:00",
+    "outdoor_seating": "yes",
+    "panoramax": "28f1fcc4-ae3d-45bc-9cb5-db842f0e4bb3"
+  }
+},
+{
+  "type": "node",
+  "id": 4916468232,
+  "lat": 49.0074559,
+  "lon": 8.3916080,
+  "tags": {
+    "addr:postcode": "76133",
+    "amenity": "cafe",
+    "check_date": "2025-12-09",
+    "contact:instagram": "https://www.instagram.com/jagenau_cafe/",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Ja, genau!",
+    "opening_hours": "Mo-Fr 10:00-18:00;Sa-Su 11:00-18:00",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4933994861,
+  "lat": 49.0074673,
+  "lon": 8.3932980,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "79",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "restaurant",
+    "cuisine": "steak_house",
+    "diet:vegetarian": "yes",
+    "email": "info@brickandbone.de",
+    "name": "Brick + Bone",
+    "opening_hours": "Tu-Fr 12:00-15:00,18:00-24:00; Sa 17:00-24:00; Su 12:00-22:00; Mo off",
+    "opening_hours:kitchen": "Tu-Fr 12:00-14:30, 18:00-23:00; Sa 17:00-23:00; Su 12:00-21:00",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 205000",
+    "website": "https://www.brickandbone.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 5042605972,
+  "lat": 49.0088394,
+  "lon": 8.3897726,
+  "tags": {
+    "check_date": "2026-04-25",
+    "check_date:opening_hours": "2026-04-25",
+    "contact:instagram": "https://www.instagram.com/mittendrin_sozialerkiosk",
+    "name": "mittendrin",
+    "opening_hours": "Mo-Fr 07:30-14:00",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 5208745572,
+  "lat": 49.0068753,
+  "lon": 8.3923236,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "95",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "name": "el corazón",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-17:00",
+    "shop": "deli"
+  }
+},
+{
+  "type": "node",
+  "id": 5613589990,
+  "lat": 49.0007988,
+  "lon": 8.3914478,
+  "tags": {
+    "check_date:opening_hours": "2025-04-22",
+    "name": "Tomic",
+    "opening_hours": "Sa 07:30-13:30",
+    "shop": "farm"
+  }
+},
+{
+  "type": "node",
+  "id": 5632440188,
+  "lat": 49.0018169,
+  "lon": 8.3925342,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "13",
+    "addr:postcode": "76137",
+    "addr:street": "Augustastraße",
+    "amenity": "cafe",
+    "contact:email": "kontakt@copains-bistro.de",
+    "contact:phone": "+49 721 3350763",
+    "contact:website": "https://www.copains-bistro.de/",
+    "cuisine": "bistro",
+    "name": "Copains",
+    "old_name": "degners.com",
+    "opening_hours": "Tu-Sa 12:00-19:00",
+    "operator": "Jens Degner;Markus Sator",
+    "outdoor_seating": "yes",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5641892653,
+  "lat": 49.0086327,
+  "lon": 8.3914987,
+  "tags": {
+    "amenity": "pub",
+    "name": "Café Mixbar",
+    "opening_hours": "Su-Th 11:00-03:00; Fr,Sa 11:00-05:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5641892654,
+  "lat": 49.0087288,
+  "lon": 8.3915105,
+  "tags": {
+    "amenity": "pub",
+    "name": "Karisma Cafe Lounge",
+    "opening_hours:signed": "no",
+    "smoking": "dedicated",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5720647798,
+  "lat": 49.0086744,
+  "lon": 8.3921243,
+  "tags": {
+    "contact:website": "https://happypottery.de",
+    "level": "0",
+    "name": "Happy Pottery",
+    "opening_hours": "Th,Fr 15:00-20:00; Sa,Su 10:30-13:30,15:00-18:00; We \"nach Absprache\"",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "shop": "pottery"
+  }
+},
+{
+  "type": "node",
+  "id": 5838454285,
+  "lat": 49.0015092,
+  "lon": 8.3924851,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "76137",
+    "addr:street": "Jollystraße",
+    "check_date:opening_hours": "2026-09-10",
+    "clothes": "women",
+    "description": "Second-Hand-Boutique für die Frau",
+    "name": "Charisma",
+    "opening_hours": "Mo,Tu,Th,Fr 10:00-13:00,14:00-18:00; We,Sa 10:00-13:00",
+    "second_hand": "yes",
+    "shop": "clothes",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufen am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 5838581284,
+  "lat": 49.0070093,
+  "lon": 8.3921775,
+  "tags": {
+    "name": "do Sul - aus dem Süden",
+    "opening_hours": "Mo-Fr 11:00-18:30; Sa 11:00-16:00",
+    "shop": "interior_decoration"
+  }
+},
+{
+  "type": "node",
+  "id": 5981724080,
+  "lat": 49.0072225,
+  "lon": 8.3896251,
+  "tags": {
+    "beauty": "eyelash",
+    "check_date": "2026-11-18",
+    "check_date:opening_hours": "2026-11-18",
+    "level": "0",
+    "name": "Beauty MM",
+    "opening_hours": "Tu,Th 09:00-19:00; We,Fr 09:00-18:00; Sa-Mo,PH off",
+    "shop": "beauty",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6045842073,
+  "lat": 49.0089661,
+  "lon": 8.3897811,
+  "tags": {
+    "addr:housenumber": "5b",
+    "addr:street": "Leopoldstraße",
+    "check_date": "2025-10-21",
+    "check_date:service:bicycle:pump": "2025-10-21",
+    "contact:website": "https://www.vera-bike.de/",
+    "name": "Vera Bike",
+    "opening_hours": "PH off; Mo-Fr 10:00-13:00,14:00-18:00; Sa 10:00-14:00",
+    "phone": "+49 721 47008386",
+    "service:bicycle:pump": "no",
+    "service:bicycle:repair": "yes",
+    "service:bicycle:retail": "yes",
+    "shop": "bicycle",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6104267148,
+  "lat": 49.0069674,
+  "lon": 8.3915587,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "35a",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "check_date": "2026-01-15",
+    "check_date:opening_hours": "2026-01-15",
+    "contact:email": "info@orthokonzept.de",
+    "contact:phone": "+49 721 1208575",
+    "contact:website": "https://www.orthokonzept.de/",
+    "name": "OrthoKonzept",
+    "opening_hours": "Mo-Fr 09:00-13:00,14:00-18:00",
+    "shoes": "orthopedic",
+    "shoes:repair": "yes",
+    "shop": "shoes"
+  }
+},
+{
+  "type": "node",
+  "id": 6257701444,
+  "lat": 49.0072311,
+  "lon": 8.3925611,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "56",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "cafe",
+    "name": "Urban Coffee",
+    "opening_hours": "Tu-Sa 10:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6388276525,
+  "lat": 49.0045594,
+  "lon": 8.3886540,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2026-05-13",
+    "contact:email": "karlsruhe@diamondway-center.org",
+    "contact:phone": "+49 721 8305070",
+    "contact:website": "https://www.diamantweg-buddhismus.de/karlsruhe",
+    "denomination": "vajrayana",
+    "name": "Buddhistisches Zentrum Karlsruhe",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 6896603551,
+  "lat": 49.0085147,
+  "lon": 8.3863519,
+  "tags": {
+    "check_date": "2026-09-07",
+    "level": "0",
+    "name": "aras fliesen",
+    "opening_hours": "\"jederzeit nach telefonischer Vereinbarung\"",
+    "shop": "hardware"
+  }
+},
+{
+  "type": "node",
+  "id": 6911472220,
+  "lat": 49.0081309,
+  "lon": 8.3936138,
+  "tags": {
+    "check_date:opening_hours": "2026-11-07",
+    "level": "0",
+    "name": "Walk in Tatoo",
+    "opening_hours": "Mo-Sa 10:00-19:00; PH off",
+    "shop": "tattoo",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7126109486,
+  "lat": 49.0082866,
+  "lon": 8.3919379,
+  "tags": {
+    "addr:housenumber": "17",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "bar",
+    "check_date": "2025-07-31",
+    "contact:facebook": "https://www.facebook.com/TheDoorKarlsruhe",
+    "email": "info@the-door.bar",
+    "level": "-1",
+    "name": "The Door - Liquid Kitchen and Highballs",
+    "opening_hours": "Tu-Th 19:00-01:00; Fr-Sa 19:00-02:00",
+    "phone": "+4972147001760",
+    "website": "https://the-door.bar",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 7279641672,
+  "lat": 49.0046490,
+  "lon": 8.3939162,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "26",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "amenity": "doctors",
+    "fax": "+49 721 9822464",
+    "healthcare": "doctor",
+    "healthcare:speciality": "paediatrics",
+    "name": "Kinderarzt-Praxis Karlsruhe",
+    "opening_hours": "Mo 08:00-12:30,14:00-17:30; Tu 08:00-12:30,13:30-15:30; We 08:00-12:30; Th 08:00-12:30,13:30-15:30; Fr 08:00-14:00",
+    "operator": "May Mozannar",
+    "phone": "+49 721 812790"
+  }
+},
+{
+  "type": "node",
+  "id": 7750219675,
+  "lat": 49.0064118,
+  "lon": 8.3915282,
+  "tags": {
+    "amenity": "social_facility",
+    "check_date": "2026-10-18",
+    "contact:website": "https://www.agneshaus.de/",
+    "description": "Katholische Fachschule für Sozialpädagogik",
+    "name": "Agneshaus",
+    "operator:type": "religious"
+  }
+},
+{
+  "type": "node",
+  "id": 7896659222,
+  "lat": 49.0077792,
+  "lon": 8.3866119,
+  "tags": {
+    "check_date:opening_hours": "2026-05-12",
+    "contact:email": "karlsruhe@cryopoint.de",
+    "contact:phone": "+49 721 98237060",
+    "contact:website": "https://cryopoint.de/karlsruhe-zentrum/",
+    "name": "Cryopoint",
+    "opening_hours": "Mo 15:00-19:00; Tu-Fr 10:00-19:00; Sa 10:00-15:00; Su off",
+    "panoramax": "6b65ee7a-971a-4dcd-965d-87c72cddf716",
+    "shop": "beauty"
+  }
+},
+{
+  "type": "node",
+  "id": 8013575229,
+  "lat": 49.0083474,
+  "lon": 8.3929564,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "33",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "doctors",
+    "check_date": "2025-11-04",
+    "contact:email": "kontakt@janosovits-decker.de",
+    "contact:fax": "+49 721 26223",
+    "contact:phone": "+49 721 28190",
+    "contact:website": "https://www.janosovits-decker.de",
+    "healthcare": "doctor",
+    "healthcare:speciality": "general;orthopaedics;minor_injury",
+    "level": "3",
+    "name": "Dr. med. Ulrich Janosovits, Dr. med. Jörg Decker",
+    "opening_hours": "Mo-Fr 08:00-12:00; Mo; Tu; Th; Fr 15:00-17:30"
+  }
+},
+{
+  "type": "node",
+  "id": 8720695602,
+  "lat": 49.0079107,
+  "lon": 8.3940817,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "23",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "doctors",
+    "branch": "Praxis für Humangenetik",
+    "brand": "Synlab",
+    "brand:wikidata": "Q2376015",
+    "check_date:opening_hours": "2025-11-04",
+    "healthcare": "laboratory",
+    "healthcare:speciality": "biology",
+    "level": "1",
+    "name": "Synlab",
+    "opening_hours:signed": "no",
+    "phone": "+49 721 8933450",
+    "toilets:wheelchair": "no",
+    "website": "https://www.synlab.de/lab/karlsruhe",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8720695603,
+  "lat": 49.0079336,
+  "lon": 8.3941770,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "23",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "check_date:opening_hours": "2025-11-13",
+    "email": "info@kreischer-hairstyling.de",
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "name": "Simone Kreischer Hairstyling",
+    "opening_hours": "Mo-Fr 08:30-19:00; Sa 08:00-15:00",
+    "phone": "+49 721 22448",
+    "shop": "hairdresser",
+    "website": "https://kreischer-hairstyling.de/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 8767882125,
+  "lat": 49.0073946,
+  "lon": 8.3897097,
+  "tags": {
+    "amenity": "doctors",
+    "check_date:opening_hours": "2026-04-25",
+    "name": "Dr. med. Beate Weinschenk / Tatjana Schüz",
+    "opening_hours": "Mo,Th 08:30-12:00,16:00-18:00; Tu 08:30-12:00,17:00-19:00; We,Fr 08:30-12:00",
+    "phone": "+49 721 22881",
+    "website": "http://www.weinschenk-schuez.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 9123368361,
+  "lat": 49.0033786,
+  "lon": 8.3941474,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "56",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "check_date:opening_hours": "2025-06-05",
+    "name": "KASHKA",
+    "opening_hours": "Mo-Fr 10:00-19:00, Sa 10:00-16:00",
+    "operator": "Diakonie Karlsruhe",
+    "payment:cards": "no",
+    "payment:cash": "yes",
+    "phone": "+49 721 8314430",
+    "second_hand": "only",
+    "shop": "charity",
+    "website": "https://www.dw-karlsruhe.de/unsere-angebote/laeden-und-sachspenden/second-hand-laeden/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9174194042,
+  "lat": 49.0045871,
+  "lon": 8.3920104,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "2",
+    "addr:postcode": "76133",
+    "addr:street": "Friedenstraße",
+    "name": "lost echo",
+    "shop": "tattoo"
+  }
+},
+{
+  "type": "node",
+  "id": 9212022750,
+  "lat": 49.0086831,
+  "lon": 8.3917382,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "49",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "amenity": "bar",
+    "check_date": "2025-11-13",
+    "indoor_seating": "yes",
+    "name": "Salon Ruppel",
+    "opening_hours": "Tu-Th 18:00-01:00; Fr-Sa 18:00-03:00; Su 18:00-23:00; Mo off",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "yes",
+    "phone": "+49 178 8001040",
+    "website": "https://salon-ruppel.com"
+  }
+},
+{
+  "type": "node",
+  "id": 9383778918,
+  "lat": 49.0089246,
+  "lon": 8.3913698,
+  "tags": {
+    "addr:housenumber": "53",
+    "addr:postcode": "76135",
+    "addr:street": "Amalienstraße",
+    "amenity": "fast_food",
+    "contact:instagram": "gigi.karlsruhe",
+    "cuisine": "pasta;pizza",
+    "diet:gluten_free": "yes",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "disused:amenity": "restaurant",
+    "level": "0",
+    "name": "gigi.",
+    "old_name": "Beschde Pizza",
+    "opening_hours": "Mo-Th 11:00-22:30; Fr-Sa 11:00-23:00; Su 11:00-22:00",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 90990016",
+    "self_service": "yes",
+    "website": "https://gigi.delivery",
+    "website:menu": "https://gigi.sides-shop.com/articles",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9604309217,
+  "lat": 49.0072327,
+  "lon": 8.3928770,
+  "tags": {
+    "addr:postcode": "76133",
+    "amenity": "cafe",
+    "check_date": "2026-01-27",
+    "cuisine": "cake;coffee_shop;deli;ice_cream;sandwich",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Yollie",
+    "name:de": "Yollie - the Popice Café",
+    "opening_hours": "Mo,Tu,Th,Fr 10:00-18:00; Sa,Su 09:30-18:00; We off",
+    "phone": "+4972196884458",
+    "website": "https://www.yollie.cafe/"
+  }
+},
+{
+  "type": "node",
+  "id": 9660591207,
+  "lat": 49.0085702,
+  "lon": 8.3938570,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap",
+    "name": "Trink-/Marktbrunnen",
+    "operator": "Defekt",
+    "start_date": "2002"
+  }
+},
+{
+  "type": "node",
+  "id": 9757595607,
+  "lat": 49.0022616,
+  "lon": 8.3866959,
+  "tags": {
+    "addr:housenumber": "32",
+    "addr:street": "Roonstraße",
+    "amenity": "fast_food",
+    "check_date": "2026-10-29",
+    "check_date:opening_hours": "2026-10-29",
+    "contact:phone": "+49 721 827624",
+    "contact:website": "https://best-imbiss.eatbu.com",
+    "cuisine": "kebab;turkish;pizza",
+    "diet:halal": "only",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "dog": "no",
+    "drive_through": "no",
+    "indoor_seating": "yes",
+    "name": "Best Imbiss",
+    "opening_hours": "Mo-Sa 11:00-21:30; Su 12:00-21:30",
+    "outdoor_seating": "yes",
+    "payment:cards": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "payment:qr_code": "no",
+    "smoking": "no",
+    "source": "survey",
+    "takeaway": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9866548587,
+  "lat": 49.0013517,
+  "lon": 8.3881353,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "23a",
+    "addr:postcode": "76137",
+    "addr:street": "Roonstraße",
+    "amenity": "restaurant",
+    "changing_table": "yes",
+    "delivery": "no",
+    "disused:contact:website": "https://www.delidoze.de/",
+    "disused:name": "Deli Doze",
+    "email": "info@karlaundgut.de",
+    "kids_area": "no",
+    "level": "0",
+    "lunch": "menu",
+    "name": "Karla & gut",
+    "opening_hours": "Mo 12:00-15:00; Tu-Fr 12:00-22:00; Sa 12:00-23:00",
+    "outdoor_seating": "yes",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:qr_code": "no",
+    "phone": "+49 721 27664699",
+    "reservation": "yes",
+    "takeaway": "yes",
+    "website": "https://karlaundgut.de/",
+    "website:menu": "https://www.karlaundgut.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 9971031696,
+  "lat": 49.0037086,
+  "lon": 8.3939788,
+  "tags": {
+    "amenity": "community_centre",
+    "contact:email": "info@ccfa-ka.de",
+    "contact:phone": "+49 721 16038-0",
+    "contact:website": "https://www.ccfa-ka.de",
+    "name": "Centre Culturel Franco-Allemand",
+    "opening_hours": "Mo-We 09:30-12:30,14:00-17:00; Th 09:30-12:30,14:00-18:00; Fr 09:30-12:30"
+  }
+},
+{
+  "type": "node",
+  "id": 10053953485,
+  "lat": 49.0061546,
+  "lon": 8.3867507,
+  "tags": {
+    "amenity": "doctors",
+    "check_date:opening_hours": "2026-09-12",
+    "healthcare": "doctor",
+    "healthcare:speciality": "phlebology",
+    "healthcare:speciality:de": "Venenheilkunde",
+    "name": "Dr. med F. Erdlen",
+    "opening_hours": "Mo-Fr 09:00-12:00, Mo,We,Th 15:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 10237725908,
+  "lat": 49.0077082,
+  "lon": 8.3938201,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "71",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "contact:email": "info@dupario.de",
+    "contact:phone": "+49 7242 3391914",
+    "contact:website": "https://dupario.de/",
+    "name": "Dupario",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 11:00-15:00",
+    "shop": "perfumery",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10302721196,
+  "lat": 49.0088703,
+  "lon": 8.3922558,
+  "tags": {
+    "female:signed": "no",
+    "male:signed": "no",
+    "name": "Vali",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 10543160893,
+  "lat": 49.0087872,
+  "lon": 8.3917775,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "49",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "check_date": "2025-11-06",
+    "check_date:opening_hours": "2025-11-04",
+    "contact:instagram": "https://www.instagram.com/kioskameck24/",
+    "level": "0",
+    "name": "Kiosk am Eck 24",
+    "opening_hours": "Mo-Th 07:00-02:00, Fr-Su 00:00-00:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "kiosk",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10726887063,
+  "lat": 49.0045108,
+  "lon": 8.3879390,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "56A",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "amenity": "restaurant",
+    "contact:email": "info@indian-chowrasta.com",
+    "contact:phone": "+49 721 47035433",
+    "contact:website": "https://indian-chowrasta.com/",
+    "cuisine": "indian",
+    "level": "0",
+    "name": "Indian Chowrasta",
+    "opening_hours": "Tu-Su 11:30-14:00,17:30-22:30; Mo off",
+    "payment:apple_pay": "yes",
+    "payment:google_pay": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:v_pay": "yes",
+    "payment:visa": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10726917076,
+  "lat": 49.0045728,
+  "lon": 8.3874787,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "56b",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "amenity": "doctors",
+    "contact:email": "dr.a.horn@web.de",
+    "contact:phone": "+49 721 370303",
+    "description": "Facharzt für Neurologie und Psychiatrie, Rehabilitationswesen",
+    "healthcare": "doctor",
+    "healthcare:speciality": "neurology",
+    "level": "1",
+    "name": "Dr. med. Andreas Horn",
+    "opening_hours": "Mo 09:00-12:00,15:00-16:30; Tu 13:00-16:30; We 09:00-12:00; Th 09:00-12:00,15:00-16:30; Fr 09:00-12:00"
+  }
+},
+{
+  "type": "node",
+  "id": 10726933782,
+  "lat": 49.0045593,
+  "lon": 8.3874037,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "56b",
+    "addr:postcode": "76133",
+    "addr:street": "Gartenstraße",
+    "amenity": "driving_school",
+    "contact:phone": "+49 721 840 980 85",
+    "contact:website": "https://easy2drive.de/",
+    "level": "0",
+    "name": "easy2drive",
+    "opening_hours": "Mo-Fr 10:00-18:30"
+  }
+},
+{
+  "type": "node",
+  "id": 10726943709,
+  "lat": 49.0020728,
+  "lon": 8.3866735,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "31",
+    "addr:postcode": "76137",
+    "addr:street": "Roonstraße",
+    "check_date:opening_hours": "2026-10-29",
+    "contact:email": "info@siccasguitars.com",
+    "contact:phone": "+49 721 38143275",
+    "contact:website": "https://www.siccasguitars.de",
+    "name": "Siccas Guitars",
+    "official_name": "Siccas Guitars GmbH",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-15:00",
+    "operator": "Mirco Sicca",
+    "shop": "musical_instrument"
+  }
+},
+{
+  "type": "node",
+  "id": 11005717911,
+  "lat": 49.0119690,
+  "lon": 8.3952524,
+  "tags": {
+    "name": "Innenstadt-West",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 11155775089,
+  "lat": 49.0088115,
+  "lon": 8.3934793,
+  "tags": {
+    "amenity": "fast_food",
+    "check_date": "2026-04-12",
+    "cuisine": "burger",
+    "indoor_seating": "no",
+    "level": "0",
+    "name": "Pattyville",
+    "old_name": "Stephans Cafe",
+    "opening_hours": "Mo-Th 11:00-22:00; Fr-Sa 11:00-05:00; Su 13:00-22:00",
+    "outdoor_seating": "yes",
+    "start_date": "2025-04-05"
+  }
+},
+{
+  "type": "node",
+  "id": 11755139212,
+  "lat": 49.0077021,
+  "lon": 8.3874668,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "64",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "name": "K&L Mode",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 10:00-15:00; Su,PH off || \"sowie nach Vereinbarung\"",
+    "panoramax": "02a13ed8-04ee-4340-ab65-7e5321e0b71a",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 11835740742,
+  "lat": 49.0057102,
+  "lon": 8.3932473,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "148",
+    "addr:postcode": "76133",
+    "addr:street": "Kriegsstraße",
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "gynaecology",
+    "name": "Pränatalmedizin Baden",
+    "opening_hours": "Mo,We 08:30-14:00; Tu,Th 08:30-12:00,14:00-18:00; Fr 08:30-12:00",
+    "phone": "+49 721 92099900"
+  }
+},
+{
+  "type": "node",
+  "id": 11917481113,
+  "lat": 49.0056091,
+  "lon": 8.3900268,
+  "tags": {
+    "artwork_type": "installation",
+    "description": "Dezentrales Schild des Platzes der Grundrechte",
+    "image": "https://ka.stadtwiki.net/Datei:Grundrechte-8-vorne.jpg",
+    "image2": "https://ka.stadtwiki.net/Datei:Grundrechte-8-hinten.jpg",
+    "name": "Platz der Grundrechte",
+    "tourism": "artwork",
+    "website": "https://ka.stadtwiki.net/Platz_der_Grundrechte_-_Schild_8"
+  }
+},
+{
+  "type": "node",
+  "id": 11949228986,
+  "lat": 49.0029164,
+  "lon": 8.3899075,
+  "tags": {
+    "addr:housenumber": "43",
+    "addr:street": "Jollystraße",
+    "amenity": "dentist",
+    "check_date": "2025-08-10",
+    "check_date:opening_hours": "2025-08-10",
+    "healthcare": "dentist",
+    "name": "Dr. Volker Bracher",
+    "opening_hours": "Mo-Tu,Th 08:30-12:00,14:00-18:00; We,Fr 08:30-12:00; Sa-Su off",
+    "phone": "+49 721 813629"
+  }
+},
+{
+  "type": "node",
+  "id": 11949235200,
+  "lat": 49.0023610,
+  "lon": 8.3910003,
+  "tags": {
+    "direction": "39",
+    "historic": "memorial",
+    "inscription": "Hirschbrücke 1889-1891 erbaut von Hermann Schück zur Überquerung der drei Bahnlinien: …",
+    "material": "steel",
+    "memorial": "plaque",
+    "name": "Hirschbrücke",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 12103333441,
+  "lat": 49.0077054,
+  "lon": 8.3876981,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "62",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "contact:phone": "+49 721 849496",
+    "contact:website": "https://derfriseur-dogan.de/",
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "name": "der Friseur Dogan",
+    "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00; Mo,Su off",
+    "panoramax": "12af9b82-906e-4fc1-8f9e-89686d6c607c",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 12153940378,
+  "lat": 49.0021752,
+  "lon": 8.3888626,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:floor": "0",
+    "addr:housenumber": "14",
+    "addr:postcode": "76137",
+    "addr:street": "Boeckhstraße",
+    "check_date": "2026-04-23",
+    "check_date:opening_hours": "2024-09-06",
+    "level": "0",
+    "name": "Nah und Gut",
+    "opening_hours": "Mo-Fr 08:30-13:00,15:00-18:30; Sa 08:30-14:00",
+    "opening_hours:signed": "no",
+    "shop": "convenience",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12155800533,
+  "lat": 49.0063184,
+  "lon": 8.3892607,
+  "tags": {
+    "check_date": "2026-04-24",
+    "check_date:opening_hours": "2026-04-24",
+    "level": "0",
+    "name": "Teppichzentrum",
+    "opening_hours": "Mo-Fr 10:30-18:00; Sa 10:30-14:00",
+    "shop": "carpet"
+  }
+},
+{
+  "type": "node",
+  "id": 12155856015,
+  "lat": 49.0052260,
+  "lon": 8.3894429,
+  "tags": {
+    "artwork_type": "sculpture",
+    "name": "Jungbrunnen",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12169879501,
+  "lat": 49.0085817,
+  "lon": 8.3863859,
+  "tags": {
+    "amenity": "driving_school",
+    "name": "TIP Fahrschule + Sportbootschule GmbH",
+    "opening_hours": "Mo-Th 16:30-19:30",
+    "outdoor_seating": "no",
+    "website": "https://fahrschuletip.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 12289806711,
+  "lat": 49.0074606,
+  "lon": 8.3913468,
+  "tags": {
+    "amenity": "dojo",
+    "check_date": "2024-10-26",
+    "name": "Hi Gi Zen"
+  }
+},
+{
+  "type": "node",
+  "id": 12475735947,
+  "lat": 49.0077992,
+  "lon": 8.3939012,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Rosé",
+    "opening_hours": "We,Th 14:00-21:00; Fr,Sa 14:00-22:00; Su 12:00-19:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12520359963,
+  "lat": 49.0064549,
+  "lon": 8.3892365,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "1",
+    "addr:postcode": "76133",
+    "addr:street": "Viktoriastraße",
+    "amenity": "post_office",
+    "level": "0",
+    "name": "Deutsche Post Filiale 536",
+    "opening_hours": "Mo-Sa 09:00-18:00; PH closed",
+    "post_office": "post_annex",
+    "post_office:brand": "Deutsche Post",
+    "ref": "536",
+    "shop": "tobacco",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12520361305,
+  "lat": 49.0056564,
+  "lon": 8.3915967,
+  "tags": {
+    "addr:housenumber": "158",
+    "addr:street": "Kriegsstraße",
+    "amenity": "music_school",
+    "description": "Klavierunterricht für Kinder, Jugendliche und Erwachsene",
+    "name": "Katrin Düringer Klavierschule",
+    "phone": "+49 721 2038919",
+    "website": "https://www.katrin-dueringer.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12623161973,
+  "lat": 49.0074126,
+  "lon": 8.3888941,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "59a",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "contact:phone": "+49 721 46717888",
+    "name": "Sabaidi",
+    "opening_hours": "Tu-Sa 10:00-20:00; Su,Mo,PH off",
+    "operator": "Klattisak Nonthanum",
+    "phone": "+49 721 9158 1748",
+    "shop": "massage",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12623234572,
+  "lat": 49.0069502,
+  "lon": 8.3905279,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "43",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "after_school": "yes",
+    "amenity": "kindergarten",
+    "contact:email": "schuelerhort-sophienstrasse@sjb.karlsruhe.de",
+    "contact:phone": "+49 721 1205985",
+    "contact:website": "https://www.karlsruhe.de/bildung-soziales/kinderbetreuung/schulkindbetreuung/schuelerhorte/staedtischer-schuelerhort-sophienstrasse",
+    "name": "Schülerhort Sophienstraße",
+    "operator": "Stadt Karlsruhe",
+    "operator:type": "government",
+    "operator:wikidata": "Q1040"
+  }
+},
+{
+  "type": "node",
+  "id": 12765530790,
+  "lat": 49.0028684,
+  "lon": 8.3926845,
+  "tags": {
+    "direction": "57",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Dr. Ernst Beck, Jg. 1885, 'Schutzhaft' 1938, Dachau, ermordet 14.11.1938",
+    "memorial": "stolperstein",
+    "memorial:addr": "Mathystraße 26a, Karlsruhe",
+    "name": "Dr. Ernst Beck",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1885-12-18",
+    "person:date_of_death": "1938-11-14",
+    "start_date": "2014-05-20",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/221",
+    "wikidata": "Q129767713",
+    "wikimedia_commons": "File:Stolperstein Ernst Beck.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12765530792,
+  "lat": 49.0052734,
+  "lon": 8.3879261,
+  "tags": {
+    "direction": "180",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Emma Fürst, geb. Leoni, Jg. 1866, vor Deportation, Flucht in den Tod, 20.8.1942",
+    "memorial": "stolperstein",
+    "memorial:addr": "Kriegsstraße 97a, Karlsruhe",
+    "name": "Emma Fürst",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1866-06-21",
+    "person:date_of_death": "1942-08-20",
+    "start_date": "2014-05-20",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/1137",
+    "wikidata": "Q129767760",
+    "wikimedia_commons": "File:Stolperstein Emma Fürst.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12768367876,
+  "lat": 49.0075415,
+  "lon": 8.3931114,
+  "tags": {
+    "addr:floor": "0",
+    "amenity": "cafe",
+    "check_date": "2025-04-19",
+    "cuisine": "coffee_shop",
+    "level": "0",
+    "name": "ESPRESSOBAR",
+    "outdoor_seating": "yes",
+    "payment:cards": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12780083261,
+  "lat": 49.0015876,
+  "lon": 8.3924185,
+  "tags": {
+    "direction": "219",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Lina Fabry, Jg. 1891, eingewiesen 1931, Heilanstalt Illenau, 'verlegt' 27.5.1940, Grafeneck, ermordet 27.5.1940, 'Aktion T4'",
+    "memorial": "stolperstein",
+    "memorial:addr": "Jollystraße 19, Karlsruhe",
+    "name": "Lina Fabry",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1891",
+    "person:date_of_death": "1940-05-27",
+    "start_date": "2016-03-18",
+    "wikidata": "Q129767978",
+    "wikimedia_commons": "File:Stolperstein Lina Fabry.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12787226934,
+  "lat": 49.0065099,
+  "lon": 8.3887108,
+  "tags": {
+    "direction": "183",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Max Billmann, Jg. 1907, verhaftet 1936, verurteilt § 175, Gefängnis Karlsruhe, entlassen Jan. 1937, Flucht in den Tod, 14. Sept. 1937",
+    "memorial": "stolperstein",
+    "memorial:addr": "Viktoriastraße 7, Karlsruhe",
+    "name": "Max Billmann",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1907",
+    "person:date_of_death": "1937-09-14",
+    "start_date": "2023-03-17",
+    "website": "https://www.stolpersteine-homosexuelle.de/max-valentin-billmann",
+    "wikidata": "Q130220473",
+    "wikimedia_commons": "File:Stolperstein für Max Billmann (Karlsruhe).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12787226936,
+  "lat": 49.0065923,
+  "lon": 8.3889494,
+  "tags": {
+    "direction": "2",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Annelotte Weil, Jg. 1921, deportiert 1941, Riga, ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Viktoriastraße 8, Karlsruhe",
+    "name": "Annelotte Weil",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1921-04-25",
+    "start_date": "2023-03-17",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/4545",
+    "wikidata": "Q130220474",
+    "wikimedia_commons": "File:Stolperstein für Annelotte Weil (Karlsruhe).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12788036614,
+  "lat": 49.0086607,
+  "lon": 8.3902139,
+  "tags": {
+    "direction": "58",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Jenny Weglein, geb. Althof, Jg. 1882, deportiert 1940, Gurs, interniert Drancy, 1942 Auschwitz, ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Leopoldstraße 7b, Karlsruhe",
+    "name": "Jenny Weglein",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1882-10-02",
+    "start_date": "2021-10-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/4564",
+    "wikidata": "Q129767909",
+    "wikimedia_commons": "File:Stolperstein Jenny Weglein.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12788036615,
+  "lat": 49.0086615,
+  "lon": 8.3902131,
+  "tags": {
+    "direction": "58",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Julius Weglein, Jg. 1915, deportiert 1940, Gurs, interniert Drancy, 1942 Auschwitz, ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Leopoldstraße 7b, Karlsruhe",
+    "name": "Julius Weglein",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1915-05-11",
+    "start_date": "2021-10-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/4443",
+    "wikidata": "Q129767932",
+    "wikimedia_commons": "File:Stolperstein Julius Weglein.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12788036616,
+  "lat": 49.0086624,
+  "lon": 8.3902123,
+  "tags": {
+    "direction": "58",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Josef Weglein, Jg. 1867, deportiert 1940, Gurs, interniert Drancy, 1942 Auschwitz, ermordet",
+    "memorial": "stolperstein",
+    "memorial:addr": "Leopoldstraße 7b, Karlsruhe",
+    "name": "Josef Weglein",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1867-02-18",
+    "start_date": "2021-10-18",
+    "website": "https://gedenkbuch.karlsruhe.de/namen/4563",
+    "wikidata": "Q129767926",
+    "wikimedia_commons": "File:Stolperstein Josef Weglein.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12788036618,
+  "lat": 49.0064952,
+  "lon": 8.3891443,
+  "tags": {
+    "direction": "183",
+    "historic": "memorial",
+    "inscription": "Hier wohnte, Hedwig Karrer, Jg. 1894, eingewiesen 1911, Heilanstalt Kork, 'verlegt' 23.10.1940, Grafeneck, ermordet 23.10.1940, 'Aktion T4'",
+    "memorial": "stolperstein",
+    "memorial:addr": "Viktoriastraße 1, Karlsruhe",
+    "name": "Hedwig Karrer",
+    "network": "Stolpersteine Karlsruhe",
+    "person:date_of_birth": "1894",
+    "person:date_of_death": "1940-10-23",
+    "start_date": "2016-03-18",
+    "wikidata": "Q129767830",
+    "wikimedia_commons": "File:Stolperstein für Hedwig Karrer (Karlsruhe).jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 12840311839,
+  "lat": 49.0030242,
+  "lon": 8.3892247,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "49",
+    "addr:postcode": "76137",
+    "addr:street": "Jollystraße",
+    "check_date:opening_hours": "2026-05-16",
+    "email": "mail@loeb.de",
+    "name": "LÖB High-Fidelity",
+    "opening_hours:signed": "no",
+    "phone": "+49 721 22341",
+    "shop": "hifi"
+  }
+},
+{
+  "type": "node",
+  "id": 12924872005,
+  "lat": 49.0009363,
+  "lon": 8.3924573,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "14",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "amenity": "events_venue",
+    "disused:office": "consulting",
+    "name": "ums’egg",
+    "old_name:-2026": "Frauen & Business",
+    "website": "https://www.metzgerei-brath.de/pages/ums-egg"
+  }
+},
+{
+  "type": "node",
+  "id": 12950474190,
+  "lat": 49.0071014,
+  "lon": 8.3923195,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "60",
+    "addr:postcode": "76133",
+    "addr:street": "Waldstraße",
+    "amenity": "cafe",
+    "cuisine": "french",
+    "indoor_seating": "yes",
+    "name": "Le Renard",
+    "opening_hours": "Mo-Fr 09:00-22:30; Sa 10:00-22:30",
+    "outdoor_seating": "yes",
+    "website": "https://www.le-renard-karlsruhe.de"
+  }
+},
+{
+  "type": "node",
+  "id": 13015810771,
+  "lat": 49.0056453,
+  "lon": 8.3875045,
+  "tags": {
+    "clothes": "suits",
+    "name": "Dom",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 13015814891,
+  "lat": 49.0076646,
+  "lon": 8.3933273,
+  "tags": {
+    "name": "Küchen by Hofmeister",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "shop": "kitchen"
+  }
+},
+{
+  "type": "node",
+  "id": 13017393133,
+  "lat": 49.0087176,
+  "lon": 8.3926827,
+  "tags": {
+    "check_date:opening_hours": "2025-11-04",
+    "female": "yes",
+    "male": "yes",
+    "name": "Haarlounge Estrella",
+    "opening_hours:signed": "no",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "node",
+  "id": 13036153750,
+  "lat": 49.0016067,
+  "lon": 8.3882573,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "23a",
+    "addr:postcode": "76137",
+    "addr:street": "Roonstraße",
+    "check_date": "2025-07-30",
+    "email": "karlsruhe@cargoesbike.de",
+    "level": "0",
+    "name": "CARGOESBIKE",
+    "opening_hours": "We-Fr 10:00-18:00; Sa \"nach Vereinbarung\"; PH off",
+    "phone": "+49 155 63491430",
+    "ref:vatin": "DE353997424",
+    "shop": "bicycle",
+    "website": "https://cargoesbike.de/karlsruhe/"
+  }
+},
+{
+  "type": "node",
+  "id": 13065609129,
+  "lat": 49.0010046,
+  "lon": 8.3907181,
+  "tags": {
+    "information": "guidepost",
+    "name": "Hirschstraße/Klauprechtstraße",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 13070833678,
+  "lat": 49.0075188,
+  "lon": 8.3868901,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "25",
+    "addr:postcode": "76133",
+    "addr:street": "Reinhold-Frank-Straße",
+    "brand": "Bäcker Görtz",
+    "brand:wikidata": "Q97572517",
+    "check_date": "2026-09-10",
+    "contact:phone": "+49 721 15113535",
+    "contact:website": "https://www.baeckergoertz.de/",
+    "level": "0",
+    "name": "Bäcker Görtz",
+    "opening_hours": "Mo-Fr 06:30-18:30; Sa 06:30-15:00; Su 07:30-12:00",
+    "shop": "bakery",
+    "start_date": "2026-05-21",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13286241725,
+  "lat": 49.0085467,
+  "lon": 8.3925047,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "39",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "beauty": "nails",
+    "contact:phone": "+49 721 2495054",
+    "name": "Beauty Lounge",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:00-14:00 || \"nach Vereinbarung\"",
+    "shop": "beauty",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufen am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 13286241726,
+  "lat": 49.0084779,
+  "lon": 8.3926946,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "37",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "contact:mobile": "+49 171 5344556",
+    "name": "Antikart",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 10:00-14:00",
+    "operator": "Ralf Durbass",
+    "shop": "antiques",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufe am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 13286275867,
+  "lat": 49.0086346,
+  "lon": 8.3922506,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "43",
+    "addr:postcode": "76133",
+    "addr:street": "Amalienstraße",
+    "contact:phone": "+49 721 467112641",
+    "male": "yes",
+    "name": "Martin David",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "shop": "hairdresser",
+    "wheelchair": "no",
+    "wheelchair:description": "Stufe am Eingang"
+  }
+},
+{
+  "type": "node",
+  "id": 13321780515,
+  "lat": 49.0075896,
+  "lon": 8.3916544,
+  "tags": {
+    "addr:floor": "0",
+    "check_date": "2026-01-15",
+    "check_date:opening_hours": "2026-01-15",
+    "level": "0",
+    "name": "Mode Parc",
+    "opening_hours": "Mo,We-Fr 10:00-16:00",
+    "shop": "tailor",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13764670001,
+  "lat": 49.0025404,
+  "lon": 8.3922657,
+  "tags": {
+    "addr:housenumber": "35",
+    "addr:postcode": "76133",
+    "addr:street": "Mathystraße",
+    "amenity": "doctors",
+    "email": "info@augenheilkunde-karlsruhe.de",
+    "name": "Augenarztpraxis Dr. Med. Ziegler",
+    "phone": "+49 721 816550",
+    "website": "https://augenheilkunde-karlsruhe.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 13922928890,
+  "lat": 49.0008914,
+  "lon": 8.3891670,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "39",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "alt_name": "der evenTRaum",
+    "amenity": "events_venue",
+    "contact:email": "kontakt@der-eventraum.de",
+    "contact:mobile": "+49 160 97459408",
+    "contact:website": "https://www.der-eventraum.de/",
+    "name": "La vie est belle"
+  }
+},
+{
+  "type": "node",
+  "id": 13922931931,
+  "lat": 49.0044746,
+  "lon": 8.3919943,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "2",
+    "addr:postcode": "76133",
+    "addr:street": "Friedenstraße",
+    "contact:facebook": "https://www.facebook.com/Permanentbeautybyjessicakreissl/",
+    "contact:mobile": "+49 170 1107399",
+    "name": "Permanent Beauty",
+    "shop": "beauty"
+  }
+},
+{
+  "type": "node",
+  "id": 13965827101,
+  "lat": 49.0008831,
+  "lon": 8.3891623,
+  "tags": {
+    "addr:housenumber": "39",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "amenity": "cafe",
+    "check_date": "2026-05-21",
+    "name": "La vie est belle",
+    "website": "https://www.der-eventraum.de/"
+  }
+},
+{
+  "type": "node",
+  "id": 14071236058,
+  "lat": 49.0022660,
+  "lon": 8.3872469,
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "28",
+    "addr:postcode": "76137",
+    "addr:street": "Roonstraße",
+    "amenity": "hospital",
+    "contact:email": "psychiatrie-tagesklinik@klinikum-karlsruhe.de",
+    "contact:phone": "+49 721 931730",
+    "contact:website": "https://www.klinikum-karlsruhe.de/einrichtungen/psychiatrische-kliniken/psychiatrie-und-psychotherapeutische-medizin/allgemeines/leistungsspektrum/tagesklinik-fuer-allgemeinpsychiatrie/",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Tagesklinik für Allgemeinpsychiatrie",
+    "operator": "Städtisches Klinikum Karlsruhe gGmbH"
+  }
+},
+{
+  "type": "node",
+  "id": 14155791401,
+  "lat": 49.0061186,
+  "lon": 8.3935130,
+  "tags": {
+    "addr:housenumber": "9",
+    "addr:street": "Sophienstraße",
+    "check_date": "2026-09-05",
+    "check_date:opening_hours": "2026-09-05",
+    "name": "Dampfzwerg",
+    "opening_hours": "Mo-We, Fr-Sa 10:00-18:00",
+    "phone": "+49721 95788616",
+    "shop": "tobacco"
+  }
+},
+{
+  "type": "node",
+  "id": 14172771406,
+  "lat": 49.0014071,
+  "lon": 8.3940298,
+  "tags": {
+    "amenity": "brothel",
+    "name": "Karlsstraße 78 (Hostessenwohnungen)",
+    "service:private_video_booth": "no",
+    "website": "https://www.ladies.de/karlsruhe/sex-anzeigen?umkreis=20&suchtext=Karlstra%C3%9Fe+78&adresse=45804"
+  }
+},
+{
+  "type": "way",
+  "id": 90197889,
+  "center": {
+    "lat": 49.0065984,
+    "lon": 8.3918540
+  },
+  "nodes": [
+    1252779255,
+    1252778756,
+    1252779076,
+    1252779394,
+    1252779871,
+    1252778928,
+    1252778811,
+    621900099,
+    1045758278,
+    2038689389,
+    1252779255
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "27",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "social_facility",
+    "building": "apartments",
+    "building:levels": "4",
+    "check_date": "2026-10-18",
+    "name": "Elisabethenhaus",
+    "roof:levels": "1",
+    "social_facility": "assisted_living",
+    "social_facility:for": "senior"
+  }
+},
+{
+  "type": "way",
+  "id": 90440354,
+  "center": {
+    "lat": 49.0026529,
+    "lon": 8.3909568
+  },
+  "nodes": [
+    1049202535,
+    3394524450,
+    1049202486,
+    3394524444,
+    3394590288,
+    1049202525,
+    1049202531,
+    3394590508,
+    3394590505,
+    3394590506,
+    3394590507,
+    1049202481,
+    3394524447,
+    3394524446,
+    3394524449,
+    3394524448,
+    1049202535
+  ],
+  "tags": {
+    "access": "yes",
+    "leisure": "playground",
+    "name": "Sonntagplatz",
+    "name:etymology:wikidata": "Q138991568",
+    "place": "square",
+    "wheelchair": "limited",
+    "wikidata": "Q138992029"
+  }
+},
+{
+  "type": "way",
+  "id": 98044042,
+  "center": {
+    "lat": 49.0042269,
+    "lon": 8.3923071
+  },
+  "nodes": [
+    1134534114,
+    1134534438,
+    1134534696,
+    1134534568,
+    1319489202,
+    1319488845,
+    1134534280,
+    1134534114
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "3",
+    "addr:postcode": "76133",
+    "addr:street": "Friedenstraße",
+    "amenity": "kindergarten",
+    "building": "yes",
+    "check_date": "2026-07-24",
+    "name": "Evangelischer Kindergarten Friedenstraße"
+  }
+},
+{
+  "type": "way",
+  "id": 98307696,
+  "center": {
+    "lat": 49.0034874,
+    "lon": 8.3930004
+  },
+  "nodes": [
+    1319488492,
+    7093758809,
+    1137449590,
+    7093758808,
+    2486828376,
+    1137449589,
+    1137449564,
+    7093758837,
+    1137449577,
+    1137449579,
+    2486828375,
+    1137449570,
+    7093758790,
+    7093758812,
+    1319488627,
+    7093758811,
+    1048916672,
+    7093758810,
+    1048916614,
+    1319488492
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "10-14",
+    "addr:postcode": "76133",
+    "addr:street": "Redtenbacherstraße",
+    "amenity": "social_facility",
+    "check_date": "2024-09-19",
+    "name": "Friedensheim",
+    "operator": "Badischer Landesverein für Innere Mission",
+    "social_facility": "nursing_home"
+  }
+},
+{
+  "type": "way",
+  "id": 109312480,
+  "center": {
+    "lat": 49.0083943,
+    "lon": 8.3917633
+  },
+  "nodes": [
+    1251737385,
+    1251737273,
+    1251737130,
+    1251737024,
+    1251737332,
+    1251737238,
+    1251737085,
+    1251737217,
+    1251737385
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "15",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "kindergarten",
+    "building": "yes",
+    "check_date": "2026-06-10",
+    "description": "Sitz der Kindertagesstätte Naseweis der Pro Liberis gGmbH",
+    "name": "Kindertagesstätte Naseweis",
+    "phone": "+49 721 53073177",
+    "website": "https://pro-liberis.org/kinderbetreuung/standorte/naseweis/"
+  }
+},
+{
+  "type": "way",
+  "id": 109312514,
+  "center": {
+    "lat": 49.0080639,
+    "lon": 8.3922089
+  },
+  "nodes": [
+    3664415987,
+    3664415986,
+    3664416000,
+    1251737389,
+    1251737242,
+    1251737134,
+    1251737335,
+    4718421723,
+    1251737201,
+    1251737093,
+    1251737117,
+    1251737513,
+    1251737320,
+    1251737230,
+    3664415989,
+    3664415987
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "25b",
+    "addr:postcode": "76133",
+    "addr:street": "Hirschstraße",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Hagia Sophia Moschee",
+    "phone": "+49 721 1519397",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 109430924,
+  "center": {
+    "lat": 49.0026491,
+    "lon": 8.3873586
+  },
+  "nodes": [
+    1252655857,
+    1252656266,
+    1252656108,
+    1252655661,
+    1252655675,
+    1252656039,
+    1252655834,
+    1252655821,
+    1252655610,
+    1252655706,
+    1252655857
+  ],
+  "tags": {
+    "access": "yes",
+    "leisure": "playground",
+    "name": "Spiel- und Sportanlage Roonstraße 26c",
+    "operator": "Stadt Karlsruhe",
+    "source": "LA-KA",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 109430970,
+  "center": {
+    "lat": 49.0027657,
+    "lon": 8.3868135
+  },
+  "nodes": [
+    1252655921,
+    1252656251,
+    1252655841,
+    1252655971,
+    1252656150,
+    1252655805,
+    1252655674,
+    1829302636,
+    1252655921
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "17",
+    "addr:postcode": "76137",
+    "addr:street": "Brauerstraße",
+    "amenity": "restaurant",
+    "building": "yes",
+    "check_date:opening_hours": "2023-06-09",
+    "cuisine": "asian",
+    "delivery": "yes",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "kids_area": "no",
+    "name": "Saigon",
+    "opening_hours": "Mo-Fr 11:30-15:00,17:00-21:00; Sa off; Su,PH 12:00-22:00",
+    "outdoor_seating": "no",
+    "phone": "+49 721 2059881",
+    "source": "LA-KA",
+    "takeaway": "yes",
+    "toilets:wheelchair": "no",
+    "website": "https://www.saigon-asia-imbiss.de/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 111623077,
+  "center": {
+    "lat": 49.0051256,
+    "lon": 8.3896857
+  },
+  "nodes": [
+    1271255906,
+    1271255425,
+    1271255136,
+    1271255315,
+    1271256270,
+    1271255991,
+    1271255727,
+    1271255443,
+    1271255144,
+    1271256082,
+    1271255840,
+    1271255550,
+    1271255906
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "83",
+    "addr:postcode": "76133",
+    "addr:street": "Kriegsstraße",
+    "amenity": "social_facility",
+    "building": "yes",
+    "check_date": "2024-08-06",
+    "contact:website": "http://www.acabelle.de/",
+    "name": "Acabelle de Fleur",
+    "operator": "Acabelle de Fleur GmbH",
+    "operator:type": "private",
+    "social_facility": "group_home",
+    "social_facility:for": "senior"
+  }
+},
+{
+  "type": "way",
+  "id": 160612274,
+  "center": {
+    "lat": 49.0084272,
+    "lon": 8.3903266
+  },
+  "nodes": [
+    1726639155,
+    1726639153,
+    1726639159,
+    1726639161,
+    12103991061,
+    12103991060,
+    12103991055,
+    12103991069,
+    12103991063,
+    472982804,
+    472982806,
+    472982808,
+    1726639155
+  ],
+  "tags": {
+    "amenity": "school",
+    "check_date": "2026-11-23",
+    "email": "poststelle@leopold-ghs-ka.schule.bwl.de",
+    "name": "Leopoldschule",
+    "phone": "+49 7231 1334695",
+    "website": "http://www.leopoldschule-karlsruhe.de",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 160614498,
+  "center": {
+    "lat": 49.0066383,
+    "lon": 8.3940563
+  },
+  "nodes": [
+    1726647489,
+    1726647499,
+    1726647501,
+    1252448520,
+    1252448389,
+    1252448410,
+    1252448532,
+    1252448402,
+    1252448395,
+    1252448449,
+    4057042021,
+    1252448494,
+    3491843836,
+    1726647489
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "36-38",
+    "addr:postcode": "76133",
+    "addr:street": "Karlstraße",
+    "amenity": "university",
+    "contact:website": "http://karlshochschule.de",
+    "fee": "yes",
+    "isced:level": "5",
+    "name": "Karlshochschule International University",
+    "official_name": "Karlshochschule International University - Staatlich anerkannte Fachhochschule Karlsruhe der Karlshochschule gemeinnützige GmbH",
+    "old_name": "Merkur International University of Applied Sciences",
+    "operator": "Karlshochschule gGmbH",
+    "operator:type": "private",
+    "wikidata": "Q1733921",
+    "wikipedia": "de:Karlshochschule International University"
+  }
+},
+{
+  "type": "way",
+  "id": 166121007,
+  "center": {
+    "lat": 49.0047489,
+    "lon": 8.3872726
+  },
+  "nodes": [
+    3454699535,
+    1776022812,
+    1776022811,
+    1268185984,
+    1724197685,
+    1043780440,
+    1043780397,
+    1772827160,
+    1043780400,
+    1268185847,
+    1268185966,
+    1268185900,
+    1043780446,
+    1268185740,
+    3454699535
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "1c",
+    "addr:postcode": "76133",
+    "addr:street": "Brauerstraße",
+    "amenity": "fuel",
+    "brand": "Esso",
+    "brand:wikidata": "Q867662",
+    "brand:wikipedia": "en:Esso",
+    "compressed_air": "yes",
+    "email": "essokarlsruhe@gmx.de",
+    "fuel:1_25": "no",
+    "fuel:1_50": "no",
+    "fuel:GTL_diesel": "no",
+    "fuel:HGV_diesel": "no",
+    "fuel:biodiesel": "no",
+    "fuel:cng": "no",
+    "fuel:diesel": "yes",
+    "fuel:e10": "yes",
+    "fuel:e85": "no",
+    "fuel:lpg": "no",
+    "fuel:octane_100": "no",
+    "fuel:octane_80": "no",
+    "fuel:octane_91": "no",
+    "fuel:octane_92": "no",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "maxheight": "3.45",
+    "name": "Esso",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su 08:00-22:00",
+    "operator": "Esso",
+    "payment:dkv": "yes",
+    "payment:esso_card": "yes",
+    "payment:euroshell": "yes",
+    "payment:routex": "no",
+    "payment:uta": "yes",
+    "phone": "+49 721 849791",
+    "wheelchair": "no",
+    "wheelchair:description": "Tankstellenshop nur über hohen Bordstein zugänglich"
+  }
+},
+{
+  "type": "way",
+  "id": 171575164,
+  "center": {
+    "lat": 49.0019286,
+    "lon": 8.3895808
+  },
+  "nodes": [
+    1825851483,
+    1320515809,
+    1825851486,
+    1320515546,
+    1320515707,
+    1320515483,
+    1320515588,
+    1825851485,
+    1825851484,
+    1825851483
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "2",
+    "addr:postcode": "76137",
+    "addr:street": "Lenzstraße",
+    "amenity": "restaurant",
+    "building": "yes",
+    "check_date:opening_hours": "2026-05-16",
+    "indoor_seating": "yes",
+    "name": "Vin fou",
+    "opening_hours": "Tu-Fr 17:30-23:00+; Sa 18:00-23:00+",
+    "outdoor_seating": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 172993984,
+  "center": {
+    "lat": 49.0008873,
+    "lon": 8.3885941
+  },
+  "nodes": [
+    1320810048,
+    1838255102,
+    1838255120,
+    1320809856,
+    1320810048
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:housenumber": "41",
+    "addr:postcode": "76137",
+    "addr:street": "Klauprechtstraße",
+    "amenity": "cafe",
+    "building:part": "commercial",
+    "check_date": "2026-02-19",
+    "check_date:opening_hours": "2026-02-19",
+    "diet:vegetarian": "yes",
+    "email": "kontakt@klauprecht.com",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Klauprecht",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa,Su 09:00-17:00",
+    "operator": "Klauprecht 41 GmbH",
+    "outdoor_seating": "yes",
+    "phone": "+49 721 90990042",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:wheelchair": "no",
+    "website": "https://klauprecht.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 180081490,
+  "center": {
+    "lat": 49.0048946,
+    "lon": 8.3875690
+  },
+  "nodes": [
+    1043780441,
+    1905145323,
+    1905145326,
+    1043780449,
+    1043780441
+  ],
+  "tags": {
+    "amenity": "car_wash",
+    "automated": "yes",
+    "building": "yes",
+    "name": "Esso Car Wash",
+    "self_service": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 193362714,
+  "center": {
+    "lat": 49.0065307,
+    "lon": 8.3921715
+  },
+  "nodes": [
+    1252779255,
+    2038689389,
+    1045757963,
+    1045758229,
+    1252779549,
+    1252778598,
+    1252779739,
+    1252778979,
+    1252779255
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "25",
+    "addr:postcode": "76133",
+    "addr:street": "Sophienstraße",
+    "amenity": "kindergarten",
+    "building": "yes",
+    "check_date": "2026-01-15",
+    "email": "kinderhaus.agnes@caritas-karlsruhe.de",
+    "name": "Kinderhaus Agnes",
+    "operator": "Caritasverband Karlsruhe e.V.",
+    "phone": "+49 721 15168990",
+    "start_date": "2022-11",
+    "website": "https://www.caritas-karlsruhe.de/agnes"
+  }
+},
+{
+  "type": "way",
+  "id": 326808442,
+  "center": {
+    "lat": 49.0004744,
+    "lon": 8.3852333
+  },
+  "nodes": [
+    1615805464,
+    1615805462,
+    1614904537,
+    1614904542,
+    1614904473,
+    1615805410,
+    1615805412,
+    1614904446,
+    1614904469,
+    1614904150,
+    1614904129,
+    1615805407,
+    1615805402,
+    1614904082,
+    1614904070,
+    1614904155,
+    1614904142,
+    1614904248,
+    1614904242,
+    1614904240,
+    1614904251,
+    1614904289,
+    1614904301,
+    1614904310,
+    1614904314,
+    1614904321,
+    1614904349,
+    1614904355,
+    1614904369,
+    1614904376,
+    1614904404,
+    1614904431,
+    1614904442,
+    1614904438,
+    1614904433,
+    1614904417,
+    1614904412,
+    1614904403,
+    1614904421,
+    1614904463,
+    1614904428,
+    1614904497,
+    3675643655,
+    1614904494,
+    1614904522,
+    1615805461,
+    1615805463,
+    1614904526,
+    1614904555,
+    1614904557,
+    1614904530,
+    1615805464
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "40",
+    "addr:postcode": "76135",
+    "addr:street": "Brauerstraße",
+    "air_conditioning": "yes",
+    "amenity": "cinema",
+    "check_date": "2026-09-04",
+    "cinema:IMAX": "yes",
+    "contact:phone": "+49 721 2059201",
+    "contact:website": "http://www.filmpalast.net/",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Filmpalast am ZKM",
+    "opening_hours": "Mo-Th 12:00-20:30, Fr,Sa 20:00-23:15, Su,PH 10:00-20:30",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "screen": "10",
+    "start_date": "2000-03",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes",
+    "wheelchair:description": "Behindertentoilette in der obersten Etage",
+    "wikidata": "Q50842379"
+  }
+},
+{
+  "type": "way",
+  "id": 364372700,
+  "center": {
+    "lat": 49.0084043,
+    "lon": 8.3942573
+  },
+  "nodes": [
+    3684063331,
+    3684063327,
+    3684062423,
+    3684062419,
+    3684062414,
+    3684062410,
+    3684062405,
+    3684062401,
+    3684062397,
+    3684062392,
+    3684062387,
+    3684062383,
+    3684062378,
+    3684062373,
+    3684062367,
+    3684062361,
+    3684062352,
+    3684062350,
+    3684062348,
+    3684062346,
+    3684062344,
+    3684062342,
+    3684062340,
+    3684062338,
+    3684062337,
+    3684062339,
+    3684062341,
+    3684062343,
+    3684062345,
+    3684062347,
+    3684062349,
+    3684062351,
+    3684062355,
+    3684062364,
+    3684062370,
+    3684062375,
+    3684062380,
+    3684062385,
+    3684062390,
+    3684062394,
+    3684062398,
+    3684062403,
+    3684062407,
+    3684062412,
+    3684062416,
+    3684062420,
+    3684063325,
+    3684063329,
+    3684063333,
+    3684063338,
+    3684063342,
+    3684063346,
+    3684063350,
+    3684063355,
+    3684063359,
+    3684063363,
+    3684063368,
+    3684063372,
+    3684063377,
+    3684063381,
+    3684063386,
+    3684063390,
+    3684063395,
+    3684063400,
+    3684063406,
+    3684063415,
+    3684063419,
+    3684063421,
+    3684063423,
+    3684063425,
+    3684063427,
+    3684063429,
+    3684063431,
+    3684063432,
+    3684063430,
+    3684063428,
+    3684063426,
+    3684063424,
+    3684063422,
+    3684063420,
+    3684063418,
+    3684063411,
+    3684063404,
+    3684063398,
+    3684063393,
+    3684063388,
+    3684063384,
+    3684063379,
+    3684063375,
+    3684063370,
+    3684063366,
+    3684063361,
+    3684063357,
+    3684063353,
+    3684063349,
+    3684063344,
+    3684063340,
+    3684063336,
+    3684063331
+  ],
+  "tags": {
+    "alt_name": "Stephanienbrunnen",
+    "amenity": "fountain",
+    "artist_name": "Hermann Billing",
+    "artwork_type": "architecture",
+    "heritage": "yes",
+    "image": "http://ka.stadtwiki.net/w/images/6/60/Brunnenpostgalerie.jpg",
+    "karlsruhe_brunnen_ref": "78",
+    "loc_name": "Brunnen auf dem Stephanplatz",
+    "name": "Stephaniebrunnen",
+    "note": "Wasserfläche gehört ebenfalls zum Brunnen, daher kein Multipolygon",
+    "start_date": "1905",
+    "tourism": "artwork",
+    "website": "https://ka.stadtwiki.net/Brunnen_auf_dem_Stephanplatz",
+    "wheelchair": "yes",
+    "wikidata": "Q1704016",
+    "wikipedia": "de:Stephanienbrunnen (Karlsruhe)"
+  }
+},
+{
+  "type": "way",
+  "id": 558263820,
+  "center": {
+    "lat": 49.0090275,
+    "lon": 8.3941997
+  },
+  "nodes": [
+    4159818540,
+    3191601639,
+    3191601636,
+    3191601635,
+    5383104976,
+    4159818540
+  ],
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "indian",
+    "diet:vegan": "yes",
+    "level": "-1",
+    "name": "Raj Mahal",
+    "old_name": "Simit Bäcker"
+  }
+},
+{
+  "type": "way",
+  "id": 667046025,
+  "center": {
+    "lat": 49.0084914,
+    "lon": 8.3940789
+  },
+  "nodes": [
+    6245640557,
+    6245640558,
+    12105807409,
+    12105807411,
+    12105807410,
+    12105807408,
+    6245640559,
+    6245640560,
+    12384336825,
+    6245640561,
+    12384336824,
+    12105803796,
+    6245640562,
+    6245640557
+  ],
+  "tags": {
+    "amenity": "marketplace",
+    "check_date": "2026-11-01",
+    "check_date:opening_hours": "2026-01-28",
+    "name": "Wochenmarkt Stephanplatz",
+    "opening_hours": "Mo,We,Fr 07:30-14:00; PH off",
+    "operator": "Stadt Karlsruhe",
+    "source:opening_hours": "https://www.karlsruhe.de/kultur-freizeit/maerkte/wochenmaerkte",
+    "website": "https://www.karlsruhe.de/kultur-freizeit/maerkte/wochenmaerkte",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1020263268,
+  "center": {
+    "lat": 49.0057367,
+    "lon": 8.3942547
+  },
+  "nodes": [
+    1252779434,
+    1252778887,
+    9410110550,
+    2460522780,
+    3755136575,
+    2460522781,
+    1252779434
+  ],
+  "tags": {
+    "amenity": "doctors",
+    "check_date:opening_hours": "2026-04-25",
+    "healthcare": "centre",
+    "name": "Ärztehaus am Karlstor",
+    "opening_hours": "Mo-Th 06:30-19:00; Fr 06:30-18:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1044475464,
+  "center": {
+    "lat": 49.0073091,
+    "lon": 8.3928179
+  },
+  "nodes": [
+    9610824203,
+    9610824201,
+    9610824204,
+    9610824202,
+    9610824203
+  ],
+  "tags": {
+    "leisure": "outdoor_seating",
+    "name": "Stövchen",
+    "smoking": "yes",
+    "toilets:wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1230444604,
+  "center": {
+    "lat": 49.0091107,
+    "lon": 8.3880621
+  },
+  "nodes": [
+    1255265553,
+    1255265738,
+    1255265607,
+    1255265949,
+    1741508342,
+    1255265363,
+    1255265784,
+    11410895972,
+    11410895974,
+    11410895973,
+    1255265483,
+    1255265553
+  ],
+  "tags": {
+    "addr:city": "Karlsruhe",
+    "addr:country": "DE",
+    "addr:housenumber": "12a",
+    "addr:postcode": "76133",
+    "addr:street": "Belfortstraße",
+    "amenity": "kindergarten",
+    "check_date": "2026-05-21",
+    "contact:email": "kita.belfortstrasse.karlsruhe@kbz.ekiba.de",
+    "contact:phone": "+49 721 28662",
+    "contact:website": "https://evkgka.de/von-a-bis-z/belfortstrasse/",
+    "name": "Evang. Kita \"Dietrich Bonhoeffer\""
+  }
+},
+{
+  "type": "way",
+  "id": 1275225458,
+  "center": {
+    "lat": 49.0088416,
+    "lon": 8.3916091
+  },
+  "nodes": [
+    11840904167,
+    11840904165,
+    11840904164,
+    11840904166,
+    11840904167
+  ],
+  "tags": {
+    "leisure": "outdoor_seating",
+    "name": "Kolo Pizza & Kebabhaus",
+    "note": "wird im Winterhalbjahr abgebaut",
+    "seasonal": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1307031712,
+  "center": {
+    "lat": 49.0089793,
+    "lon": 8.3910389
+  },
+  "nodes": [
+    12104196539,
+    12104196540,
+    12104196541,
+    12104196542,
+    12104196539
+  ],
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Aral",
+    "brand:wikidata": "Q565734",
+    "brand:wikipedia": "en:Aral AG",
+    "check_date": "2025-11-13",
+    "check_date:compressed_air": "2025-11-13",
+    "compressed_air": "yes",
+    "level": "0",
+    "name": "Aral",
+    "opening_hours": "24/7",
+    "operator": "Autosilo Mayer GmbH",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1321845490,
+  "center": {
+    "lat": 49.0015518,
+    "lon": 8.3881269
+  },
+  "nodes": [
+    12231824565,
+    9866548588,
+    12231824566,
+    1320378586,
+    1320378575,
+    1320378446,
+    12231824567,
+    12231824568,
+    12231824565
+  ],
+  "tags": {
+    "amenity": "coworking_space",
+    "brand": "GoodSpaces",
+    "contact:website": "https://goodspaces.de/karlsruhe/steamwork",
+    "fee": "yes",
+    "name": "SteamWork",
+    "office": "coworking",
+    "opening_hours": "Mo-Fr 08:30-17:00",
+    "operator": "GoodSpaces GmbH"
+  }
+}
+
+  ]
+}

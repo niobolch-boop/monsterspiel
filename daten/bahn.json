@@ -1,0 +1,3079 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T16:45:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 26043042,
+  "lat": 49.0036053,
+  "lon": 8.3864705,
+  "tags": {
+    "name": "Arbeitsagentur",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref:IFOPT": "de:08212:64:1:1",
+    "ref:IFOPT:description": "Tram/34 >Nord",
+    "ref_name": "Karlsruhe Arbeitsagentur",
+    "tram": "yes",
+    "uic_ref": "723254",
+    "wheelchair": "yes",
+    "wikidata": "Q124705163"
+  }
+},
+{
+  "type": "node",
+  "id": 26043088,
+  "lat": 49.0035006,
+  "lon": 8.3891979,
+  "tags": {
+    "name": "Otto-Sachs-Straße",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref:IFOPT": "de:08212:508:2:2",
+    "ref:IFOPT:description": "Tram/12 >Ost",
+    "ref_name": "Karlsruhe Otto-Sachs-Straße",
+    "short_name": "Otto-Sachs-Str.",
+    "tram": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q126912182"
+  }
+},
+{
+  "type": "node",
+  "id": 1124168178,
+  "lat": 49.0092745,
+  "lon": 8.3949169,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Europaplatz (Karlstraße)",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "4",
+    "ref:IFOPT": "de:08212:37:4:4",
+    "ref:IFOPT:description": "Tram/12 >Süd (Karlstr.)",
+    "ref_name": "Karlsruhe Europaplatz/Post Galerie (Karlstraße)",
+    "short_name": "Europaplatz (Karlstraße)",
+    "tram": "yes",
+    "uic_ref": "721358",
+    "wheelchair": "no",
+    "wikidata": "Q124610653"
+  }
+},
+{
+  "type": "node",
+  "id": 1126996184,
+  "lat": 49.0033819,
+  "lon": 8.3864047,
+  "tags": {
+    "name": "Arbeitsagentur",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref:IFOPT": "de:08212:64:2:2",
+    "ref:IFOPT:description": "Tram/34 >Süd",
+    "ref_name": "Karlsruhe Arbeitsagentur",
+    "tram": "yes",
+    "uic_ref": "723254",
+    "wheelchair": "yes",
+    "wikidata": "Q124705163"
+  }
+},
+{
+  "type": "node",
+  "id": 1585160200,
+  "lat": 49.0025538,
+  "lon": 8.3937913,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "note": "ohne Fahrkartenautomat",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "2",
+    "ref:IFOPT": "de:08212:62:4:4",
+    "ref:IFOPT:description": "Tram/12 >Ost (Mathystr.)",
+    "ref_name": "Karlsruhe Mathystraße",
+    "tram": "yes",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "node",
+  "id": 1585160211,
+  "lat": 49.0033831,
+  "lon": 8.3895628,
+  "tags": {
+    "name": "Otto-Sachs-Straße",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref:IFOPT": "de:08212:508:1:1",
+    "ref:IFOPT:description": "Tram/12 >West",
+    "ref_name": "Karlsruhe Otto-Sachs-Straße",
+    "short_name": "Otto-Sachs-Str.",
+    "tram": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q126912182"
+  }
+},
+{
+  "type": "node",
+  "id": 1585160306,
+  "lat": 49.0026220,
+  "lon": 8.3934998,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "note": "ohne Fahrkartenautomat",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "1",
+    "ref:IFOPT": "de:08212:62:3:3",
+    "ref:IFOPT:description": "Tram/12 >West (Mathystr.)",
+    "ref_name": "Karlsruhe Mathystraße",
+    "tram": "yes",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "node",
+  "id": 1587601550,
+  "lat": 49.0018500,
+  "lon": 8.3942416,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "4",
+    "ref:IFOPT": "de:08212:62:2:2",
+    "ref:IFOPT:description": "Tram/34(h) >Süd (Karlstr.)",
+    "ref_name": "Karlsruhe Mathystraße",
+    "train": "yes",
+    "tram": "yes",
+    "uic_ref": "723622",
+    "wheelchair": "yes",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "node",
+  "id": 1587601553,
+  "lat": 49.0020954,
+  "lon": 8.3943169,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "3",
+    "ref:IFOPT": "de:08212:62:1:1",
+    "ref:IFOPT:description": "Tram/34(v) >Nord (Karlstr.)",
+    "ref_name": "Karlsruhe Mathystraße",
+    "train": "yes",
+    "tram": "yes",
+    "uic_ref": "723622",
+    "wheelchair": "yes",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "node",
+  "id": 2552588542,
+  "lat": 49.0051520,
+  "lon": 8.3946250,
+  "tags": {
+    "name": "Karlstor/Bundesgerichtshof",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "3",
+    "ref:IFOPT": "de:08212:61:1:1",
+    "ref:IFOPT:description": "Tram/34 >Nord (Karlstr.)",
+    "ref_name": "Karlsruhe Karlstor/Bundesgerichtshof",
+    "short_name": "Karlstor",
+    "start_date": "2013",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q125213838"
+  }
+},
+{
+  "type": "node",
+  "id": 2702674060,
+  "lat": 49.0044925,
+  "lon": 8.3945185,
+  "tags": {
+    "name": "Karlstor/Bundesgerichtshof",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "railway:track_ref": "4",
+    "ref:IFOPT": "de:08212:61:2:2",
+    "ref:IFOPT:description": "Tram/34 >Süd (Karlstr.)",
+    "ref_name": "Karlsruhe Karlstor/Bundesgerichtshof",
+    "short_name": "Karlstor",
+    "start_date": "2013",
+    "tram": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q125213838"
+  }
+},
+{
+  "type": "node",
+  "id": 2930680345,
+  "lat": 49.0094579,
+  "lon": 8.3949535,
+  "tags": {
+    "name": "Europaplatz (Karlstraße)",
+    "network": "Karlsruher Verkehrsverbund",
+    "network:short": "KVV",
+    "network:wikidata": "Q1733986",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "station",
+    "railway": "tram_stop",
+    "ref_name": "Karlsruhe Europaplatz/Post Galerie (Karlstraße)",
+    "short_name": "Europaplatz (Karlstraße)",
+    "train": "yes",
+    "tram": "yes",
+    "uic_ref": "721358",
+    "wheelchair": "limited",
+    "wikidata": "Q124610653"
+  }
+},
+{
+  "type": "node",
+  "id": 3111073156,
+  "lat": 49.0034527,
+  "lon": 8.3864319,
+  "tags": {
+    "name": "Arbeitsagentur",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "station",
+    "railway": "tram_stop",
+    "ref_name": "Karlsruhe Arbeitsagentur",
+    "uic_ref": "723254",
+    "wheelchair": "yes",
+    "wikidata": "Q124705163"
+  }
+},
+{
+  "type": "node",
+  "id": 3240104171,
+  "lat": 49.0025905,
+  "lon": 8.3936237,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "note": "ohne Fahrkartenautomat",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "station",
+    "railway": "tram_stop",
+    "ref_name": "Karlsruhe Mathystraße",
+    "tram": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "node",
+  "id": 3247639123,
+  "lat": 49.0048223,
+  "lon": 8.3945718,
+  "tags": {
+    "name": "Karlstor/Bundesgerichtshof",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "station",
+    "railway": "tram_stop",
+    "ref_name": "Karlsruhe Karlstor/Bundesgerichtshof",
+    "short_name": "Karlstor",
+    "start_date": "2013",
+    "train": "yes",
+    "tram": "yes",
+    "website": "http://live.kvv.de/#departures?stopId=de:8212:61",
+    "wheelchair": "yes",
+    "wikidata": "Q125213838"
+  }
+},
+{
+  "type": "node",
+  "id": 3247639124,
+  "lat": 49.0019751,
+  "lon": 8.3942811,
+  "tags": {
+    "name": "Mathystraße",
+    "network": "Karlsruher Verkehrsverbund",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "public_transport": "station",
+    "railway": "tram_stop",
+    "ref_name": "Karlsruhe Mathystraße",
+    "tram": "yes",
+    "uic_ref": "723622",
+    "wheelchair": "yes",
+    "wikidata": "Q125213831"
+  }
+},
+{
+  "type": "way",
+  "id": 4935800,
+  "bounds": {
+    "minlat": 49.0051945,
+    "minlon": 8.3946290,
+    "maxlat": 49.0053539,
+    "maxlon": 8.3946453
+  },
+  "nodes": [
+    7682887299,
+    4573745136,
+    1587602342,
+    1587602386,
+    7425898908
+  ],
+  "geometry": [
+    { "lat": 49.0051945, "lon": 8.3946290 },
+    { "lat": 49.0052116, "lon": 8.3946309 },
+    { "lat": 49.0052305, "lon": 8.3946327 },
+    { "lat": 49.0053135, "lon": 8.3946402 },
+    { "lat": 49.0053539, "lon": 8.3946453 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 97160473,
+  "bounds": {
+    "minlat": 49.0085458,
+    "minlon": 8.3948402,
+    "maxlat": 49.0087666,
+    "maxlon": 8.3949081
+  },
+  "nodes": [
+    1590912276,
+    1125458597,
+    1125458598,
+    1590912278
+  ],
+  "geometry": [
+    { "lat": 49.0085458, "lon": 8.3948402 },
+    { "lat": 49.0086182, "lon": 8.3948588 },
+    { "lat": 49.0086917, "lon": 8.3948869 },
+    { "lat": 49.0087666, "lon": 8.3949081 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "service": "crossover",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048123,
+  "bounds": {
+    "minlat": 49.0022313,
+    "minlon": 8.3939489,
+    "maxlat": 49.0025334,
+    "maxlon": 8.3942894
+  },
+  "nodes": [
+    1585160263,
+    1585160246,
+    1888642607,
+    1585160231,
+    1585160227,
+    1585160225,
+    1574896906,
+    1585160218,
+    1585160214,
+    1585160212,
+    1888642599,
+    1587601756
+  ],
+  "geometry": [
+    { "lat": 49.0025334, "lon": 8.3939489 },
+    { "lat": 49.0025011, "lon": 8.3940497 },
+    { "lat": 49.0024803, "lon": 8.3940955 },
+    { "lat": 49.0024523, "lon": 8.3941411 },
+    { "lat": 49.0024301, "lon": 8.3941728 },
+    { "lat": 49.0024113, "lon": 8.3941961 },
+    { "lat": 49.0023996, "lon": 8.3942065 },
+    { "lat": 49.0023790, "lon": 8.3942249 },
+    { "lat": 49.0023314, "lon": 8.3942578 },
+    { "lat": 49.0022848, "lon": 8.3942771 },
+    { "lat": 49.0022523, "lon": 8.3942863 },
+    { "lat": 49.0022313, "lon": 8.3942894 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048125,
+  "bounds": {
+    "minlat": 49.0024505,
+    "minlon": 8.3943856,
+    "maxlat": 49.0027742,
+    "maxlon": 8.3947882
+  },
+  "nodes": [
+    1585160229,
+    1585160233,
+    1585160240,
+    3794167256,
+    1585160257,
+    1585160279,
+    1119802691,
+    1585160302,
+    1585160305,
+    1585160318,
+    1585160324,
+    1585160341,
+    1587602130
+  ],
+  "geometry": [
+    { "lat": 49.0024505, "lon": 8.3947882 },
+    { "lat": 49.0024701, "lon": 8.3946957 },
+    { "lat": 49.0024881, "lon": 8.3946348 },
+    { "lat": 49.0025084, "lon": 8.3945855 },
+    { "lat": 49.0025345, "lon": 8.3945338 },
+    { "lat": 49.0025600, "lon": 8.3945006 },
+    { "lat": 49.0025837, "lon": 8.3944749 },
+    { "lat": 49.0026069, "lon": 8.3944535 },
+    { "lat": 49.0026115, "lon": 8.3944473 },
+    { "lat": 49.0026554, "lon": 8.3944186 },
+    { "lat": 49.0026864, "lon": 8.3944052 },
+    { "lat": 49.0027203, "lon": 8.3943934 },
+    { "lat": 49.0027742, "lon": 8.3943856 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048126,
+  "bounds": {
+    "minlat": 49.0025258,
+    "minlon": 8.3940144,
+    "maxlat": 49.0027207,
+    "maxlon": 8.3943784
+  },
+  "nodes": [
+    1585160259,
+    1585160261,
+    1888642614,
+    1585160265,
+    1585160271,
+    1585160277,
+    1585160284,
+    1585160293,
+    1585160301,
+    1574896938,
+    2670098950,
+    1585160307,
+    1585160321,
+    1585160323,
+    1585160339,
+    1585160342
+  ],
+  "geometry": [
+    { "lat": 49.0025258, "lon": 8.3940144 },
+    { "lat": 49.0025292, "lon": 8.3940813 },
+    { "lat": 49.0025330, "lon": 8.3941027 },
+    { "lat": 49.0025372, "lon": 8.3941259 },
+    { "lat": 49.0025449, "lon": 8.3941684 },
+    { "lat": 49.0025583, "lon": 8.3942077 },
+    { "lat": 49.0025740, "lon": 8.3942426 },
+    { "lat": 49.0025864, "lon": 8.3942666 },
+    { "lat": 49.0026037, "lon": 8.3942931 },
+    { "lat": 49.0026087, "lon": 8.3942995 },
+    { "lat": 49.0026215, "lon": 8.3943147 },
+    { "lat": 49.0026330, "lon": 8.3943286 },
+    { "lat": 49.0026644, "lon": 8.3943511 },
+    { "lat": 49.0026800, "lon": 8.3943608 },
+    { "lat": 49.0027038, "lon": 8.3943713 },
+    { "lat": 49.0027207, "lon": 8.3943784 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048133,
+  "bounds": {
+    "minlat": 49.0021421,
+    "minlon": 8.3943214,
+    "maxlat": 49.0024286,
+    "maxlon": 8.3947562
+  },
+  "nodes": [
+    1587601732,
+    3781163523,
+    1888642597,
+    1587601775,
+    1587601856,
+    1587601868,
+    3794167238,
+    3794167239,
+    1587601929,
+    1587601939,
+    1587601947,
+    3794167249,
+    1587601982,
+    1587601979
+  ],
+  "geometry": [
+    { "lat": 49.0021421, "lon": 8.3943214 },
+    { "lat": 49.0022370, "lon": 8.3943347 },
+    { "lat": 49.0022509, "lon": 8.3943377 },
+    { "lat": 49.0022723, "lon": 8.3943474 },
+    { "lat": 49.0023232, "lon": 8.3943902 },
+    { "lat": 49.0023612, "lon": 8.3944341 },
+    { "lat": 49.0023730, "lon": 8.3944564 },
+    { "lat": 49.0023898, "lon": 8.3944881 },
+    { "lat": 49.0023989, "lon": 8.3945052 },
+    { "lat": 49.0024088, "lon": 8.3945345 },
+    { "lat": 49.0024214, "lon": 8.3945768 },
+    { "lat": 49.0024284, "lon": 8.3946412 },
+    { "lat": 49.0024286, "lon": 8.3946882 },
+    { "lat": 49.0024251, "lon": 8.3947562 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048134,
+  "bounds": {
+    "minlat": 49.0024299,
+    "minlon": 8.3940144,
+    "maxlat": 49.0025258,
+    "maxlon": 8.3947228
+  },
+  "nodes": [
+    1585160259,
+    1888642610,
+    1585160251,
+    1587602061,
+    4063045398,
+    2552588556,
+    2552588552,
+    10743280662,
+    1587602025,
+    3796835664,
+    3794167247
+  ],
+  "geometry": [
+    { "lat": 49.0025258, "lon": 8.3940144 },
+    { "lat": 49.0025141, "lon": 8.3941001 },
+    { "lat": 49.0025112, "lon": 8.3941216 },
+    { "lat": 49.0024958, "lon": 8.3942364 },
+    { "lat": 49.0024888, "lon": 8.3942888 },
+    { "lat": 49.0024854, "lon": 8.3943147 },
+    { "lat": 49.0024799, "lon": 8.3943560 },
+    { "lat": 49.0024690, "lon": 8.3944379 },
+    { "lat": 49.0024553, "lon": 8.3945415 },
+    { "lat": 49.0024489, "lon": 8.3945795 },
+    { "lat": 49.0024299, "lon": 8.3947228 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048136,
+  "bounds": {
+    "minlat": 49.0022243,
+    "minlon": 8.3940249,
+    "maxlat": 49.0025499,
+    "maxlon": 8.3943289
+  },
+  "nodes": [
+    1587601772,
+    4210716273,
+    10743280663,
+    4210716275,
+    1586956251,
+    1586956258,
+    1585160216,
+    1574896907,
+    1585160226,
+    1585160228,
+    1585160239,
+    1585160242,
+    1585160251,
+    1888642612,
+    1585160261,
+    1585160276
+  ],
+  "geometry": [
+    { "lat": 49.0022243, "lon": 8.3943289 },
+    { "lat": 49.0022373, "lon": 8.3943289 },
+    { "lat": 49.0022510, "lon": 8.3943289 },
+    { "lat": 49.0022673, "lon": 8.3943288 },
+    { "lat": 49.0022974, "lon": 8.3943247 },
+    { "lat": 49.0023214, "lon": 8.3943179 },
+    { "lat": 49.0023536, "lon": 8.3943019 },
+    { "lat": 49.0023973, "lon": 8.3942800 },
+    { "lat": 49.0024152, "lon": 8.3942639 },
+    { "lat": 49.0024472, "lon": 8.3942330 },
+    { "lat": 49.0024744, "lon": 8.3941939 },
+    { "lat": 49.0024935, "lon": 8.3941613 },
+    { "lat": 49.0025112, "lon": 8.3941216 },
+    { "lat": 49.0025204, "lon": 8.3941009 },
+    { "lat": 49.0025292, "lon": 8.3940813 },
+    { "lat": 49.0025499, "lon": 8.3940249 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145048140,
+  "bounds": {
+    "minlat": 49.0024299,
+    "minlon": 8.3943337,
+    "maxlat": 49.0026963,
+    "maxlon": 8.3947228
+  },
+  "nodes": [
+    1585160327,
+    1585160321,
+    1585160316,
+    2670098947,
+    1574896928,
+    1585160274,
+    1585160266,
+    1585160253,
+    1585160237,
+    1586956272,
+    3796835667,
+    3796835666,
+    1586956268,
+    1776533863,
+    1776533862,
+    3794167247
+  ],
+  "geometry": [
+    { "lat": 49.0026963, "lon": 8.3943337 },
+    { "lat": 49.0026644, "lon": 8.3943511 },
+    { "lat": 49.0026353, "lon": 8.3943683 },
+    { "lat": 49.0026062, "lon": 8.3943881 },
+    { "lat": 49.0025843, "lon": 8.3944030 },
+    { "lat": 49.0025488, "lon": 8.3944418 },
+    { "lat": 49.0025393, "lon": 8.3944542 },
+    { "lat": 49.0025157, "lon": 8.3944864 },
+    { "lat": 49.0024826, "lon": 8.3945416 },
+    { "lat": 49.0024684, "lon": 8.3945682 },
+    { "lat": 49.0024613, "lon": 8.3945807 },
+    { "lat": 49.0024591, "lon": 8.3945907 },
+    { "lat": 49.0024531, "lon": 8.3946157 },
+    { "lat": 49.0024449, "lon": 8.3946477 },
+    { "lat": 49.0024379, "lon": 8.3946774 },
+    { "lat": 49.0024299, "lon": 8.3947228 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145344298,
+  "bounds": {
+    "minlat": 49.0022755,
+    "minlon": 8.3942935,
+    "maxlat": 49.0024612,
+    "maxlon": 8.3947218
+  },
+  "nodes": [
+    1587602031,
+    1587602036,
+    3796835666,
+    3796835665,
+    1587602025,
+    1587602014,
+    1587601985,
+    1587601944,
+    1574896914,
+    1587601887,
+    1587601876,
+    1586956258,
+    12236000223,
+    1587601817
+  ],
+  "geometry": [
+    { "lat": 49.0024586, "lon": 8.3947218 },
+    { "lat": 49.0024612, "lon": 8.3946412 },
+    { "lat": 49.0024591, "lon": 8.3945907 },
+    { "lat": 49.0024583, "lon": 8.3945806 },
+    { "lat": 49.0024553, "lon": 8.3945415 },
+    { "lat": 49.0024421, "lon": 8.3944942 },
+    { "lat": 49.0024300, "lon": 8.3944591 },
+    { "lat": 49.0024196, "lon": 8.3944356 },
+    { "lat": 49.0023969, "lon": 8.3943952 },
+    { "lat": 49.0023710, "lon": 8.3943632 },
+    { "lat": 49.0023517, "lon": 8.3943444 },
+    { "lat": 49.0023214, "lon": 8.3943179 },
+    { "lat": 49.0022994, "lon": 8.3943041 },
+    { "lat": 49.0022755, "lon": 8.3942935 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 145735253,
+  "bounds": {
+    "minlat": 49.0027207,
+    "minlon": 8.3943784,
+    "maxlat": 49.0027742,
+    "maxlon": 8.3943856
+  },
+  "nodes": [
+    1585160342,
+    1587602130
+  ],
+  "geometry": [
+    { "lat": 49.0027207, "lon": 8.3943784 },
+    { "lat": 49.0027742, "lon": 8.3943856 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 150939191,
+  "bounds": {
+    "minlat": 49.0023425,
+    "minlon": 8.3947562,
+    "maxlat": 49.0024251,
+    "maxlon": 8.3953654
+  },
+  "nodes": [
+    1587601979,
+    3708646902,
+    10763466266,
+    1587601910
+  ],
+  "geometry": [
+    { "lat": 49.0024251, "lon": 8.3947562 },
+    { "lat": 49.0023862, "lon": 8.3950429 },
+    { "lat": 49.0023485, "lon": 8.3953208 },
+    { "lat": 49.0023425, "lon": 8.3953654 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "start_date": "1960s",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 163243136,
+  "bounds": {
+    "minlat": 49.0026963,
+    "minlon": 8.3943337,
+    "maxlat": 49.0027527,
+    "maxlon": 8.3943392
+  },
+  "nodes": [
+    1585160343,
+    1585160327
+  ],
+  "geometry": [
+    { "lat": 49.0027527, "lon": 8.3943392 },
+    { "lat": 49.0026963, "lon": 8.3943337 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 166143061,
+  "bounds": {
+    "minlat": 49.0027000,
+    "minlon": 8.3923723,
+    "maxlat": 49.0027721,
+    "maxlon": 8.3926731
+  },
+  "nodes": [
+    1585160344,
+    1776245119,
+    1776245118,
+    1585160325
+  ],
+  "geometry": [
+    { "lat": 49.0027721, "lon": 8.3923723 },
+    { "lat": 49.0027506, "lon": 8.3924638 },
+    { "lat": 49.0027221, "lon": 8.3925831 },
+    { "lat": 49.0027000, "lon": 8.3926731 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "VBK",
+    "railway": "tram",
+    "ref": "12400",
+    "service": "crossover",
+    "source": "survey",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 167081410,
+  "bounds": {
+    "minlat": 49.0022755,
+    "minlon": 8.3942935,
+    "maxlat": 49.0026963,
+    "maxlon": 8.3943337
+  },
+  "nodes": [
+    1585160327,
+    1585160307,
+    2670098949,
+    4063045400,
+    1585160249,
+    2552588556,
+    1794998073,
+    1585160216,
+    1587601817
+  ],
+  "geometry": [
+    { "lat": 49.0026963, "lon": 8.3943337 },
+    { "lat": 49.0026330, "lon": 8.3943286 },
+    { "lat": 49.0026198, "lon": 8.3943268 },
+    { "lat": 49.0025341, "lon": 8.3943192 },
+    { "lat": 49.0025101, "lon": 8.3943171 },
+    { "lat": 49.0024854, "lon": 8.3943147 },
+    { "lat": 49.0023973, "lon": 8.3943060 },
+    { "lat": 49.0023536, "lon": 8.3943019 },
+    { "lat": 49.0022755, "lon": 8.3942935 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 179366745,
+  "bounds": {
+    "minlat": 49.0025642,
+    "minlon": 8.3939176,
+    "maxlat": 49.0027527,
+    "maxlon": 8.3943392
+  },
+  "nodes": [
+    1585160343,
+    1585160328,
+    1585160320,
+    2670098951,
+    3794167263,
+    1897175302,
+    15015724,
+    1897175304,
+    1888642616,
+    1585160283,
+    1585160281
+  ],
+  "geometry": [
+    { "lat": 49.0027527, "lon": 8.3943392 },
+    { "lat": 49.0027012, "lon": 8.3943136 },
+    { "lat": 49.0026717, "lon": 8.3942973 },
+    { "lat": 49.0026513, "lon": 8.3942793 },
+    { "lat": 49.0026304, "lon": 8.3942540 },
+    { "lat": 49.0026271, "lon": 8.3942492 },
+    { "lat": 49.0026058, "lon": 8.3942126 },
+    { "lat": 49.0025867, "lon": 8.3941646 },
+    { "lat": 49.0025706, "lon": 8.3941055 },
+    { "lat": 49.0025645, "lon": 8.3940488 },
+    { "lat": 49.0025642, "lon": 8.3939176 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 180236100,
+  "bounds": {
+    "minlat": 49.0094058,
+    "minlon": 8.3949285,
+    "maxlat": 49.0097229,
+    "maxlon": 8.3949595
+  },
+  "nodes": [
+    12515596171,
+    1784859759,
+    5083348351,
+    12847783060
+  ],
+  "geometry": [
+    { "lat": 49.0097229, "lon": 8.3949595 },
+    { "lat": 49.0096617, "lon": 8.3949549 },
+    { "lat": 49.0095152, "lon": 8.3949382 },
+    { "lat": 49.0094058, "lon": 8.3949285 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "25",
+    "maxspeed:source": "Fußgängerzone",
+    "oneway": "yes",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "4",
+    "railway:traffic_mode": "passenger",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 242616390,
+  "bounds": {
+    "minlat": 49.0025642,
+    "minlon": 8.3930303,
+    "maxlat": 49.0026841,
+    "maxlon": 8.3939176
+  },
+  "nodes": [
+    1585160281,
+    1585160306,
+    1585160319,
+    1585160340
+  ],
+  "geometry": [
+    { "lat": 49.0025642, "lon": 8.3939176 },
+    { "lat": 49.0026220, "lon": 8.3934998 },
+    { "lat": 49.0026450, "lon": 8.3933278 },
+    { "lat": 49.0026841, "lon": 8.3930303 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247250155,
+  "bounds": {
+    "minlat": 49.0024586,
+    "minlon": 8.3940249,
+    "maxlat": 49.0025499,
+    "maxlon": 8.3947218
+  },
+  "nodes": [
+    1587602031,
+    1119802598,
+    1585160237,
+    1587602059,
+    4063045399,
+    1585160247,
+    1585160249,
+    1585160255,
+    1585160265,
+    1888642615,
+    1585160276
+  ],
+  "geometry": [
+    { "lat": 49.0024586, "lon": 8.3947218 },
+    { "lat": 49.0024770, "lon": 8.3945823 },
+    { "lat": 49.0024826, "lon": 8.3945416 },
+    { "lat": 49.0024955, "lon": 8.3944392 },
+    { "lat": 49.0025001, "lon": 8.3944021 },
+    { "lat": 49.0025057, "lon": 8.3943577 },
+    { "lat": 49.0025101, "lon": 8.3943171 },
+    { "lat": 49.0025213, "lon": 8.3942383 },
+    { "lat": 49.0025372, "lon": 8.3941259 },
+    { "lat": 49.0025400, "lon": 8.3941036 },
+    { "lat": 49.0025499, "lon": 8.3940249 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247250156,
+  "bounds": {
+    "minlat": 49.0027742,
+    "minlon": 8.3943856,
+    "maxlat": 49.0029953,
+    "maxlon": 8.3944108
+  },
+  "nodes": [
+    1587602130,
+    4187040495,
+    1590912122,
+    1590912148
+  ],
+  "geometry": [
+    { "lat": 49.0027742, "lon": 8.3943856 },
+    { "lat": 49.0027753, "lon": 8.3943857 },
+    { "lat": 49.0028353, "lon": 8.3943935 },
+    { "lat": 49.0029953, "lon": 8.3944108 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247422100,
+  "bounds": {
+    "minlat": 49.0022243,
+    "minlon": 8.3943289,
+    "maxlat": 49.0027207,
+    "maxlon": 8.3943784
+  },
+  "nodes": [
+    1587601772,
+    4210716274,
+    10743280664,
+    1587601876,
+    1574896908,
+    2552588552,
+    1585160247,
+    1574896931,
+    2670098948,
+    1585160316,
+    1585160342
+  ],
+  "geometry": [
+    { "lat": 49.0022243, "lon": 8.3943289 },
+    { "lat": 49.0022373, "lon": 8.3943305 },
+    { "lat": 49.0022510, "lon": 8.3943322 },
+    { "lat": 49.0023517, "lon": 8.3943444 },
+    { "lat": 49.0023974, "lon": 8.3943504 },
+    { "lat": 49.0024799, "lon": 8.3943560 },
+    { "lat": 49.0025057, "lon": 8.3943577 },
+    { "lat": 49.0025892, "lon": 8.3943643 },
+    { "lat": 49.0026121, "lon": 8.3943663 },
+    { "lat": 49.0026353, "lon": 8.3943683 },
+    { "lat": 49.0027207, "lon": 8.3943784 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247422101,
+  "bounds": {
+    "minlat": 48.9981955,
+    "minlon": 8.3938019,
+    "maxlat": 49.0007697,
+    "maxlon": 8.3940739
+  },
+  "nodes": [
+    1574896818,
+    1600680531,
+    1600680526,
+    1834907332,
+    1834907310,
+    1600680522,
+    1600680517,
+    1836122777,
+    1836122446,
+    1828303661,
+    1607072552,
+    10743782195,
+    4573745138,
+    1823085548
+  ],
+  "geometry": [
+    { "lat": 49.0007697, "lon": 8.3940739 },
+    { "lat": 49.0005905, "lon": 8.3940570 },
+    { "lat": 49.0004204, "lon": 8.3940418 },
+    { "lat": 49.0003099, "lon": 8.3940298 },
+    { "lat": 49.0001892, "lon": 8.3940165 },
+    { "lat": 48.9999491, "lon": 8.3939926 },
+    { "lat": 48.9996096, "lon": 8.3939571 },
+    { "lat": 48.9992788, "lon": 8.3939230 },
+    { "lat": 48.9988076, "lon": 8.3938747 },
+    { "lat": 48.9983968, "lon": 8.3938310 },
+    { "lat": 48.9983396, "lon": 8.3938229 },
+    { "lat": 48.9983162, "lon": 8.3938195 },
+    { "lat": 48.9982554, "lon": 8.3938107 },
+    { "lat": 48.9981955, "lon": 8.3938019 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "maxspeed:conditional": "30 @ (22:00-06:00)",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247422102,
+  "bounds": {
+    "minlat": 49.0023782,
+    "minlon": 8.3947882,
+    "maxlat": 49.0024505,
+    "maxlon": 8.3953340
+  },
+  "nodes": [
+    1587601896,
+    10763466267,
+    3708646904,
+    4063045397,
+    1585160229
+  ],
+  "geometry": [
+    { "lat": 49.0023782, "lon": 8.3953340 },
+    { "lat": 49.0023802, "lon": 8.3953187 },
+    { "lat": 49.0024163, "lon": 8.3950461 },
+    { "lat": 49.0024475, "lon": 8.3948106 },
+    { "lat": 49.0024505, "lon": 8.3947882 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "start_date": "1960s",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247422105,
+  "bounds": {
+    "minlat": 48.9960533,
+    "minlon": 8.3840508,
+    "maxlat": 49.0027173,
+    "maxlon": 8.3863776
+  },
+  "nodes": [
+    11291239635,
+    1586371500,
+    1586371508,
+    1604255317,
+    1586371511,
+    1586371522,
+    1586371541,
+    1586371550,
+    1586371559,
+    1586371561,
+    1586371568,
+    1586371579,
+    1586371581,
+    1586371585,
+    1586371588,
+    1580030156,
+    1580030184,
+    1586371589,
+    1586371590,
+    26043046,
+    1614904041,
+    1583423170,
+    1432617726,
+    1604255369,
+    4261322355,
+    26043043,
+    2676665538,
+    14054009745,
+    14081156179,
+    14070663260
+  ],
+  "geometry": [
+    { "lat": 48.9960533, "lon": 8.3840508 },
+    { "lat": 48.9962655, "lon": 8.3842915 },
+    { "lat": 48.9964023, "lon": 8.3844430 },
+    { "lat": 48.9966034, "lon": 8.3846441 },
+    { "lat": 48.9968139, "lon": 8.3848453 },
+    { "lat": 48.9970378, "lon": 8.3850410 },
+    { "lat": 48.9973829, "lon": 8.3853044 },
+    { "lat": 48.9975783, "lon": 8.3854416 },
+    { "lat": 48.9977226, "lon": 8.3855319 },
+    { "lat": 48.9978472, "lon": 8.3856047 },
+    { "lat": 48.9980370, "lon": 8.3857067 },
+    { "lat": 48.9982299, "lon": 8.3857951 },
+    { "lat": 48.9983866, "lon": 8.3858532 },
+    { "lat": 48.9985166, "lon": 8.3858966 },
+    { "lat": 48.9986302, "lon": 8.3859233 },
+    { "lat": 48.9986745, "lon": 8.3859337 },
+    { "lat": 48.9987479, "lon": 8.3859517 },
+    { "lat": 48.9987652, "lon": 8.3859568 },
+    { "lat": 48.9988764, "lon": 8.3859741 },
+    { "lat": 48.9993821, "lon": 8.3860258 },
+    { "lat": 48.9998673, "lon": 8.3860793 },
+    { "lat": 48.9999748, "lon": 8.3860911 },
+    { "lat": 49.0000453, "lon": 8.3860986 },
+    { "lat": 49.0010315, "lon": 8.3862042 },
+    { "lat": 49.0016940, "lon": 8.3862704 },
+    { "lat": 49.0021824, "lon": 8.3863184 },
+    { "lat": 49.0023049, "lon": 8.3863323 },
+    { "lat": 49.0026835, "lon": 8.3863741 },
+    { "lat": 49.0027037, "lon": 8.3863760 },
+    { "lat": 49.0027173, "lon": 8.3863776 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "60",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "ref": "12850",
+    "start_date": "2000",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 247422106,
+  "bounds": {
+    "minlat": 49.0025334,
+    "minlon": 8.3931701,
+    "maxlat": 49.0026349,
+    "maxlon": 8.3939489
+  },
+  "nodes": [
+    2543088797,
+    1585160286,
+    1585160200,
+    1585160269,
+    1585160263
+  ],
+  "geometry": [
+    { "lat": 49.0026349, "lon": 8.3931701 },
+    { "lat": 49.0025751, "lon": 8.3936281 },
+    { "lat": 49.0025538, "lon": 8.3937913 },
+    { "lat": 49.0025419, "lon": 8.3938835 },
+    { "lat": 49.0025334, "lon": 8.3939489 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 248464617,
+  "bounds": {
+    "minlat": 49.0061674,
+    "minlon": 8.3946731,
+    "maxlat": 49.0090963,
+    "maxlon": 8.3949409
+  },
+  "nodes": [
+    1590912207,
+    1590912208,
+    1590912209,
+    1590912210,
+    1590912211,
+    1590912214,
+    1590912216,
+    1590912220,
+    1590912222,
+    1590912224,
+    1590912227,
+    1590912231,
+    1590912241,
+    3664415974,
+    1590912252,
+    4063061295,
+    1590912254,
+    1590912257,
+    1590912270,
+    1590912097,
+    1590912272,
+    5405955976,
+    1590912274,
+    1590912277,
+    1590912278,
+    5131521734,
+    12847783059,
+    10594234699,
+    1590912286
+  ],
+  "geometry": [
+    { "lat": 49.0061674, "lon": 8.3946731 },
+    { "lat": 49.0062290, "lon": 8.3946795 },
+    { "lat": 49.0064210, "lon": 8.3947003 },
+    { "lat": 49.0066117, "lon": 8.3947189 },
+    { "lat": 49.0068353, "lon": 8.3947439 },
+    { "lat": 49.0069984, "lon": 8.3947591 },
+    { "lat": 49.0071964, "lon": 8.3947817 },
+    { "lat": 49.0073627, "lon": 8.3947988 },
+    { "lat": 49.0075217, "lon": 8.3948158 },
+    { "lat": 49.0077054, "lon": 8.3948335 },
+    { "lat": 49.0077286, "lon": 8.3948352 },
+    { "lat": 49.0077446, "lon": 8.3948360 },
+    { "lat": 49.0078210, "lon": 8.3948347 },
+    { "lat": 49.0078398, "lon": 8.3948392 },
+    { "lat": 49.0079471, "lon": 8.3948322 },
+    { "lat": 49.0079956, "lon": 8.3948319 },
+    { "lat": 49.0080264, "lon": 8.3948331 },
+    { "lat": 49.0081512, "lon": 8.3948458 },
+    { "lat": 49.0082615, "lon": 8.3948543 },
+    { "lat": 49.0083739, "lon": 8.3948660 },
+    { "lat": 49.0084723, "lon": 8.3948761 },
+    { "lat": 49.0084977, "lon": 8.3948791 },
+    { "lat": 49.0085856, "lon": 8.3948873 },
+    { "lat": 49.0086455, "lon": 8.3948947 },
+    { "lat": 49.0087666, "lon": 8.3949081 },
+    { "lat": 49.0088093, "lon": 8.3949120 },
+    { "lat": 49.0088920, "lon": 8.3949186 },
+    { "lat": 49.0089567, "lon": 8.3949257 },
+    { "lat": 49.0090963, "lon": 8.3949409 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reopen_date": "2021-09-13",
+    "tracks": "1",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 248465924,
+  "bounds": {
+    "minlat": 49.0027527,
+    "minlon": 8.3943392,
+    "maxlat": 49.0029753,
+    "maxlon": 8.3943619
+  },
+  "nodes": [
+    2552582359,
+    4063061289,
+    1888642625,
+    1585160343
+  ],
+  "geometry": [
+    { "lat": 49.0029753, "lon": 8.3943619 },
+    { "lat": 49.0028667, "lon": 8.3943509 },
+    { "lat": 49.0027768, "lon": 8.3943418 },
+    { "lat": 49.0027527, "lon": 8.3943392 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 397840194,
+  "bounds": {
+    "minlat": 49.0081520,
+    "minlon": 8.3947991,
+    "maxlat": 49.0090328,
+    "maxlon": 8.3948923
+  },
+  "nodes": [
+    2500775133,
+    1590912281,
+    5131521735,
+    1590912276,
+    5405955977,
+    32519177,
+    1590912261,
+    5083348347
+  ],
+  "geometry": [
+    { "lat": 49.0090328, "lon": 8.3948923 },
+    { "lat": 49.0088925, "lon": 8.3948779 },
+    { "lat": 49.0088112, "lon": 8.3948692 },
+    { "lat": 49.0085458, "lon": 8.3948402 },
+    { "lat": 49.0084992, "lon": 8.3948373 },
+    { "lat": 49.0084440, "lon": 8.3948313 },
+    { "lat": 49.0083745, "lon": 8.3948243 },
+    { "lat": 49.0081520, "lon": 8.3947991 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "maxspeed:source": "sign",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 404384678,
+  "bounds": {
+    "minlat": 49.0025258,
+    "minlon": 8.3939489,
+    "maxlat": 49.0025334,
+    "maxlon": 8.3940144
+  },
+  "nodes": [
+    1585160263,
+    1585160259
+  ],
+  "geometry": [
+    { "lat": 49.0025334, "lon": 8.3939489 },
+    { "lat": 49.0025258, "lon": 8.3940144 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 404384680,
+  "bounds": {
+    "minlat": 49.0025499,
+    "minlon": 8.3939176,
+    "maxlat": 49.0025642,
+    "maxlon": 8.3940249
+  },
+  "nodes": [
+    1585160276,
+    1585160281
+  ],
+  "geometry": [
+    { "lat": 49.0025499, "lon": 8.3940249 },
+    { "lat": 49.0025642, "lon": 8.3939176 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 404384686,
+  "bounds": {
+    "minlat": 49.0016408,
+    "minlon": 8.3942016,
+    "maxlat": 49.0022313,
+    "maxlon": 8.3942894
+  },
+  "nodes": [
+    1587601756,
+    3977833973,
+    1587601550,
+    11930033462,
+    1587601690,
+    1587601684
+  ],
+  "geometry": [
+    { "lat": 49.0022313, "lon": 8.3942894 },
+    { "lat": 49.0020522, "lon": 8.3942693 },
+    { "lat": 49.0018500, "lon": 8.3942416 },
+    { "lat": 49.0018399, "lon": 8.3942399 },
+    { "lat": 49.0017458, "lon": 8.3942244 },
+    { "lat": 49.0016408, "lon": 8.3942016 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "4",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 404384687,
+  "bounds": {
+    "minlat": 49.0018146,
+    "minlon": 8.3942853,
+    "maxlat": 49.0021421,
+    "maxlon": 8.3943214
+  },
+  "nodes": [
+    1119802391,
+    11930033463,
+    1587601553,
+    4210716272,
+    1587601732
+  ],
+  "geometry": [
+    { "lat": 49.0018146, "lon": 8.3942853 },
+    { "lat": 49.0018345, "lon": 8.3942875 },
+    { "lat": 49.0020954, "lon": 8.3943169 },
+    { "lat": 49.0021148, "lon": 8.3943189 },
+    { "lat": 49.0021421, "lon": 8.3943214 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "3",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 404479256,
+  "bounds": {
+    "minlat": 48.9977254,
+    "minlon": 8.3938060,
+    "maxlat": 49.0007523,
+    "maxlon": 8.3941163
+  },
+  "nodes": [
+    1600680322,
+    3526802128,
+    2943932640,
+    3781163469,
+    2900776812,
+    3781163470,
+    1823085547,
+    4573745137,
+    10743782194,
+    1930154266,
+    1587601572,
+    1828303660,
+    2675723313,
+    1600680519,
+    2617602081,
+    1600680530,
+    1600680536
+  ],
+  "geometry": [
+    { "lat": 48.9977254, "lon": 8.3938060 },
+    { "lat": 48.9977724, "lon": 8.3938112 },
+    { "lat": 48.9977995, "lon": 8.3938142 },
+    { "lat": 48.9979618, "lon": 8.3938310 },
+    { "lat": 48.9980261, "lon": 8.3938376 },
+    { "lat": 48.9981076, "lon": 8.3938461 },
+    { "lat": 48.9981924, "lon": 8.3938548 },
+    { "lat": 48.9982528, "lon": 8.3938598 },
+    { "lat": 48.9983151, "lon": 8.3938651 },
+    { "lat": 48.9983287, "lon": 8.3938662 },
+    { "lat": 48.9983492, "lon": 8.3938682 },
+    { "lat": 48.9983889, "lon": 8.3938721 },
+    { "lat": 48.9991976, "lon": 8.3939569 },
+    { "lat": 48.9996186, "lon": 8.3940010 },
+    { "lat": 48.9997754, "lon": 8.3940174 },
+    { "lat": 49.0005900, "lon": 8.3941009 },
+    { "lat": 49.0007523, "lon": 8.3941163 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "maxspeed:conditional": "30 @ (22:00-06:00)",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 440664626,
+  "bounds": {
+    "minlat": 49.0024251,
+    "minlon": 8.3947228,
+    "maxlat": 49.0024299,
+    "maxlon": 8.3947562
+  },
+  "nodes": [
+    3794167247,
+    1587601979
+  ],
+  "geometry": [
+    { "lat": 49.0024299, "lon": 8.3947228 },
+    { "lat": 49.0024251, "lon": 8.3947562 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 621963460,
+  "bounds": {
+    "minlat": 49.0021421,
+    "minlon": 8.3943214,
+    "maxlat": 49.0022243,
+    "maxlon": 8.3943289
+  },
+  "nodes": [
+    1587601732,
+    5295412414,
+    1587601772
+  ],
+  "geometry": [
+    { "lat": 49.0021421, "lon": 8.3943214 },
+    { "lat": 49.0022081, "lon": 8.3943288 },
+    { "lat": 49.0022243, "lon": 8.3943289 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 621971829,
+  "bounds": {
+    "minlat": 49.0022313,
+    "minlon": 8.3942894,
+    "maxlat": 49.0022755,
+    "maxlon": 8.3942935
+  },
+  "nodes": [
+    1587601817,
+    1888642600,
+    1587601756
+  ],
+  "geometry": [
+    { "lat": 49.0022755, "lon": 8.3942935 },
+    { "lat": 49.0022521, "lon": 8.3942912 },
+    { "lat": 49.0022313, "lon": 8.3942894 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 621971833,
+  "bounds": {
+    "minlat": 49.0024505,
+    "minlon": 8.3947218,
+    "maxlat": 49.0024586,
+    "maxlon": 8.3947882
+  },
+  "nodes": [
+    1585160229,
+    1587602031
+  ],
+  "geometry": [
+    { "lat": 49.0024505, "lon": 8.3947882 },
+    { "lat": 49.0024586, "lon": 8.3947218 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "30",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 793869266,
+  "bounds": {
+    "minlat": 49.0061665,
+    "minlon": 8.3946309,
+    "maxlat": 49.0081520,
+    "maxlon": 8.3947991
+  },
+  "nodes": [
+    5083348347,
+    1590912255,
+    4063061296,
+    5092985446,
+    5083348350,
+    1590912253,
+    3664415973,
+    1590912229,
+    1590912218,
+    1589010630
+  ],
+  "geometry": [
+    { "lat": 49.0081520, "lon": 8.3947991 },
+    { "lat": 49.0080421, "lon": 8.3947899 },
+    { "lat": 49.0080345, "lon": 8.3947892 },
+    { "lat": 49.0080280, "lon": 8.3947886 },
+    { "lat": 49.0079613, "lon": 8.3947889 },
+    { "lat": 49.0079296, "lon": 8.3947919 },
+    { "lat": 49.0078570, "lon": 8.3947942 },
+    { "lat": 49.0077446, "lon": 8.3947927 },
+    { "lat": 49.0073586, "lon": 8.3947566 },
+    { "lat": 49.0061665, "lon": 8.3946309 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 794058365,
+  "bounds": {
+    "minlat": 49.0029753,
+    "minlon": 8.3943619,
+    "maxlat": 49.0043053,
+    "maxlon": 8.3945000
+  },
+  "nodes": [
+    1587602245,
+    2552588532,
+    4063061293,
+    4063061292,
+    4063061291,
+    7426936456,
+    2552582359
+  ],
+  "geometry": [
+    { "lat": 49.0043053, "lon": 8.3945000 },
+    { "lat": 49.0041027, "lon": 8.3944778 },
+    { "lat": 49.0036514, "lon": 8.3944307 },
+    { "lat": 49.0035946, "lon": 8.3944248 },
+    { "lat": 49.0034511, "lon": 8.3944108 },
+    { "lat": 49.0034210, "lon": 8.3944077 },
+    { "lat": 49.0029753, "lon": 8.3943619 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 794058366,
+  "bounds": {
+    "minlat": 49.0029953,
+    "minlon": 8.3944108,
+    "maxlat": 49.0043036,
+    "maxlon": 8.3945374
+  },
+  "nodes": [
+    1590912148,
+    4063061290,
+    7426936457,
+    11001804361,
+    1587602241
+  ],
+  "geometry": [
+    { "lat": 49.0029953, "lon": 8.3944108 },
+    { "lat": 49.0033948, "lon": 8.3944495 },
+    { "lat": 49.0034205, "lon": 8.3944520 },
+    { "lat": 49.0042825, "lon": 8.3945357 },
+    { "lat": 49.0043036, "lon": 8.3945374 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 822870402,
+  "bounds": {
+    "minlat": 49.0054633,
+    "minlon": 8.3946367,
+    "maxlat": 49.0057892,
+    "maxlon": 8.3951593
+  },
+  "nodes": [
+    7682887292,
+    7682859583,
+    11115030203,
+    9285506000,
+    9784929330,
+    7682859581,
+    10154887733,
+    7682859580,
+    10042305067,
+    7682859579,
+    7682859578,
+    7682859575,
+    11114999490,
+    10042305068,
+    7682859577,
+    8612398837,
+    7682859576
+  ],
+  "geometry": [
+    { "lat": 49.0054633, "lon": 8.3951593 },
+    { "lat": 49.0054648, "lon": 8.3950478 },
+    { "lat": 49.0054668, "lon": 8.3949823 },
+    { "lat": 49.0054744, "lon": 8.3949361 },
+    { "lat": 49.0054805, "lon": 8.3949132 },
+    { "lat": 49.0054935, "lon": 8.3948721 },
+    { "lat": 49.0055045, "lon": 8.3948408 },
+    { "lat": 49.0055156, "lon": 8.3948086 },
+    { "lat": 49.0055292, "lon": 8.3947809 },
+    { "lat": 49.0055583, "lon": 8.3947396 },
+    { "lat": 49.0056058, "lon": 8.3946987 },
+    { "lat": 49.0056250, "lon": 8.3946798 },
+    { "lat": 49.0056516, "lon": 8.3946624 },
+    { "lat": 49.0056833, "lon": 8.3946508 },
+    { "lat": 49.0056966, "lon": 8.3946466 },
+    { "lat": 49.0057345, "lon": 8.3946419 },
+    { "lat": 49.0057892, "lon": 8.3946367 }
+  ],
+  "tags": {
+    "description": "Kriegsstraßenstraßenbahn - Teil der Kombilösung",
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "owner": "Karlsruher Schieneninfrastruktur-Gesellschaft mbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "start_date": "2021-12-11",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 822870404,
+  "bounds": {
+    "minlat": 49.0051945,
+    "minlon": 8.3946290,
+    "maxlat": 49.0054633,
+    "maxlon": 8.3951593
+  },
+  "nodes": [
+    7682887299,
+    7682887298,
+    7682887297,
+    10042305065,
+    7682887296,
+    10042305066,
+    8612535131,
+    7682887295,
+    9285505999,
+    7682887294,
+    7682887293,
+    7682887292
+  ],
+  "geometry": [
+    { "lat": 49.0051945, "lon": 8.3946290 },
+    { "lat": 49.0052301, "lon": 8.3946393 },
+    { "lat": 49.0052790, "lon": 8.3946738 },
+    { "lat": 49.0053146, "lon": 8.3946986 },
+    { "lat": 49.0053464, "lon": 8.3947269 },
+    { "lat": 49.0053722, "lon": 8.3947571 },
+    { "lat": 49.0053975, "lon": 8.3948004 },
+    { "lat": 49.0054250, "lon": 8.3948587 },
+    { "lat": 49.0054462, "lon": 8.3949345 },
+    { "lat": 49.0054529, "lon": 8.3949836 },
+    { "lat": 49.0054577, "lon": 8.3950361 },
+    { "lat": 49.0054633, "lon": 8.3951593 }
+  ],
+  "tags": {
+    "description": "Kriegsstraßenstraßenbahn - Teil der Kombilösung",
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "owner": "Karlsruher Schieneninfrastruktur-Gesellschaft mbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "start_date": "2021-12-11",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 822870405,
+  "bounds": {
+    "minlat": 49.0052102,
+    "minlon": 8.3945917,
+    "maxlat": 49.0054943,
+    "maxlon": 8.3951737
+  },
+  "nodes": [
+    7682887314,
+    7682887306,
+    11115030202,
+    9784929329,
+    9784929330,
+    11115030204,
+    7682887305,
+    8999737641,
+    11115030205,
+    7682887304,
+    7682887303,
+    1587602386,
+    7682887301,
+    7682887300
+  ],
+  "geometry": [
+    { "lat": 49.0054943, "lon": 8.3951737 },
+    { "lat": 49.0054901, "lon": 8.3950406 },
+    { "lat": 49.0054886, "lon": 8.3949907 },
+    { "lat": 49.0054844, "lon": 8.3949366 },
+    { "lat": 49.0054805, "lon": 8.3949132 },
+    { "lat": 49.0054710, "lon": 8.3948666 },
+    { "lat": 49.0054509, "lon": 8.3948078 },
+    { "lat": 49.0054290, "lon": 8.3947601 },
+    { "lat": 49.0054037, "lon": 8.3947211 },
+    { "lat": 49.0053796, "lon": 8.3946889 },
+    { "lat": 49.0053474, "lon": 8.3946596 },
+    { "lat": 49.0053135, "lon": 8.3946402 },
+    { "lat": 49.0052310, "lon": 8.3945984 },
+    { "lat": 49.0052102, "lon": 8.3945917 }
+  ],
+  "tags": {
+    "description": "Kriegsstraßenstraßenbahn - Teil der Kombilösung",
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "owner": "Karlsruher Schieneninfrastruktur-Gesellschaft mbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "start_date": "2021-12-11",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 884386313,
+  "bounds": {
+    "minlat": 49.0054943,
+    "minlon": 8.3946805,
+    "maxlat": 49.0058217,
+    "maxlon": 8.3951737
+  },
+  "nodes": [
+    7682887314,
+    7682887313,
+    7682887312,
+    9285506001,
+    7682887311,
+    11115030201,
+    7682887310,
+    9024919087,
+    10042305064,
+    7682887309,
+    11114999489,
+    10042305069,
+    7682887308,
+    8612398838,
+    7682887307
+  ],
+  "geometry": [
+    { "lat": 49.0054943, "lon": 8.3951737 },
+    { "lat": 49.0054970, "lon": 8.3950731 },
+    { "lat": 49.0055050, "lon": 8.3949932 },
+    { "lat": 49.0055168, "lon": 8.3949385 },
+    { "lat": 49.0055334, "lon": 8.3948901 },
+    { "lat": 49.0055537, "lon": 8.3948465 },
+    { "lat": 49.0055724, "lon": 8.3948135 },
+    { "lat": 49.0055856, "lon": 8.3947929 },
+    { "lat": 49.0056116, "lon": 8.3947588 },
+    { "lat": 49.0056307, "lon": 8.3947416 },
+    { "lat": 49.0056562, "lon": 8.3947214 },
+    { "lat": 49.0056825, "lon": 8.3947053 },
+    { "lat": 49.0057011, "lon": 8.3946970 },
+    { "lat": 49.0057473, "lon": 8.3946851 },
+    { "lat": 49.0058217, "lon": 8.3946805 }
+  ],
+  "tags": {
+    "description": "Kriegsstraßenstraßenbahn - Teil der Kombilösung",
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "20",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "owner": "Karlsruher Schieneninfrastruktur-Gesellschaft mbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "start_date": "2021-12-11",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 928488839,
+  "bounds": {
+    "minlat": 49.0057892,
+    "minlon": 8.3946309,
+    "maxlat": 49.0061665,
+    "maxlon": 8.3946430
+  },
+  "nodes": [
+    1589010630,
+    1590912206,
+    9079656025,
+    1589010617,
+    11608264507,
+    7682859576
+  ],
+  "geometry": [
+    { "lat": 49.0061665, "lon": 8.3946309 },
+    { "lat": 49.0060667, "lon": 8.3946430 },
+    { "lat": 49.0059413, "lon": 8.3946428 },
+    { "lat": 49.0058487, "lon": 8.3946382 },
+    { "lat": 49.0057935, "lon": 8.3946370 },
+    { "lat": 49.0057892, "lon": 8.3946367 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "open_date": "2021-09-13",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 928488840,
+  "bounds": {
+    "minlat": 49.0053539,
+    "minlon": 8.3946453,
+    "maxlat": 49.0058217,
+    "maxlon": 8.3946809
+  },
+  "nodes": [
+    7425898908,
+    1589010560,
+    7682859575,
+    1589010585,
+    7682887307
+  ],
+  "geometry": [
+    { "lat": 49.0053539, "lon": 8.3946453 },
+    { "lat": 49.0056032, "lon": 8.3946800 },
+    { "lat": 49.0056250, "lon": 8.3946798 },
+    { "lat": 49.0056829, "lon": 8.3946809 },
+    { "lat": 49.0058217, "lon": 8.3946805 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "open_date": "2021-09-13",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1011837426,
+  "bounds": {
+    "minlat": 49.0043036,
+    "minlon": 8.3945374,
+    "maxlat": 49.0051945,
+    "maxlon": 8.3946290
+  },
+  "nodes": [
+    1587602241,
+    11671829373,
+    2552588542,
+    7682887299
+  ],
+  "geometry": [
+    { "lat": 49.0043036, "lon": 8.3945374 },
+    { "lat": 49.0043811, "lon": 8.3945454 },
+    { "lat": 49.0051520, "lon": 8.3946250 },
+    { "lat": 49.0051945, "lon": 8.3946290 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "3",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1011837427,
+  "bounds": {
+    "minlat": 49.0052102,
+    "minlon": 8.3945917,
+    "maxlat": 49.0053595,
+    "maxlon": 8.3946059
+  },
+  "nodes": [
+    7425898909,
+    1587602388,
+    1587602339,
+    7682887300
+  ],
+  "geometry": [
+    { "lat": 49.0053595, "lon": 8.3946059 },
+    { "lat": 49.0053132, "lon": 8.3946015 },
+    { "lat": 49.0052311, "lon": 8.3945922 },
+    { "lat": 49.0052102, "lon": 8.3945917 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1011837434,
+  "bounds": {
+    "minlat": 49.0053595,
+    "minlon": 8.3946059,
+    "maxlat": 49.0057892,
+    "maxlon": 8.3946374
+  },
+  "nodes": [
+    7682859576,
+    1589010584,
+    1589010559,
+    7425898909
+  ],
+  "geometry": [
+    { "lat": 49.0057892, "lon": 8.3946367 },
+    { "lat": 49.0056835, "lon": 8.3946374 },
+    { "lat": 49.0055999, "lon": 8.3946343 },
+    { "lat": 49.0053595, "lon": 8.3946059 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "open_date": "2021-09-13",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1011837435,
+  "bounds": {
+    "minlat": 49.0058217,
+    "minlon": 8.3946731,
+    "maxlat": 49.0061674,
+    "maxlon": 8.3946836
+  },
+  "nodes": [
+    7682887307,
+    9079656026,
+    1590912205,
+    1590912207
+  ],
+  "geometry": [
+    { "lat": 49.0058217, "lon": 8.3946805 },
+    { "lat": 49.0059196, "lon": 8.3946808 },
+    { "lat": 49.0060678, "lon": 8.3946836 },
+    { "lat": 49.0061674, "lon": 8.3946731 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "open_date": "2021-09-13",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1217864356,
+  "bounds": {
+    "minlat": 49.0007697,
+    "minlon": 8.3940739,
+    "maxlat": 49.0015087,
+    "maxlon": 8.3941810
+  },
+  "nodes": [
+    2935769346,
+    1587601666,
+    10743782197,
+    1574896818
+  ],
+  "geometry": [
+    { "lat": 49.0015087, "lon": 8.3941810 },
+    { "lat": 49.0013109, "lon": 8.3941478 },
+    { "lat": 49.0010817, "lon": 8.3941165 },
+    { "lat": 49.0007697, "lon": 8.3940739 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1217864357,
+  "bounds": {
+    "minlat": 49.0007523,
+    "minlon": 8.3941163,
+    "maxlat": 49.0015048,
+    "maxlon": 8.3942228
+  },
+  "nodes": [
+    1600680536,
+    10743782196,
+    1587601664,
+    3977833945
+  ],
+  "geometry": [
+    { "lat": 49.0007523, "lon": 8.3941163 },
+    { "lat": 49.0010670, "lon": 8.3941541 },
+    { "lat": 49.0013066, "lon": 8.3941891 },
+    { "lat": 49.0015048, "lon": 8.3942228 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1217868377,
+  "bounds": {
+    "minlat": 48.9959531,
+    "minlon": 8.3838799,
+    "maxlat": 49.0033819,
+    "maxlon": 8.3864047
+  },
+  "nodes": [
+    1126996184,
+    10087677474,
+    1772489828,
+    14081156178,
+    14054009742,
+    14054009744,
+    1626568811,
+    1604255380,
+    4261322356,
+    1604255370,
+    1432617770,
+    1583423171,
+    1604255355,
+    1604255219,
+    1604255346,
+    1604255344,
+    1580030185,
+    1580030159,
+    1604255341,
+    1604255338,
+    1604255337,
+    1604255335,
+    1604255332,
+    1604255331,
+    1604255329,
+    1604255325,
+    1604255323,
+    1604255320,
+    1604255318,
+    1604255314,
+    1604255313
+  ],
+  "geometry": [
+    { "lat": 49.0033819, "lon": 8.3864047 },
+    { "lat": 49.0031856, "lon": 8.3863885 },
+    { "lat": 49.0031829, "lon": 8.3863883 },
+    { "lat": 49.0030073, "lon": 8.3863709 },
+    { "lat": 49.0029893, "lon": 8.3863692 },
+    { "lat": 49.0027029, "lon": 8.3863349 },
+    { "lat": 49.0023155, "lon": 8.3862918 },
+    { "lat": 49.0021836, "lon": 8.3862767 },
+    { "lat": 49.0016952, "lon": 8.3862294 },
+    { "lat": 49.0010332, "lon": 8.3861627 },
+    { "lat": 49.0000474, "lon": 8.3860570 },
+    { "lat": 48.9999786, "lon": 8.3860501 },
+    { "lat": 48.9998690, "lon": 8.3860383 },
+    { "lat": 48.9989675, "lon": 8.3859436 },
+    { "lat": 48.9988787, "lon": 8.3859329 },
+    { "lat": 48.9987658, "lon": 8.3859130 },
+    { "lat": 48.9987505, "lon": 8.3859095 },
+    { "lat": 48.9986766, "lon": 8.3858912 },
+    { "lat": 48.9986054, "lon": 8.3858749 },
+    { "lat": 48.9985226, "lon": 8.3858531 },
+    { "lat": 48.9984704, "lon": 8.3858375 },
+    { "lat": 48.9983920, "lon": 8.3858116 },
+    { "lat": 48.9982375, "lon": 8.3857554 },
+    { "lat": 48.9980462, "lon": 8.3856655 },
+    { "lat": 48.9978561, "lon": 8.3855689 },
+    { "lat": 48.9975919, "lon": 8.3854017 },
+    { "lat": 48.9973944, "lon": 8.3852649 },
+    { "lat": 48.9970505, "lon": 8.3850002 },
+    { "lat": 48.9966151, "lon": 8.3846064 },
+    { "lat": 48.9962857, "lon": 8.3842602 },
+    { "lat": 48.9959531, "lon": 8.3838799 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "60",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "ref": "12850",
+    "source:maxspeed": "Fahren auf Sicht nach BOStrab",
+    "start_date": "2000",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1321805907,
+  "bounds": {
+    "minlat": 49.0026841,
+    "minlon": 8.3926796,
+    "maxlat": 49.0027312,
+    "maxlon": 8.3930303
+  },
+  "nodes": [
+    1585160340,
+    6070492285,
+    6070492286
+  ],
+  "geometry": [
+    { "lat": 49.0026841, "lon": 8.3930303 },
+    { "lat": 49.0027296, "lon": 8.3926915 },
+    { "lat": 49.0027312, "lon": 8.3926796 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1321805908,
+  "bounds": {
+    "minlat": 49.0026349,
+    "minlon": 8.3926731,
+    "maxlat": 49.0027000,
+    "maxlon": 8.3931701
+  },
+  "nodes": [
+    1585160325,
+    2543088797
+  ],
+  "geometry": [
+    { "lat": 49.0027000, "lon": 8.3926731 },
+    { "lat": 49.0026349, "lon": 8.3931701 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "ref": "12400",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1321805909,
+  "bounds": {
+    "minlat": 49.0015048,
+    "minlon": 8.3942228,
+    "maxlat": 49.0018146,
+    "maxlon": 8.3942853
+  },
+  "nodes": [
+    3977833945,
+    1587601682,
+    4210716271,
+    1119802391
+  ],
+  "geometry": [
+    { "lat": 49.0015048, "lon": 8.3942228 },
+    { "lat": 49.0016332, "lon": 8.3942501 },
+    { "lat": 49.0016944, "lon": 8.3942595 },
+    { "lat": 49.0018146, "lon": 8.3942853 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "3",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1321805910,
+  "bounds": {
+    "minlat": 49.0015087,
+    "minlon": 8.3941810,
+    "maxlat": 49.0016408,
+    "maxlon": 8.3942016
+  },
+  "nodes": [
+    1587601684,
+    4109294629,
+    2935769346
+  ],
+  "geometry": [
+    { "lat": 49.0016408, "lon": 8.3942016 },
+    { "lat": 49.0015303, "lon": 8.3941850 },
+    { "lat": 49.0015087, "lon": 8.3941810 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "4",
+    "source:maxspeed": "StVO",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1371150748,
+  "bounds": {
+    "minlat": 49.0043053,
+    "minlon": 8.3945000,
+    "maxlat": 49.0052102,
+    "maxlon": 8.3945917
+  },
+  "nodes": [
+    7682887300,
+    2702674060,
+    2702674155,
+    1587602245
+  ],
+  "geometry": [
+    { "lat": 49.0052102, "lon": 8.3945917 },
+    { "lat": 49.0044925, "lon": 8.3945185 },
+    { "lat": 49.0043193, "lon": 8.3945014 },
+    { "lat": 49.0043053, "lon": 8.3945000 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "4",
+    "reopen_date": "2021-09-13",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1371151987,
+  "bounds": {
+    "minlat": 49.0090963,
+    "minlon": 8.3949409,
+    "maxlat": 49.0095831,
+    "maxlon": 8.3949897
+  },
+  "nodes": [
+    1590912286,
+    25033842,
+    2552573456,
+    12536517309
+  ],
+  "geometry": [
+    { "lat": 49.0090963, "lon": 8.3949409 },
+    { "lat": 49.0094730, "lon": 8.3949773 },
+    { "lat": 49.0095476, "lon": 8.3949857 },
+    { "lat": 49.0095831, "lon": 8.3949897 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "passenger",
+    "reopen_date": "2021-09-13",
+    "tracks": "1",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1371151988,
+  "bounds": {
+    "minlat": 49.0090976,
+    "minlon": 8.3948989,
+    "maxlat": 49.0094058,
+    "maxlon": 8.3949285
+  },
+  "nodes": [
+    12847783060,
+    1124168178,
+    3538953167
+  ],
+  "geometry": [
+    { "lat": 49.0094058, "lon": 8.3949285 },
+    { "lat": 49.0092745, "lon": 8.3949169 },
+    { "lat": 49.0090976, "lon": 8.3948989 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "4",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1387882143,
+  "bounds": {
+    "minlat": 49.0090328,
+    "minlon": 8.3948923,
+    "maxlat": 49.0090976,
+    "maxlon": 8.3948989
+  },
+  "nodes": [
+    3538953167,
+    2500775133
+  ],
+  "geometry": [
+    { "lat": 49.0090976, "lon": 8.3948989 },
+    { "lat": 49.0090328, "lon": 8.3948923 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1545115465,
+  "bounds": {
+    "minlat": 49.0027173,
+    "minlon": 8.3863692,
+    "maxlat": 49.0029893,
+    "maxlon": 8.3863776
+  },
+  "nodes": [
+    14070663260,
+    14054009742
+  ],
+  "geometry": [
+    { "lat": 49.0027173, "lon": 8.3863776 },
+    { "lat": 49.0029893, "lon": 8.3863692 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "railway": "tram",
+    "start_date": "2026-07-30",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+},
+{
+  "type": "way",
+  "id": 1563082040,
+  "bounds": {
+    "minlat": 49.0033819,
+    "minlon": 8.3864047,
+    "maxlat": 49.0039652,
+    "maxlon": 8.3864682
+  },
+  "nodes": [
+    1126996254,
+    14070710895,
+    14081156177,
+    1126996184
+  ],
+  "geometry": [
+    { "lat": 49.0039652, "lon": 8.3864682 },
+    { "lat": 49.0039544, "lon": 8.3864671 },
+    { "lat": 49.0036332, "lon": 8.3864331 },
+    { "lat": 49.0033819, "lon": 8.3864047 }
+  ],
+  "tags": {
+    "detail": "track",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "60",
+    "operator": "Verkehrsbetriebe Karlsruhe GmbH",
+    "passenger_lines": "2",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "ref": "12850",
+    "source:maxspeed": "Fahren auf Sicht nach BOStrab",
+    "start_date": "2000",
+    "voltage": "750",
+    "workrules": "DE:BOStrab"
+  }
+}
+
+  ]
+}

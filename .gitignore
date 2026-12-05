@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Testbilder und Bildschirmfotos (werden von den Werkzeugen neu erzeugt)
+*.png
+*.bmp
+werkzeuge/hg/*.html
+werkzeuge/hg/firefox_log.txt
+
+# Sicherungskopien von index.html
+werkzeuge/index_vor_*.html
