@@ -7579,6 +7579,19 @@ const DONUT_FREUNDE = [
     tipp: "Ich war an der Pyramide auf dem Marktplatz. Da summt es manchmal ganz leise. Unheimlich!" },
 ];
 for (const f of DONUT_FREUNDE) NPCS.push({ ...f, donut: true, text: "Siehst du meine rosa Mütze? Ich gehöre zur DONUT-GANG! Unser Clubhaus ist der große Donut auf dem Sonntagplatz. Komm vorbei!" });
+// Leute mit Nebengeschichten in den übrigen Gebieten (ganz hinten, damit alle anderen Leute ihren Platz behalten)
+NPCS.push(
+  { id: "neben_gerda", name: "Nachbarin Gerda", region: 0, lat: 49.0021, lon: 8.3878, neben: "katze", aussehen: L("#f5d0b5", "#bdbdbd", "#ab47bc", "#37474f", null, { langeHaare: true }),
+    text: "Mauzi ist wieder da und schnurrt den ganzen Tag. Danke!" },
+  { id: "neben_pia", name: "Paketbotin Pia", region: 1, lat: 49.0072, lon: 8.3893, neben: "pakete", aussehen: L("#e8b48a", "#3e2723", "#fdd835", "#5d4037", "#fdd835", { langeHaare: true }),
+    text: "Pakete, Pakete, Pakete! In der Innenstadt-West wohnen echt viele Leute." },
+  { id: "neben_ronja", name: "Tierpflegerin Ronja", region: 2, lat: 49.0012, lon: 8.4003, neben: "futter", aussehen: L("#f2c49b", "#ff8a65", "#558b2f", "#4e342e", "#33691e", { langeHaare: true }),
+    text: "Im Streichelzoo sind jetzt wieder alle gesund. Die Zwergziegis hüpfen herum!" },
+  { id: "neben_bernd", name: "Stadtführer Bernd", region: 3, lat: 49.0090, lon: 8.4034, neben: "pyramide", aussehen: L("#e0ac69", "#5d4037", "#c62828", "#37474f", "#212121"),
+    text: "Unter der Pyramide liegt der Gründer von Karlsruhe. Spannend, oder?" },
+  { id: "neben_mira", name: "Doktorandin Mira", region: 6, lat: 49.0119, lon: 8.4128, neben: "roboter", aussehen: L("#d8a47f", "#212121", "#ffffff", "#37474f", null, { langeHaare: true }),
+    text: "Mein Robobolt hilft mir jetzt im Labor. Er sortiert die Schrauben!" },
+);
 
 // Preise im Laden (in Münzen)
 // Alle Gegenstände (Items): Preis im Laden, was sie tun und wo man sie benutzen kann
@@ -12049,19 +12062,42 @@ const NEBENGESCHICHTEN = [
     schritte: ["Sprich mit Kind Emil im Najadenwäldchen.", "Geh nachts (ab 20 Uhr) ins Östliche Najadenwäldchen und such das bunte Leuchten.", "Erzähl Emil, was du gefunden hast."] },
   { id: "gericht", titel: "⚖️ Die Prüfung der Richterin", npc: "waage",
     schritte: ["Sprich mit Richterin Waage am Oberlandesgericht.", "Beantworte alle 3 Fragen der Richterin richtig."] },
+  // --- in den übrigen Gebieten
+  { id: "katze", titel: "🐈 Wo ist Mauzi?", npc: "neben_gerda",
+    schritte: ["Sprich mit Nachbarin Gerda in der Südweststadt.", "Such Gerdas Katzen-Monster Mauzi in der Südweststadt – folge den Pfotenspuren!", "Bring Mauzi zurück zu Nachbarin Gerda."] },
+  { id: "pakete", titel: "📦 Pakete für die Innenstadt", npc: "neben_pia",
+    schritte: ["Sprich mit Paketbotin Pia in der Innenstadt-West.", "Liefere die 3 Pakete aus – lauf zu den leuchtenden Haustüren.", "Sag Paketbotin Pia, dass alles ausgeliefert ist."] },
+  { id: "futter", titel: "🐐 Medizin für den Streichelzoo", npc: "neben_ronja",
+    schritte: ["Sprich mit Tierpflegerin Ronja im Zoo.", "Bring Ronja 2 Heiltränke für die kranken Zwergziegis."] },
+  { id: "pyramide", titel: "🔺 Das Rätsel der Pyramide", npc: "neben_bernd",
+    schritte: ["Sprich mit Stadtführer Bernd an der Pyramide auf dem Marktplatz.", "Beantworte alle 3 Fragen über Karlsruhe richtig."] },
+  { id: "roboter", titel: "🤖 Der Roboter von Doktorandin Mira", npc: "neben_mira",
+    schritte: ["Sprich mit Doktorandin Mira auf dem KIT-Campus.", "Finde die 3 Roboterteile auf dem Campus: Schraube, Akku und Chip.", "Bring die Teile zu Doktorandin Mira."] },
 ];
 const nebenTitel = (id) => NEBENGESCHICHTEN.find(g => g.id === id).titel;
 const neueNebengeschichte = (id) => `<p class="klein">🗺️ Neue Nebengeschichte: <b>${nebenTitel(id)}</b> (siehe Knopf „Nebengeschichten“)</p>`;
 const nebenGeschafft = (id) => `<p class="klein">✅ Nebengeschichte geschafft: <b>${nebenTitel(id)}</b></p>`;
 
 // Stellen, an denen es etwas zu finden gibt (alle draußen, nicht im Schloss)
-const NEBEN_ORTE = { samen1: [49.0120, 8.4020], samen2: [49.0126, 8.3990], samen3: [49.0108, 8.4062], leuchten: [49.0121, 8.4066] };
+const NEBEN_ORTE = { samen1: [49.0120, 8.4020], samen2: [49.0126, 8.3990], samen3: [49.0108, 8.4062], leuchten: [49.0121, 8.4066],
+  mauzi: [49.0009, 8.3929], paket1: [49.0058, 8.3868], paket2: [49.0086, 8.3922], paket3: [49.0051, 8.3936],
+  schraube: [49.0133, 8.4103], akku: [49.0108, 8.4168], chip: [49.0141, 8.4192] };
+// Sammel-Geschichten: Was findet man wo? (Schritt 1 = suchen, 2 = alles gefunden)
+const SAMMELN = {
+  katze:   { teile: { mauzi: "🐈 Mauzi" }, fertig: "Bring Mauzi zurück zu Nachbarin Gerda!", gefunden: "🐈 Da ist ja Mauzi! Sie maunzt und springt dir in die Arme." },
+  pakete:  { teile: { paket1: "📦 Paket für Familie Kaya", paket2: "📦 Paket für Herrn Becker", paket3: "📦 Paket für Frau Nguyen" }, fertig: "Alle Pakete ausgeliefert! Sag Pia Bescheid.", gefunden: "abgegeben" },
+  roboter: { teile: { schraube: "🔩 Schraube", akku: "🔋 Akku", chip: "💾 Chip" }, fertig: "Alle 3 Roboterteile gefunden! Bring sie zu Doktorandin Mira.", gefunden: "gefunden" },
+};
+const SAMMEL_VON = {}; // Fundstück → Geschichte
+for (const [g, s] of Object.entries(SAMMELN)) for (const f of Object.keys(s.teile)) SAMMEL_VON[f] = g;
+const gesammelt = (g) => Object.keys(SAMMELN[g].teile).filter(f => stand.nebenFunde.includes(f)).length;
 const NEBEN_PLATZ = {};
 for (const [id, [lat, lon]] of Object.entries(NEBEN_ORTE)) NEBEN_PLATZ[id] = freierPlatzBei(lat, lon);
 const SAMEN = ["samen1", "samen2", "samen3"];
 const gefundeneSamen = () => SAMEN.filter(f => stand.nebenFunde.includes(f)).length;
 function nebenSichtbar(id) {
   if (id === "leuchten") return stand.neben.leuchten === 1 && istNacht(); // nur nachts!
+  if (SAMMEL_VON[id]) return stand.neben[SAMMEL_VON[id]] === 1 && !stand.nebenFunde.includes(id);
   return stand.neben.samen === 1 && !stand.nebenFunde.includes(id);
 }
 
@@ -12121,6 +12157,48 @@ function nebenGespraech(npc) {
         sag("Ein Projektorfalter?! Der übt bestimmt für die Schlosslichtspiele! Hier, meine gesammelten Superkristalle und 100 Münzen – für dich.", nebenGeschafft("leuchten"));
       } else sag("Ich will auch mal Monster-Trainer werden – so wie du!");
       break;
+    case "katze": // Nachbarin Gerda
+      if (n.katze == null) { n.katze = 1; sag("Mein Katzen-Monster Mauzi ist heute früh durchs Fenster gehüpft und nicht wiedergekommen! Sie ist eine Schattenkatze – tagsüber versteckt sie sich gern. Kannst du sie suchen? Hier irgendwo in der Südweststadt muss sie sein.", neueNebengeschichte("katze")); }
+      else if (n.katze === 1) sag("Hast du Mauzi gesehen? Sie versteckt sich bestimmt in einem Garten oder unter einem Busch hier in der Nähe …");
+      else if (n.katze === 2) {
+        n.katze = "fertig"; stand.muenzen += 120; stand.tasche.supertraenke += 2;
+        sag("MAUZI! Da bist du ja! Danke, danke, danke! Weißt du was? Unter unserer Hecke wohnt ein kleiner Moosigel, der dich schon die ganze Zeit beobachtet. Er möchte mit dir kommen! Und hier: 120 Münzen und 2 Supertränke.",
+          schenkeMonster(3, 12) + nebenGeschafft("katze"));
+      } else sag(npc.text);
+      break;
+    case "pakete": // Paketbotin Pia
+      if (n.pakete == null) { n.pakete = 1; sag("Puh, heute ist so viel los! Kannst du mir helfen? Drei Pakete müssen noch ausgeliefert werden. Die Haustüren, wo sie hinmüssen, leuchten. Lauf einfach hin!", "<p>📦 Du hast 3 Pakete bekommen.</p>" + neueNebengeschichte("pakete")); }
+      else if (n.pakete === 1) sag(`Du hast schon ${gesammelt("pakete")} von 3 Paketen ausgeliefert. Die leuchtenden Haustüren sind hier in der Innenstadt-West!`);
+      else if (n.pakete === 2) {
+        n.pakete = "fertig"; stand.muenzen += 150; stand.tasche.superkugeln += 3;
+        sag("Alle ausgeliefert? Super, du bist schneller als die Straßenbahn! Hier ist dein Lohn: 150 Münzen und 3 Superkristalle.", nebenGeschafft("pakete"));
+      } else sag(npc.text);
+      break;
+    case "futter": // Tierpflegerin Ronja
+      if (n.futter == null) { n.futter = 1; sag("Oje, zwei Zwergziegis im Streichelzoo haben Bauchweh. Ich brauche dringend 2 Heiltränke! Hast du welche? Man kann sie auch im Laden kaufen.", neueNebengeschichte("futter")); break; }
+      if (n.futter === "fertig") { sag(npc.text); break; }
+      if ((stand.tasche.traenke || 0) < 2) { sag(`Ich brauche 2 Heiltränke – du hast ${stand.tasche.traenke || 0}. Im Laden gibt es welche!`); break; }
+      stand.tasche.traenke -= 2; n.futter = "fertig"; stand.muenzen += 100;
+      sag("Danke! Schon ein Schluck – und die Zwergziegis meckern wieder fröhlich. Eine Strahlenschildi aus dem Schildkrötenhaus hat zugeschaut und will unbedingt mit dir kommen! Und hier sind 100 Münzen.",
+        schenkeMonster(125, 14) + nebenGeschafft("futter"));
+      break;
+    case "pyramide": { // Stadtführer Bernd
+      if (n.pyramide === "fertig") { sag(npc.text); break; }
+      const neu = n.pyramide == null;
+      n.pyramide = 1;
+      sag("Willkommen an der Pyramide auf dem Marktplatz! Ich bin Stadtführer. Wer meine 3 Fragen über Karlsruhe richtig beantwortet, bekommt eine Überraschung!",
+        (neu ? neueNebengeschichte("pyramide") : "") + `<div class="aktionen"><button onclick="nebenQuiz('pyramide', 0, 0)">🔺 Los geht's!</button><button onclick="schliesseFenster()">Später</button></div>`);
+      break;
+    }
+    case "roboter": // Doktorandin Mira
+      if (n.roboter == null) { n.roboter = 1; sag("Ich baue einen Roboter für meine Doktorarbeit. Aber jemand hat die letzten drei Teile über den ganzen Campus verstreut – eine Schraube, einen Akku und einen Chip! Ich glaube, das waren freche Drohnchen. Findest du sie?", neueNebengeschichte("roboter")); }
+      else if (n.roboter === 1) sag(`Du hast schon ${gesammelt("roboter")} von 3 Teilen. Schau beim Physik-Hochhaus, bei der Bibliothek und beim Informatikbau!`);
+      else if (n.roboter === 2) {
+        n.roboter = "fertig"; stand.muenzen += 200;
+        sag("Alle drei Teile! Schraube rein … Akku dran … Chip an … und – er bewegt sich! Mein Roboter ist ein echtes Robobolt geworden! Er möchte mit DIR auf Abenteuer gehen. Und hier, 200 Münzen.",
+          schenkeMonster(271, 30) + nebenGeschafft("roboter"));
+      } else sag(npc.text);
+      break;
     case "gericht": { // Richterin Waage
       if (n.gericht === "fertig") { sag("Du kennst die Regeln der Monster-Trainer. Weiter so!"); break; }
       const neu = n.gericht == null;
@@ -12157,6 +12235,30 @@ function gerichtAntwort(nr, wahl, punkte) {
   speichere(); aktualisiereHud();
 }
 
+// Quiz-Geschichten (wie bei der Richterin): Fragen, wer fragt und was man bekommt
+const NEBEN_QUIZ = {
+  pyramide: { npc: "neben_bernd", fragen: [
+    { frage: "Wer liegt unter der Pyramide auf dem Marktplatz begraben?", antworten: ["Markgraf Karl Wilhelm", "Heinrich Hertz", "Ein Pharao"], richtig: 0 },
+    { frage: "In welchem Jahr wurde Karlsruhe gegründet?", antworten: ["1515", "1715", "1915"], richtig: 1 },
+    { frage: "Wie nennt man Karlsruhe wegen der Straßen, die vom Schloss ausgehen?", antworten: ["Sternstadt", "Kreisstadt", "Fächerstadt"], richtig: 2 },
+  ], belohnung: () => { stand.muenzen += 150; return "„Alles richtig! Du kennst dich aus wie ein echter Stadtführer. Ein Pyramidon wohnt hier unter dem Pflaster – es will mit dir kommen! Und hier sind 150 Münzen.“" + schenkeMonster(140, 14); } },
+};
+function nebenQuiz(id, nr, punkte) {
+  const q = NEBEN_QUIZ[id], f = q.fragen[nr], npc = NPCS.find(x => x.id === q.npc);
+  oeffneFenster(`<div>${npcBild(npc)}</div><h2>${nebenTitel(id).split(" ")[0]} Frage ${nr + 1} von ${q.fragen.length}</h2><p>${f.frage}</p>
+    <div class="aktionen">${f.antworten.map((a, j) => `<button onclick="nebenQuizAntwort('${id}', ${nr}, ${j}, ${punkte})">${a}</button>`).join("")}</div>`);
+}
+function nebenQuizAntwort(id, nr, wahl, punkte) {
+  const q = NEBEN_QUIZ[id], npc = NPCS.find(x => x.id === q.npc);
+  if (wahl === q.fragen[nr].richtig) punkte++;
+  if (nr + 1 < q.fragen.length) { nebenQuiz(id, nr + 1, punkte); return; }
+  if (punkte === q.fragen.length) {
+    stand.neben[id] = "fertig";
+    oeffneFenster(`<div>${npcBild(npc)}</div><h2>${npc.name}</h2><p>${q.belohnung()}</p>${nebenGeschafft(id)}${weiterKnopf}`);
+  } else oeffneFenster(`<div>${npcBild(npc)}</div><h2>${npc.name}</h2><p>„Du hattest ${punkte} von ${q.fragen.length} richtig. Versuch es gleich noch mal!“</p>${weiterKnopf}`);
+  speichere(); aktualisiereHud();
+}
+
 // Beim Laufen: Hast du etwas für eine Nebengeschichte gefunden?
 function pruefeNebenFund() {
   for (const [id, platz] of Object.entries(NEBEN_PLATZ)) {
@@ -12167,6 +12269,15 @@ function pruefeNebenFund() {
       return true;
     }
     stand.nebenFunde.push(id);
+    const g = SAMMEL_VON[id];
+    if (g) { // Sammel-Geschichte: Mauzi, Pakete oder Roboterteile
+      const s = SAMMELN[g], k = gesammelt(g), alle = Object.keys(s.teile).length;
+      if (k === alle) stand.neben[g] = 2;
+      const was = s.gefunden.length > 12 ? s.gefunden : `${s.teile[id]} ${s.gefunden}!`;
+      zeigeMeldung(k < alle ? `${was} (${k}/${alle})` : `${alle > 1 ? was + " " : ""}${s.fertig}`);
+      speichere();
+      return true;
+    }
     const k = gefundeneSamen();
     if (k === SAMEN.length) stand.neben.samen = 2;
     zeigeMeldung(k < SAMEN.length ? `🌰 Du hast eine Samentüte gefunden! (${k}/3)` : "🌰 Alle 3 Samentüten gefunden! Bring sie zu Gärtnerin Flora.");
@@ -12184,19 +12295,19 @@ function zeigeNebengeschichten() {
     if (s === "fertig") return `<p>✅ <b>${g.titel}</b></p>`;
     if (s == null) return gebietFrei(npc.region)
       ? `<p>❔ <b>${g.titel}</b><br><span class="klein">${g.schritte[0]}</span></p>`
-      : `<p>🔒 <b>???</b><br><span class="klein">Irgendwo im ${REGIONEN[npc.region].name} wartet jemand auf dich.</span></p>`;
-    const extra = g.id === "samen" && s === 1 ? ` (${gefundeneSamen()}/3)` : "";
+      : `<p>🔒 <b>???</b><br><span class="klein">Irgendwo ${imGebiet(npc.region)} wartet jemand auf dich.</span></p>`;
+    const extra = g.id === "samen" && s === 1 ? ` (${gefundeneSamen()}/3)` : SAMMELN[g.id] && s === 1 ? ` (${gesammelt(g.id)}/${Object.keys(SAMMELN[g.id].teile).length})` : "";
     return `<p>🔸 <b>${g.titel}</b><br><span class="klein">${g.schritte[s]}${extra}</span></p>`;
   });
   const fertig = NEBENGESCHICHTEN.filter(g => stand.neben[g.id] === "fertig").length;
-  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer im Akademieviertel und im Schlossviertel · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${schlossFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
+  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer in ganz Karlsruhe · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${schlossFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
 }
 document.getElementById("nebenKnopf").onclick = zeigeNebengeschichten;
 
 // Wartet diese Person gerade auf dich? (neue Geschichte oder du bringst etwas zurück)
 function nebenWartet(npc) {
   const s = npc.neben === "theo" ? (stand.neben.brief === 1 ? null : "x") : stand.neben[npc.neben];
-  return s == null || (s === 2 && ["samen", "brief", "leuchten"].includes(npc.neben));
+  return s == null || (s === 2 && ["samen", "brief", "leuchten", "katze", "pakete", "roboter"].includes(npc.neben));
 }
 // Zeichnen: "!" über Leuten mit einer Geschichte und glitzernde Fundstellen
 function zeichneNeben(kx, ky, kp, zeit, fx, fy) {
@@ -12218,6 +12329,14 @@ function zeichneNeben(kx, ky, kp, zeit, fx, fy) {
         ctx.fillStyle = `hsla(${(zeit / 8 + i * 70) % 360}, 95%, 65%, ${0.25 + 0.1 * Math.sin(zeit / 200 + i)})`;
         ctx.beginPath(); ctx.arc(x, y, kp * (0.35 + i * 0.3), 0, Math.PI * 2); ctx.fill();
       }
+      continue;
+    }
+    if (SAMMEL_VON[id]) { // Mauzi (als Bild), Paket an der Haustür oder Roboterteil – mit Glitzern
+      const glanz = (Math.sin(zeit / 250) + 1) / 2;
+      ctx.fillStyle = `rgba(255,245,170,${0.25 + glanz * 0.35})`; ctx.beginPath(); ctx.arc(x, y, kp * 0.55, 0, Math.PI * 2); ctx.fill();
+      if (id === "mauzi") { const bild = monsterImg(22); if (bild.complete) ctx.drawImage(bild, x - 8 * u, y - 10 * u, 16 * u, 16 * u); }
+      else { ctx.font = `${10 * u}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(SAMMELN[SAMMEL_VON[id]].teile[id].split(" ")[0], x, y); ctx.textBaseline = "alphabetic"; }
+      ctx.fillStyle = `rgba(255,255,200,${glanz})`; ctx.fillRect(x + 5 * u, y - 8 * u, u, 3 * u); ctx.fillRect(x + 4 * u, y - 7 * u, 3 * u, u);
       continue;
     }
     ctx.fillStyle = "#8d6e63"; ctx.fillRect(x - 3 * u, y - 2 * u, 6 * u, 6 * u); // kleine Samentüte
