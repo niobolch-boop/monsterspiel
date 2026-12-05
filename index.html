@@ -88,6 +88,15 @@
   .kampfkarte .arena .reihe { display: contents; }
   .kampfkarte .arena .platz { position: absolute; min-width: 0; min-height: 0; z-index: 1; }
   .kampfkarte #gBild { right: 13%; bottom: 46%; }
+  /* Monster im Kampf atmen leicht (unten fest, oben etwas höher) – der Gegner etwas versetzt */
+  .arena .platz .sprite.gespiegelt { --spiegel: -1; }
+  @keyframes atmen { 0%, 100% { transform: translateY(calc(var(--luecke, 0) * 100%)) scale(var(--spiegel, 1), 1); }
+                     50% { transform: translateY(calc(var(--luecke, 0) * 100%)) scale(calc(var(--spiegel, 1) * 1.025), 0.965); } }
+  @keyframes atmenFlug { 0%, 100% { transform: translateY(calc(var(--luecke, 0) * 100%)) scale(var(--spiegel, 1), 1); }
+                         50% { transform: translateY(calc(var(--luecke, 0) * 100% - 6px)) scale(var(--spiegel, 1), 1); } }
+  .kampfkarte .platz .sprite.gross { transform-origin: 50% 100%; animation: atmen 2.2s ease-in-out infinite; }
+  .kampfkarte #gBild .sprite.gross { animation-delay: -1.1s; }
+  .kampfkarte .platz .sprite.gross.schwebt { animation: atmenFlug 1.8s ease-in-out infinite; }
   .kampfkarte #pBild { left: 7%; bottom: 3%; }
   .kampfkarte #gInfo, .kampfkarte #pInfo { position: absolute; width: 40%; z-index: 2; }
   .kampfkarte #gInfo { left: 2.5%; top: 5%; }
@@ -3095,26 +3104,42 @@ function zeichneKachel(tx, ty, x, y, kp, wasserBild) {
 // Menschen malen (du und die NPCs). look = Farben, r = Blickrichtung, schritt = Laufbewegung
 const SPIELER_LOOK = { haut: "#f2c49b", haare: "#5a3a1e", oberteil: "#2f6fd6", hose: "#2d2d48", muetze: "#d8343a", rucksack: "#e0a030" };
 function zeichnePerson(c, x, y, u, look, r, schritt) {
+  // schritt: 0 = stehen, 1–4 = Laufen (1: linkes Bein vor, 2: Mitte, 3: rechtes Bein vor, 4: Mitte)
   const teile = []; // erst alle Teile sammeln, dann mit Umrandung malen
-  const P = (px, py, w, h, f) => teile.push([px, py - schritt, w, h, f]);
-  P(5, 12 + (schritt ? -1 : 0), 2, 3, look.hose); P(9, 12 + (schritt ? 0 : -1), 2, 3, look.hose); // Beine
-  P(4, 8, 8, 5, look.oberteil); P(4, 12, 8, 1, tonung(look.oberteil, -40));                        // Körper
-  P(3, 9, 1, 3, look.haut); P(12, 9, 1, 3, look.haut);                                              // Arme
+  const lauf = schritt % 4, hoch = schritt && (lauf === 2 || lauf === 0) ? 1 : 0; // zwischen zwei Schritten ist der Körper oben
+  const P = (px, py, w, h, f) => teile.push([px, py - hoch, w, h, f]);
+  const seite = r === "links" || r === "rechts";
+  const vorL = schritt && lauf === 1, vorR = schritt && lauf === 3;      // welches Bein ist vorne?
+  const hoseD = tonung(look.hose, -35), shirtD = tonung(look.oberteil, -30), hautD = tonung(look.haut, -30);
+  // Beine
+  if (seite) { // von der Seite: ein Bein vorne, eins hinten
+    const vor = r === "rechts" ? 1 : -1;
+    if (vorL || vorR) { P(7 + vor * (vorL ? 2 : -2), 12, 2, 3, vorL ? look.hose : hoseD); P(7 - vor * (vorL ? 2 : -2), 12, 2, 3, vorL ? hoseD : look.hose); }
+    else { P(6, 12, 2, 3, hoseD); P(8, 12, 2, 3, look.hose); }
+  } else {
+    P(5, 12, 2, vorR ? 2 : 3, look.hose); P(9, 12, 2, vorL ? 2 : 3, hoseD); // das hintere Bein ist gerade angehoben (kürzer)
+  }
+  // Körper mit Schatten auf der rechten Seite und Gürtel
+  P(4, 8, 8, 5, look.oberteil); P(10, 8, 2, 5, shirtD); P(4, 12, 8, 1, tonung(look.oberteil, -45));
+  // Arme schwingen gegen die Beine
+  if (seite) { const vor = r === "rechts" ? 1 : -1, s = vorL ? 1 : vorR ? -1 : 0; P(7 + vor * s, 9, 2, 3, look.oberteil); P(7 + vor * s, 12, 2, 1, look.haut); }
+  else { P(3, 9 + (vorL ? 1 : 0), 1, 3, look.haut); P(12, 9 + (vorR ? 1 : 0), 1, 3, hautD); }
   if (look.langeHaare && r !== "oben") { P(3, 3, 1, 6, look.haare); P(12, 3, 1, 6, look.haare); }
-  P(4, 2, 8, 6, look.haut);                                                                          // Kopf
+  P(4, 2, 8, 6, look.haut); P(4, 7, 8, 1, hautD);                                                       // Kopf mit Kinn-Schatten
   const kopf = look.muetze || look.haare;
   P(4, 1, 8, 2, kopf); P(3, 2, 10, 1, kopf);
-  if (look.muetze) P(5, 1, 3, 1, tonung(look.muetze, 50));
+  P(5, 1, 3, 1, tonung(kopf, 50));                                                                      // Glanz auf Haaren/Mütze
   const schirm = look.muetze ? tonung(look.muetze, -50) : null;
   if (r === "unten") {
     P(4, 3, 8, 1, schirm || look.haare);
-    P(6, 5, 1, 2, "#222"); P(9, 5, 1, 2, "#222"); P(5, 7, 1, 1, "#f5a3a3"); P(10, 7, 1, 1, "#f5a3a3");
+    P(6, 5, 1, 2, "#222"); P(9, 5, 1, 2, "#222"); P(6, 5, 1, 1, "#fff"); P(9, 5, 1, 1, "#fff");        // Augen mit Glanz
+    P(5, 7, 1, 1, "#f5a3a3"); P(10, 7, 1, 1, "#f5a3a3");
   }
-  if (r === "oben") { P(4, 3, 8, 4, look.haare); if (look.langeHaare) P(4, 7, 8, 2, look.haare); if (look.rucksack) P(5, 8, 6, 4, look.rucksack); }
-  if (r === "links") { if (schirm) P(2, 3, 4, 1, schirm); P(5, 5, 1, 2, "#222"); P(9, 3, 3, 4, look.haare); if (look.rucksack) P(10, 8, 2, 4, look.rucksack); }
-  if (r === "rechts") { if (schirm) P(10, 3, 4, 1, schirm); P(10, 5, 1, 2, "#222"); P(4, 3, 3, 4, look.haare); if (look.rucksack) P(4, 8, 2, 4, look.rucksack); }
+  if (r === "oben") { P(4, 3, 8, 4, look.haare); if (look.langeHaare) P(4, 7, 8, 2, look.haare); if (look.rucksack) { P(5, 8, 6, 4, look.rucksack); P(5, 8, 6, 1, tonung(look.rucksack, 40)); } }
+  if (r === "links") { if (schirm) P(2, 3, 4, 1, schirm); P(5, 5, 1, 2, "#222"); P(5, 5, 1, 1, "#fff"); P(9, 3, 3, 4, look.haare); if (look.rucksack) P(10, 8, 2, 4, look.rucksack); }
+  if (r === "rechts") { if (schirm) P(10, 3, 4, 1, schirm); P(10, 5, 1, 2, "#222"); P(10, 5, 1, 1, "#fff"); P(4, 3, 3, 4, look.haare); if (look.rucksack) P(4, 8, 2, 4, look.rucksack); }
 
-  c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(x + 3 * u, y + 14 * u, 10 * u, 2 * u); // Schatten
+  c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x + 8 * u, y + 15 * u, (hoch ? 4.2 : 5) * u, 1.4 * u, 0, 0, Math.PI * 2); c.fill(); // runder Schatten (kleiner, wenn man hochwippt)
   c.fillStyle = "#1d1d28"; // dunkle Umrandung
   for (const [px, py, w, h] of teile) c.fillRect(x + (px - 1) * u, y + (py - 1) * u, (w + 2) * u, (h + 2) * u);
   for (const [px, py, w, h, f] of teile) { c.fillStyle = f; c.fillRect(x + px * u, y + py * u, w * u, h * u); }
@@ -3199,7 +3224,7 @@ function zeichneSpieler(x, y) {
     for (const rx of [0, 11]) { P(rx + 1, 11, 3, 1, "#212121"); P(rx, 12, 1, 3, "#212121"); P(rx + 4, 12, 1, 3, "#212121"); P(rx + 1, 15, 3, 1, "#212121"); P(rx + 2, 13, 1, 1, "#9e9e9e"); }
     P(3, 11, 10, 1, "#e53935"); P(7, 9, 1, 3, "#e53935"); P(12, 8, 1, 4, "#e53935"); P(11, 8, 3, 1, "#424242");
   }
-  const schritt = spieler.ziel ? Math.floor(spieler.laufen * 2) % 2 : 0;
+  const schritt = spieler.ziel ? 1 + Math.floor(spieler.laufen * 3) % 4 : 0; // 4 Schritt-Bilder beim Laufen
   zeichnePerson(ctx, x, y, ZOOM, SPIELER_LOOK, spieler.richtung, schritt);
 }
 function zeichneNPCs(kx, ky, kp, zeit) {
@@ -3239,11 +3264,27 @@ function zeichne(zeit) {
   for (let ty = y0; ty <= y1; ty++)
     for (let tx = x0; tx <= x1; tx++)
       zeichneKachel(tx, ty, tx * kp - kx, ty * kp - ky, kp, wasserBild);
-  for (let ty = y0; ty <= y1 + 1; ty++) for (let tx = x0 - 1; tx <= x1 + 1; tx++) { // Baumkronen (größer als eine Kachel)
+  const glitzer = Math.floor(zeit / 180);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) { // Glitzern auf dem Wasser (kleine Lichtpunkte blitzen auf)
+    if (artBei(tx, ty) !== ART.WASSER) continue;
+    const z = zahl(tx, ty), phase = (glitzer + z) % 23;
+    if (phase > 2) continue;
+    const gx = tx * kp - kx + (z % 11) * ZOOM, gy = ty * kp - ky + ((z >> 4) % 11) * ZOOM;
+    ctx.fillStyle = phase === 1 ? "rgba(255,255,255,.95)" : "rgba(225,245,255,.55)";
+    ctx.fillRect(gx, gy, ZOOM * (phase === 1 ? 3 : 2), ZOOM); if (phase === 1) ctx.fillRect(gx + ZOOM, gy - ZOOM, ZOOM, ZOOM * 3);
+  }
+  const wind = zeit / 1100;
+  for (let ty = y0; ty <= y1 + 1; ty++) for (let tx = x0 - 1; tx <= x1 + 1; tx++) { // Schatten unter den Baumkronen
+    const a = artBei(tx, ty);
+    if (a !== ART.BAUM) continue;
+    ctx.fillStyle = "rgba(10,40,10,.22)"; ctx.beginPath(); ctx.ellipse(tx * kp - kx + 10 * ZOOM, ty * kp - ky + 13 * ZOOM, 10 * ZOOM, 4 * ZOOM, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  for (let ty = y0; ty <= y1 + 1; ty++) for (let tx = x0 - 1; tx <= x1 + 1; tx++) { // Baumkronen (größer als eine Kachel) – wiegen sich leicht im Wind
     const a = artBei(tx, ty);
     if (a !== ART.BAUM && a !== ART.RAND) continue;
     const z = zahl(tx, ty), krone = BILD.krone[a === ART.RAND ? 1 + (z % 3 === 0 ? 1 : 0) : (z % 5 === 0 ? 2 : z % 3 === 0 ? 1 : 0)];
-    ctx.drawImage(krone, tx * kp - kx - 4 * ZOOM, ty * kp - ky - 9 * ZOOM, 24 * ZOOM, 24 * ZOOM);
+    const wiegen = Math.round(Math.sin(wind + (z % 100) / 16 + tx * 0.15) * 0.8 * ZOOM); // ganze Pixel, damit es scharf bleibt
+    ctx.drawImage(krone, tx * kp - kx - 4 * ZOOM + wiegen, ty * kp - ky - 9 * ZOOM, 24 * ZOOM, 24 * ZOOM);
   }
 
   // Kartenrand (grau) und Gebietsgrenzen (rot = noch gesperrt, grün = frei)
@@ -3344,10 +3385,37 @@ function zeichne(zeit) {
   zeichneSchlossTuer(kx, ky, kp, fx, fy);
   zeichneDrachennest(kx, ky, kp, zeit, fx, fy);
   zeichneSpieler(fx * kp - kx, fy * kp - ky);
+  zeichneHimmel(kx, ky, kp, zeit); // Wolkenschatten und Vögel (nur tagsüber)
   zeichneNacht(kx, ky, kp, fx, fy, x0, y0, x1, y1); // Dunkelheit und Lichter (nur abends und nachts)
   zeichneSchloss(kx, ky, kp, zeit, fx, fy, x0, y0, x1, y1); // Schloss-Schild und nachts die Schlosslichtspiele
 }
 
+// Wolkenschatten ziehen langsam über die Stadt, ab und zu fliegt ein Vogelschwarm vorbei (nur tagsüber, nicht beim Fliegen zu dunkel)
+const WOLKEN = Array.from({ length: 7 }, (_, i) => ({ x: (i * 397) % 900, y: (i * 251) % 700, r: 40 + (i * 37) % 45, tempo: 0.6 + (i % 3) * 0.25 }));
+function zeichneHimmel(kx, ky, kp, zeit) {
+  if (istNacht()) return;
+  const welt = KW * kp, hoehe = KH * kp, s = zeit / 1000;
+  for (const w of WOLKEN) { // in Welt-Koordinaten, damit sie sich mit der Karte bewegen und gleichzeitig weiterziehen
+    const wx = ((w.x * kp / 2 + s * w.tempo * kp) % welt) - kx, wy = ((w.y * kp / 2 + s * w.tempo * kp * 0.3) % hoehe) - ky;
+    const r = w.r * kp / 2;
+    if (wx < -r * 2 || wy < -r * 2 || wx > canvas.width + r * 2 || wy > canvas.height + r * 2) continue;
+    const g = ctx.createRadialGradient(wx, wy, r * 0.2, wx, wy, r);
+    g.addColorStop(0, "rgba(20,30,60,.13)"); g.addColorStop(1, "rgba(20,30,60,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(wx, wy, r * 1.6, r, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  const zug = Math.floor(s / 40), t = (s % 40) / 9; // alle 40 Sekunden ein Schwarm, der 9 Sekunden lang über den Bildschirm fliegt
+  if (t > 1 || zahl(zug, 7) % 3 === 0) return;
+  const vonLinks = zahl(zug, 3) % 2, y0 = canvas.height * (0.15 + (zahl(zug, 5) % 50) / 100), u = ZOOM;
+  ctx.fillStyle = "#263238";
+  for (let i = 0; i < 5; i++) {
+    const bx = vonLinks ? -60 + t * (canvas.width + 120) - i * 18 * u : canvas.width + 60 - t * (canvas.width + 120) + i * 18 * u;
+    const by = y0 + Math.abs(i - 2) * 9 * u + Math.sin(s * 3 + i) * 3 * u, fl = Math.sin(s * 14 + i * 2) > 0 ? 1 : 0; // Flügelschlag
+    ctx.fillRect(bx - 4 * u, by - fl * 2 * u, 2 * u, u); ctx.fillRect(bx - 2 * u, by - fl * u, 2 * u, u);    // linker Flügel
+    ctx.fillRect(bx + u, by - fl * u, 2 * u, u); ctx.fillRect(bx + 3 * u, by - fl * 2 * u, 2 * u, u);        // rechter Flügel
+    ctx.fillRect(bx - u, by, 3 * u, u);                                                                       // Körper
+    ctx.fillStyle = "rgba(0,0,0,.15)"; ctx.fillRect(bx - 2 * u, by + 40 * u, 5 * u, u); ctx.fillStyle = "#263238"; // Schatten tief unten
+  }
+}
 function zeichneLaden(x, y, zeit) { // kleiner Marktstand mit gestreiftem Dach und Münze
   const u = ZOOM;
   const P = (px, py, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x + px * u, y + py * u, w * u, h * u); };
@@ -4543,18 +4611,33 @@ async function sage(text, dauer = 1100) {
 const reinGleiten = (seite) => {
   platz(seite).getAnimations().forEach(a => a.cancel());
   const von = seite === "p" ? "translateX(-160px)" : "translateX(160px)";
-  return platz(seite).animate([{ transform: von, opacity: 0 }, { transform: "none", opacity: 1 }],
-    { duration: 450, easing: "ease-out" }).finished;
+  return platz(seite).animate([{ transform: von + " scale(.7)", opacity: 0 },
+    { transform: "translateY(-26px) scale(1.06, .95)", opacity: 1, offset: 0.55 },
+    { transform: "translateY(0) scale(1.12, .86)", offset: 0.75 },   // landet und federt ein
+    { transform: "translateY(-6px) scale(.97, 1.04)", offset: 0.88 },
+    { transform: "none", opacity: 1 }], { duration: 650, easing: "ease-out" }).finished;
 };
-const angriffSprung = (seite) => platz(seite).animate(
-  [{ transform: "none" }, { transform: seite === "p" ? "translate(45px,-25px)" : "translate(-45px,25px)" }, { transform: "none" }],
-  { duration: 320, easing: "ease-in-out" }).finished;
-const wackeln = (seite) => platz(seite).animate(
-  [{ transform: "translateX(0)", opacity: 1 }, { transform: "translateX(-9px)", opacity: .2 }, { transform: "translateX(9px)", opacity: 1 },
-   { transform: "translateX(-9px)", opacity: .2 }, { transform: "translateX(0)", opacity: 1 }], { duration: 420 }).finished;
-const umfallen = (seite) => platz(seite).animate(
-  [{ transform: "none", opacity: 1 }, { transform: "translateY(50px)", opacity: 0 }],
-  { duration: 550, easing: "ease-in", fill: "forwards" }).finished;
+const angriffSprung = (seite) => platz(seite).animate( // kurz Anlauf nehmen (zurück und ducken), dann nach vorne springen
+  [{ transform: "none" }, { transform: seite === "p" ? "translate(-10px,4px) scale(1.06,.92)" : "translate(10px,-4px) scale(1.06,.92)", offset: 0.3 },
+   { transform: seite === "p" ? "translate(48px,-28px) scale(.96,1.05)" : "translate(-48px,28px) scale(.96,1.05)", offset: 0.6 }, { transform: "none" }],
+  { duration: 420, easing: "ease-in-out" }).finished;
+const wackeln = (seite) => { // getroffen: kurz weiß aufblitzen, nach hinten geschleudert werden, dann zurückfedern
+  const weg = seite === "g" ? 1 : -1; // der Gegner fliegt nach rechts oben, du nach links unten
+  return platz(seite).animate([
+    { transform: "none", filter: "none", opacity: 1 },
+    { transform: `translate(${14 * weg}px, ${-4 * weg}px) rotate(${4 * weg}deg)`, filter: "brightness(0) invert(1)", opacity: 1, offset: 0.12 },
+    { transform: `translate(${10 * weg}px, ${-3 * weg}px) rotate(${3 * weg}deg)`, filter: "none", opacity: .35, offset: 0.3 },
+    { transform: `translate(${-5 * weg}px, 0)`, filter: "brightness(0) invert(1)", opacity: 1, offset: 0.5 },
+    { transform: `translate(${3 * weg}px, 0)`, filter: "none", opacity: .5, offset: 0.7 },
+    { transform: "none", filter: "none", opacity: 1 }], { duration: 480, easing: "ease-out" }).finished;
+};
+const umfallen = (seite) => platz(seite).animate([ // wanken, zur Seite kippen, grau werden und versinken
+  { transform: "none", opacity: 1, filter: "none" },
+  { transform: "rotate(-6deg)", opacity: 1, filter: "none", offset: 0.15 },
+  { transform: "rotate(5deg)", opacity: 1, filter: "grayscale(.5)", offset: 0.3 },
+  { transform: `translateY(10px) rotate(${seite === "g" ? 22 : -22}deg) scaleY(.92)`, opacity: .9, filter: "grayscale(1) brightness(.8)", offset: 0.6 },
+  { transform: `translateY(60px) rotate(${seite === "g" ? 28 : -28}deg) scaleY(.6)`, opacity: 0, filter: "grayscale(1) brightness(.5)" }],
+  { duration: 900, easing: "ease-in", fill: "forwards" }).finished;
 const aufleuchten = (seite) => platz(seite).animate(
   [{ filter: "brightness(1)" }, { filter: "brightness(2.2)" }, { filter: "brightness(1)" }], { duration: 500 }).finished;
 async function typEffekt(seite, typ) { // farbiger Lichtblitz in der Farbe des Attacken-Typs

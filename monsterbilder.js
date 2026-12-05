@@ -5001,6 +5001,11 @@ function scale2x(zeilen) {
 // Macht aus den Buchstaben ein Raster aus Farben (mit dunkler Umrandung, Licht und Schatten).
 // Alle Monster haben jetzt 32 x 32 Pixel: normale werden mit Scale2x verfeinert, Riesen sind schon so gemalt.
 // Entwicklungen sehen stärker aus: mehr Licht und Schatten, ab Form 3 mit leuchtender Aura in der Typ-Farbe.
+function mischeFarbe(a, b, anteil) { // Farbe a mit Farbe b mischen (anteil = wie viel von b)
+  const z = (f) => [1, 3, 5].map(i => parseInt(f.slice(i, i + 2), 16));
+  const [p, q] = [z(a.length === 4 ? "#" + [...a.slice(1)].map(c => c + c).join("") : a), z(b)];
+  return "#" + p.map((v, i) => Math.round(v + (q[i] - v) * anteil).toString(16).padStart(2, "0")).join("");
+}
 function monsterRaster(id) {
   const m = typeof MONSTER !== "undefined" ? MONSTER.find(x => x.id === id) : null;
   const daten = bildDaten(id), stufe = m?.legendaer ? 4 : entwicklungsStufe(id); // Legendäre leuchten und funkeln wie Endformen
@@ -5018,8 +5023,20 @@ function monsterRaster(id) {
     for (let y = -2; y <= N + 1; y++) for (let x = -2; x <= N + 1; x++)
       if (!voll(x, y) && !amRand(x, y) && [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].some(([dx, dy]) => amRand(x + dx, y + dy)))
         setze(x, y, typFarbe, stufe >= 4 ? 0.85 : 0.55);
-  // 2) Umrandung
-  for (let y = -1; y <= N; y++) for (let x = -1; x <= N; x++) if (amRand(x, y)) setze(x, y, "#1d1d28");
+  // 2) Umrandung: nicht schwarz, sondern ein sehr dunkler Ton der Farbe daneben (wie bei guter Pixel-Kunst).
+  //    Unten rechts (im Schatten) dunkler, oben links (im Licht) etwas heller.
+  const randFarbe = (x, y) => {
+    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) {
+      const z = an(x + dx, y + dy);
+      if (z === "." || z === "e" || z === "w") continue;
+      const f = farben[z];
+      if (!f || !f.startsWith("#")) continue;
+      const schatten = !voll(x - 1, y) && !voll(x, y - 1); // Rand oben/links vom Monster = Lichtseite
+      return mischeFarbe(f, "#14141c", schatten ? 0.68 : 0.8);
+    }
+    return "#1d1d28";
+  };
+  for (let y = -1; y <= N; y++) for (let x = -1; x <= N; x++) if (amRand(x, y)) setze(x, y, randFarbe(x, y));
   // 3) Die Pixel – mit Licht von oben links und Schatten unten rechts (Entwicklungen etwas kräftiger)
   const kraft = stufe >= 2 ? 1 : 0.6;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -5033,6 +5050,7 @@ function monsterRaster(id) {
       else if (!voll(x, y - 1) || !voll(x - 1, y)) d = 34;                 // Licht oben/links
       else if (!voll(x, y - 2) || !voll(x - 2, y)) d = 14;
       if (d === 0 && an(x, y + 1) !== z && an(x, y + 1) !== "e" && an(x, y + 1) !== "w") d = -16; // feine Linie zwischen zwei Farben
+      d -= Math.round((y / N) * 16 - 4);                                   // unten etwas dunkler, oben etwas heller: wirkt runder
       if (d) f = farbeAendern(f, Math.round(d * kraft));
     }
     setze(x, y, f);
@@ -5071,5 +5089,7 @@ function fussLuecke(id) {
 function monsterBild(id, groesse = "mittel", extraKlasse = "") {
   const riesig = typeof MONSTER !== "undefined" && MONSTER.find(m => m.id === id)?.riesig ? " riesig" : ""; // Riesen werden im Kampf größer gezeigt
   const fuss = groesse === "gross" ? ` style="--luecke:${fussLuecke(id).toFixed(3)}"` : "";
-  return `<img class="sprite ${groesse}${groesse === "gross" ? riesig : ""} ${extraKlasse}"${fuss} src="${monsterBildURL(id)}" alt="">`;
+  const m = typeof MONSTER !== "undefined" ? MONSTER.find(x => x.id === id) : null;
+  const schwebt = groesse === "gross" && m && (m.typ === "Flug" || m.typ === "Geist" || m.id === 247 || m.id === 248) ? " schwebt" : ""; // fliegt oder schwebt: wippt auf und ab
+  return `<img class="sprite ${groesse}${groesse === "gross" ? riesig : ""}${schwebt} ${extraKlasse}"${fuss} src="${monsterBildURL(id)}" alt="">`;
 }
