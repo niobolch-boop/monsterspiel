@@ -7621,6 +7621,29 @@ NPCS.push(
   { id: "neben_mira", name: "Doktorandin Mira", region: 6, lat: 49.0119, lon: 8.4128, neben: "roboter", aussehen: L("#d8a47f", "#212121", "#ffffff", "#37474f", null, { langeHaare: true }),
     text: "Mein Robobolt hilft mir jetzt im Labor. Er sortiert die Schrauben!" },
 );
+// Die KIT-Geschichte „Der Supercomputer dreht durch“: 3 Hacker an ihren Störsendern, ihr Boss und Supercomputron selbst
+// (ebenfalls ganz hinten angehängt – so verschiebt sich niemand)
+const HACKER_LOOK = (haut, haare, lang) => L(haut, haare, "#263238", "#212121", "#4a148c", { langeHaare: lang }); // Schattenbande: dunkler Pulli, lila Mütze
+NPCS.push(
+  { id: "kitstory_byte", name: "Hacker Byte", region: 6, lat: 49.01295, lon: 8.4111, kitStory: "sender", sender: "beim Physik-Hochhaus", aussehen: HACKER_LOOK("#f2c49b", "#212121", false),
+    team: [[271, 36], [265, 37], [292, 38]], preis: 300,
+    vorher: "Hehe, mein Störsender funkt Befehle an Supercomputron. Du willst ihn abschalten? Dann musst du erst an mir vorbei!",
+    nachher: "Mist … mein Sender ist aus. Doktor Kurzschluss wird sauer sein!", beiSieg: () => kitSenderAus() },
+  { id: "kitstory_glitch", name: "Hackerin Glitch", region: 6, lat: 49.01196, lon: 8.41641, kitStory: "sender", sender: "bei der Mensa", aussehen: HACKER_LOOK("#d8a47f", "#e91e63", true),
+    team: [[277, 37], [263, 38], [285, 38]], preis: 300,
+    vorher: "Pssst! Mein Sender versteckt sich hinter der Mensa. Hier riecht's nach Spätzle – und nach deiner Niederlage!",
+    nachher: "Neiiin, mein schöner Sender! Ich hätte doch lieber Informatik studieren sollen …", beiSieg: () => kitSenderAus() },
+  { id: "kitstory_pixel", name: "Hacker Pixel", region: 6, lat: 49.01177, lon: 8.41553, kitStory: "sender", sender: "auf dem Forum", aussehen: HACKER_LOOK("#e8b48a", "#9e9e9e", false),
+    team: [[267, 38], [289, 38], [292, 39]], preis: 300,
+    vorher: "Mitten auf dem Forum merkt keiner meinen Sender. Ich programmiere Supercomputron so, dass er nur noch der Schattenbande gehorcht!",
+    nachher: "Error 404: Sieg nicht gefunden …", beiSieg: () => kitSenderAus() },
+  { id: "kitstory_kurzschluss", name: "Doktor Kurzschluss", region: 6, lat: 49.01275, lon: 8.41561, kitStory: "boss", aussehen: L("#f5d0b5", "#eeeeee", "#4a148c", "#212121", null),
+    team: [[272, 42], [266, 43], [291, 43], [286, 45]], preis: 1000,
+    vorher: "Du hast alle drei Sender abgeschaltet?! Ich bin Doktor Kurzschluss, das Technik-Genie der Schattenbande! Baron von Finster wollte eine Armee aus Roboter-Monstern – und Supercomputron sollte ihr Anführer werden. Das lasse ich mir nicht kaputt machen!",
+    nachher: "Kurzschluss im Kopf … Na gut, du hast gewonnen. Aber Supercomputron ist immer noch durcheinander – den bekommst du nie wieder ruhig!", beiSieg: () => kitBossWeg() },
+  { id: "kitstory_computron", name: "Supercomputron", region: 6, lat: 49.01395, lon: 8.42025, kitStory: "computron", aussehen: L("#90a4ae", "#455a64", "#455a64", "#263238", null),
+    text: "Der Rechner summt zufrieden. Hier stand einmal Supercomputron." },
+);
 
 // Preise im Laden (in Münzen)
 // Alle Gegenstände (Items): Preis im Laden, was sie tun und wo man sie benutzen kann
@@ -9434,6 +9457,7 @@ function zeichneNPCs(kx, ky, kp, zeit) {
     if (x < -kp || y < -kp * 2 || x > canvas.width || y > canvas.height) continue;
     if (!npc.team && !(npc.schautBis > zeit)) // Leute ohne Kampf schauen sich ab und zu um
       npc.richtung = ["unten", "links", "unten", "rechts"][Math.floor(zeit / 2200 + npc.tx) % 4];
+    if (npc.kitStory === "computron") { zeichneComputron(x, y, zeit); continue; }
     zeichnePerson(ctx, x, y, ZOOM, npc.aussehen, npc.richtung, 0);
     if (npc.ausrufBis > zeit) { // "!" über dem Kopf, wenn ein Trainer dich entdeckt
       const u = ZOOM;
@@ -9582,6 +9606,7 @@ function zeichne(zeit) {
   zeichneStrassenKampf(kx, ky, kp, zeit, fx, fy);
   zeichneTechniken(kx, ky, kp, zeit, fx, fy);
   zeichneNeben(kx, ky, kp, zeit, fx, fy);
+  zeichneKitStory(kx, ky, kp, zeit, fx, fy);
   zeichneSchlossTuer(kx, ky, kp, fx, fy);
   zeichneDrachennest(kx, ky, kp, zeit, fx, fy);
   zeichneSpieler(fx * kp - kx, fy * kp - ky);
@@ -10613,6 +10638,8 @@ function redeMit(i) {
   const npc = NPCS[i];
   npc.richtung = richtungZu(npc, spieler);
   npc.schautBis = performance.now() + 4000;
+  if (npc.kitStory) { kitGespraech(npc); return; }    // gehört zur KIT-Geschichte
+  if (npc.id === "kit_prof_quantina" && kitQuantina(npc)) return;
   if (npc.team && !stand.besiegt[npc.id]) { trainerHerausforderung(npc); return; }
   if (npc.donut) { redeMitDonutFreund(npc); return; } // Mitglied der Donut-Gang
   if (npc.neben) { nebenGespraech(npc); return; }       // gehört zu einer Nebengeschichte
@@ -10634,6 +10661,7 @@ const SICHT = 4; // so viele Kacheln weit schauen Trainer
 function pruefeTrainerBlick() {
   for (const npc of NPCS) {
     if (!npc.team || stand.besiegt[npc.id] || npc.tx == null) continue;
+    if (npc.kitStory && !kitKampfBereit(npc)) continue; // KIT-Geschichte: erst wenn du so weit bist
     const [dx, dy] = RICHTUNG[npc.richtung];
     for (let s = 1; s <= SICHT; s++) {
       const x = npc.tx + dx * s, y = npc.ty + dy * s;
@@ -11052,7 +11080,7 @@ function kampfEnde(html) {
   document.getElementById("kText").innerHTML = html;
   document.getElementById("kKnoepfe").innerHTML = `<div class="aktionen"><button onclick="beendeKampf()">Weiter</button></div>`;
 }
-function beendeKampf() { kampf = null; wild = null; schliesseFenster(); }
+function beendeKampf() { kampf = null; wild = null; schliesseFenster(); pruefeComputronGefangen(); }
 
 function zeigeKnoepfe() {
   const pm = art(partner());
@@ -12403,7 +12431,7 @@ function zeigeNebengeschichten() {
     return `<p>🔸 <b>${g.titel}</b><br><span class="klein">${g.schritte[s]}${extra}</span></p>`;
   });
   const fertig = NEBENGESCHICHTEN.filter(g => stand.neben[g.id] === "fertig").length;
-  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer in ganz Karlsruhe · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${schlossFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
+  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer in ganz Karlsruhe · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${schlossFortschrittHtml()}${kitFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
 }
 document.getElementById("nebenKnopf").onclick = zeigeNebengeschichten;
 
@@ -12558,7 +12586,7 @@ function schlossAktion(ch) {
     } else if (karlsMonsterGefunden() && !s.fertig) {
       s.fertig = true; stand.muenzen += 500; stand.tasche.meisterkugeln += 1;
       schlossFenster(wer, raum.person, "„Du hast es geschafft! Das Monster aus Karls Traum ist aufgewacht – und es hat DICH ausgesucht! Seit über 300 Jahren hat das niemand geschafft. Ich schreibe deinen Namen in das Schloss-Buch. Hier, das ist für dich: 500 Münzen und ein Meisterkristall.“",
-        `<div>${monsterBild(247, "gross")}</div><p class="klein">🎓 Jetzt ist auch der <b>KIT-Campus</b> östlich vom Schloss offen – mit neuen Monstern aus den Uni-Laboren!</p><p class="klein">🕊️ Mit <b>Zerstörflug</b> kann Glubschy dich durch die Luft tragen – drück <b>G</b> zum Abheben und Landen (Glubschy muss im Team sein).</p><p class="klein">✅ Geschichte geschafft: <b>Das Geheimnis von Karls Traum</b></p>`);
+        `<div>${monsterBild(247, "gross")}</div><p class="klein">🎓 Jetzt ist auch der <b>KIT-Campus</b> östlich vom Schloss offen – mit neuen Monstern aus den Uni-Laboren! Professorin Quantina sucht dort dringend Hilfe …</p><p class="klein">🕊️ Mit <b>Zerstörflug</b> kann Glubschy dich durch die Luft tragen – drück <b>G</b> zum Abheben und Landen (Glubschy muss im Team sein).</p><p class="klein">✅ Geschichte geschafft: <b>Das Geheimnis von Karls Traum</b></p>`);
     } else if (s.fertig) schlossFenster(wer, raum.person, "„Pass gut auf Karls Monster auf! Es wacht jetzt über die ganze Stadt – und über dich. Übrigens: Östlich vom Schlossgarten liegt das KIT, die große Uni. Dort haben die Forscher ganz neue Monster entdeckt!“");
     else if (seitenZahl() < 3) schlossFenster(wer, raum.person, `„Du hast schon <b>${seitenZahl()} von 3</b> Tagebuchseiten. Such noch ${[1, 2, 3].filter(n => !s.seiten.includes(n)).map(n => KARL_SEITEN[n].wo).join(" und ")}!“`);
     else if (!schlossBaronWeg()) schlossFenster(wer, raum.person, "„Alle drei Seiten! Aber oh nein – im Thronsaal sitzt dieser Baron von Finster auf Karls Thron und hat die Treppe zum Turm abgesperrt! Er will das Monster für seine Schattenbande. Halt ihn auf!“");
@@ -12739,6 +12767,147 @@ function zeichneDrachennest(kx, ky, kp, zeit, fx, fy) {
   }
   if (stand.fliegt && Math.abs(DRACHENNEST.tx - fx) <= 6 && Math.abs(DRACHENNEST.ty - fy) <= 6) beschrifte("🪺 Großes Nest", x, y - 20 * u, "#b26a00");
 }
+// =====================================================================
+// 10f) DIE KIT-GESCHICHTE: Der Supercomputer dreht durch
+//      Die Schattenbande hat Supercomputron gehackt. Mit 3 Störsendern auf dem Campus steuert sie ihn.
+//      Schalte die Sender ab, besiege Doktor Kurzschluss und fang das verwirrte Supercomputron ein.
+// =====================================================================
+stand.kitStory ||= { start: false, fertig: false, vorher: 0 }; // begonnen? geschafft? wie viele Supercomputrons hattest du vor dem Endkampf?
+const KIT_HACKER = ["kitstory_byte", "kitstory_glitch", "kitstory_pixel"];
+const senderAus = () => KIT_HACKER.filter(id => stand.besiegt[id]).length;
+const kurzschlussWeg = () => !!stand.besiegt.kitstory_kurzschluss;
+const anzahlComputrons = () => [...stand.team, ...(stand.lager || [])].filter(t => t.art === 273).length;
+const computronGefangen = () => !!stand.kitStory.gefangen;
+function kitKampfBereit(npc) { // darf dieser Gegner jetzt kämpfen?
+  if (!stand.kitStory.start) return false;
+  if (npc.kitStory === "boss") return senderAus() === 3;
+  return true;
+}
+function kitSenderAus() {
+  const n = senderAus();
+  return n < 3 ? `<br>📡 Der Störsender ist aus! Noch <b>${3 - n}</b> Sender übrig.`
+    : "<br>📡 Alle 3 Störsender sind aus! Jetzt zeigt sich der Chef der Hacker … er wartet vor dem <b>Audimax</b>!";
+}
+function kitBossWeg() {
+  stand.tasche.meisterkugeln += 1;
+  return "<br>💎 Doktor Kurzschluss lässt einen <b>Meisterkristall</b> fallen!<br>🖥️ Jetzt schnell zum <b>Informatikbau</b> – dort tobt Supercomputron!";
+}
+function kitFenster(npc, text, extra = "") {
+  const bild = npc.kitStory === "computron" ? monsterBild(273, "gross") : npcBild(npc);
+  oeffneFenster(`<div>${bild}</div><h2>${npc.name}</h2><p>${text}</p>${extra}${extra.includes("aktionen") ? "" : weiterKnopf}`);
+}
+// Professorin Quantina erzählt die Geschichte (gibt false zurück, wenn sie nur ganz normal reden soll)
+function kitQuantina(npc) {
+  const s = stand.kitStory;
+  if (s.fertig) return false;
+  if (!s.start) {
+    s.start = true; speichere();
+    kitFenster(npc, "„Gut, dass du da bist! Heute Nacht hat jemand unseren <b>Supercomputer</b> gehackt. Jetzt ist <b>Supercomputron</b> aus dem Rechenzentrum ausgebrochen und auf dem ganzen Campus geht ständig der Strom aus! Ich habe Funksignale gemessen: Irgendwer steuert ihn mit <b>3 Störsendern</b> – beim <b>Physik-Hochhaus</b>, bei der <b>Mensa</b> und auf dem <b>Forum</b>. Bitte schalte sie ab!“",
+      `<p class="klein">🎓 Neue Geschichte: <b>Der Supercomputer dreht durch</b> – suche die 3 Störsender (📡).</p>`);
+    return true;
+  }
+  if (computronGefangen()) {
+    s.fertig = true; stand.muenzen += 600; stand.tasche.meisterkugeln += 1; speichere(); aktualisiereHud();
+    kitFenster(npc, "„Der Strom ist wieder da – das KIT ist gerettet! Und Supercomputron ist bei dir in guten Händen. Ohne dich hätte die Schattenbande jetzt eine Roboter-Armee. Hier, als Dank von der ganzen Uni: <b>600 Münzen</b> und ein <b>Meisterkristall</b>!“",
+      `<div>${monsterBild(273, "gross")}</div><p class="klein">✅ Geschichte geschafft: <b>Der Supercomputer dreht durch</b></p>`);
+    return true;
+  }
+  if (stand.besiegt[npc.id]) { // sie hat schon gegen dich gekämpft – also nur der Tipp, wie es weitergeht
+    kitFenster(npc, `„${kitTipp()}“`);
+    return true;
+  }
+  kitFenster(npc, `„${kitTipp()}“`, `<div class="aktionen"><button onclick="trainerHerausforderung(NPCS.find(n => n.id === 'kit_prof_quantina'))">⚔️ Übungskampf gegen Quantina</button><button onclick="schliesseFenster()">Los geht's!</button></div>`);
+  return true;
+}
+function kitTipp() {
+  if (senderAus() < 3) return `Du hast schon <b>${senderAus()} von 3</b> Störsendern abgeschaltet. ` +
+    "Noch funkt es " + KIT_HACKER.filter(id => !stand.besiegt[id]).map(id => NPCS.find(n => n.id === id).sender).join(" und ") + "!";
+  if (!kurzschlussWeg()) return "Alle Sender sind aus! Aber ich messe noch ein starkes Signal vor dem <b>Audimax</b>. Da steckt bestimmt der Anführer dahinter!";
+  return "Jetzt schnell zum <b>Informatikbau</b>! Supercomputron ist ganz durcheinander. Beruhige ihn – am besten, indem du ihn <b>fängst</b>!";
+}
+function kitGespraech(npc) {
+  const s = stand.kitStory;
+  if (npc.kitStory === "computron") {
+    if (computronGefangen()) { kitFenster(npc, npc.text); return; }
+    if (!s.start) { kitFenster(npc, "Ein riesiger Rechner-Roboter summt und blinkt wild. Zzzt! „FEHLER … FEHLER …“ Vielleicht weiß jemand an der Uni, was mit ihm los ist."); return; }
+    if (!kurzschlussWeg()) { kitFenster(npc, "„BEFEHL VON … SCHATTENBANDE … EMPFANGEN …“ Supercomputron hört gerade nur auf die Hacker. Schalte zuerst alle Störsender ab und besiege ihren Anführer!"); return; }
+    kitFenster(npc, "„FEHLER … FEHLER … WER … BIN … ICH?“ Supercomputron funkelt wild und Blitze zucken um ihn herum. Er ist völlig durcheinander!",
+      `<div class="aktionen"><button onclick="kaempfeGegenComputron()">💾 Neustart-Code eingeben</button><button onclick="schliesseFenster()">Später</button></div>`);
+    return;
+  }
+  if (stand.besiegt[npc.id]) { kitFenster(npc, `„${npc.nachher}“`); return; }
+  if (!s.start) { kitFenster(npc, npc.kitStory === "boss" ? "„Was guckst du so? Ich bin nur ein ganz normaler … äh … Professor. Geh weiter!“" : "„Hier gibt's nichts zu sehen. Ich warte nur auf … äh … die Straßenbahn. Hau ab!“"); return; }
+  if (!kitKampfBereit(npc)) { kitFenster(npc, `„Hehe, solange meine Hacker ihre Sender bewachen, kommst du nicht an mich heran! (${senderAus()} von 3 Sendern aus)“`); return; }
+  trainerHerausforderung(npc);
+}
+function kaempfeGegenComputron() { // der Endkampf: Supercomputron ist wild – fang ihn!
+  stand.kitStory.vorher = anzahlComputrons(); speichere();
+  const m = neuesMonster(273, 45);
+  starteKampf([m], null, "Du tippst den Neustart-Code ein … <b>Supercomputron</b> (Stufe 45) fährt hoch und greift an! Schwäche ihn und fang ihn ein!");
+}
+// Nach jedem Kampf: hast du ihn gerade gefangen?
+function pruefeComputronGefangen() {
+  const s = stand.kitStory;
+  if (!s.start || s.gefangen || !kurzschlussWeg()) return;
+  if (anzahlComputrons() > (s.vorher || 0)) { s.gefangen = true; speichere(); zeigeMeldung("🖥️ Supercomputron ist wieder ruhig! Erzähl es Professorin Quantina."); }
+}
+// Supercomputron auf der Karte: groß, wackelt und blitzt (nach dem Fangen steht dort nur noch der Rechner)
+function zeichneComputron(x, y, zeit) {
+  const u = ZOOM;
+  if (computronGefangen()) { // ein Server-Schrank mit blinkenden Lämpchen
+    ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 2 * u, y - 4 * u, 12 * u, 20 * u);
+    ctx.fillStyle = "#546e7a"; ctx.fillRect(x + 3 * u, y - 3 * u, 10 * u, 18 * u);
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = "#263238"; ctx.fillRect(x + 4 * u, y + (i * 4 - 2) * u, 8 * u, 3 * u);
+      ctx.fillStyle = Math.floor(zeit / 300 + i) % 3 ? "#66bb6a" : "#c8e6c9"; ctx.fillRect(x + 10 * u, y + (i * 4 - 1) * u, u, u); }
+    return;
+  }
+  const b = monsterImg(273), wackeln = stand.kitStory.start ? Math.round(Math.sin(zeit / 60) * u) : 0;
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(x + 8 * u, y + 15 * u, 11 * u, 3 * u, 0, 0, Math.PI * 2); ctx.fill();
+  if (b.complete) ctx.drawImage(b, x - 8 * u + wackeln, y - 16 * u, 32 * u, 32 * u);
+  if (stand.kitStory.start && Math.floor(zeit / 140) % 5 === 0) { // Blitze
+    ctx.strokeStyle = "#fff59d"; ctx.lineWidth = u; ctx.beginPath();
+    ctx.moveTo(x - 6 * u, y - 10 * u); ctx.lineTo(x - 2 * u, y - 6 * u); ctx.lineTo(x - 5 * u, y - 4 * u); ctx.lineTo(x, y);
+    ctx.moveTo(x + 22 * u, y - 12 * u); ctx.lineTo(x + 18 * u, y - 8 * u); ctx.lineTo(x + 21 * u, y - 6 * u); ctx.lineTo(x + 16 * u, y - 2 * u); ctx.stroke();
+  }
+}
+// Störsender neben den Hackern, „!“ über Quantina, Namen in der Nähe
+function zeichneKitStory(kx, ky, kp, zeit, fx, fy) {
+  if (!schlossGeschafft()) return;
+  const u = ZOOM, s = stand.kitStory;
+  for (const npc of NPCS) {
+    if (npc.tx == null) continue;
+    const x = npc.tx * kp - kx, y = npc.ty * kp - ky;
+    if (x < -kp * 3 || y < -kp * 3 || x > canvas.width + kp * 2 || y > canvas.height + kp) continue;
+    if (npc.kitStory === "sender" && !stand.besiegt[npc.id]) { // Antenne mit blinkendem Licht
+      const ax = x + kp + 3 * u, ay = y;
+      ctx.fillStyle = "#1d1d28"; ctx.fillRect(ax - u, ay - 2 * u, 5 * u, 16 * u);
+      ctx.fillStyle = "#78909c"; ctx.fillRect(ax, ay - u, 3 * u, 14 * u); ctx.fillRect(ax - 2 * u, ay + 10 * u, 7 * u, 3 * u);
+      ctx.fillStyle = Math.floor(zeit / 250) % 2 ? "#ff1744" : "#5d0000"; ctx.fillRect(ax, ay - 4 * u, 3 * u, 3 * u);
+      if (s.start && Math.floor(zeit / 250) % 2) { ctx.strokeStyle = "rgba(255,23,68,.6)"; ctx.lineWidth = u; for (const r of [5, 8]) { ctx.beginPath(); ctx.arc(ax + 1.5 * u, ay - 3 * u, r * u, -2.4, -0.7); ctx.stroke(); } }
+      if (Math.abs(npc.tx - fx) <= 5 && Math.abs(npc.ty - fy) <= 5) beschrifte("📡 Störsender", ax + u, ay - 8 * u, "#c62828");
+    }
+    const wartet = npc.id === "kit_prof_quantina" ? !s.start || (computronGefangen() && !s.fertig)
+      : npc.kitStory === "computron" ? s.start && kurzschlussWeg() && !computronGefangen() : false;
+    if (wartet) { // gelbes „!“ wie bei den Nebengeschichten
+      const hy = y - (npc.kitStory === "computron" ? 18 : 0) * u - Math.abs(Math.sin(zeit / 300)) * 3 * u;
+      ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 4 * u, hy - 12 * u, 8 * u, 10 * u);
+      ctx.fillStyle = "#ffd54f"; ctx.fillRect(x + 5 * u, hy - 11 * u, 6 * u, 8 * u);
+      ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 7 * u, hy - 10 * u, 2 * u, 4 * u); ctx.fillRect(x + 7 * u, hy - 5 * u, 2 * u, u);
+    }
+  }
+}
+function kitFortschrittHtml() {
+  if (!schlossGeschafft()) return "";
+  const s = stand.kitStory, titel = "🎓 Der Supercomputer dreht durch";
+  if (s.fertig) return `<p>✅ <b>${titel}</b></p>`;
+  if (!s.start) return `<p>❔ <b>${titel}</b><br><span class="klein">Sprich auf dem KIT-Campus mit Professorin Quantina.</span></p>`;
+  const schritt = senderAus() < 3 ? `Schalte die Störsender ab (${senderAus()}/3): beim Physik-Hochhaus, bei der Mensa und auf dem Forum.`
+    : !kurzschlussWeg() ? "Besiege den Anführer der Hacker vor dem Audimax!"
+    : !computronGefangen() ? "Geh zum Informatikbau, gib den Neustart-Code ein und fang Supercomputron!"
+    : "Erzähl Professorin Quantina, dass Supercomputron wieder ruhig ist!";
+  return `<p>🔸 <b>${titel}</b><br><span class="klein">${schritt}</span></p>`;
+}
+
 // Fortschritt für das Buch der Nebengeschichten
 function schlossFortschrittHtml() {
   const s = stand.schloss;
