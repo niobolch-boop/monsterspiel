@@ -34,6 +34,43 @@
   #legende { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 170px; }
   #legende i { display: inline-block; width: 12px; height: 12px; border: 1px solid #1d1d28; margin-right: 6px; vertical-align: middle; }
   @media (max-width: 700px) { #minimapBox.gross { flex-direction: column; } }
+  /* ===== Handy oder PC? (Frage beim ersten Start) */
+  #geraetWahl { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+    background: rgba(10,10,25,.75); font-family: system-ui, sans-serif; }
+  #geraetWahl .karte { max-width: 460px; width: 88%; padding: 22px; text-align: center; background: #fff8e6; border: 4px solid #333; border-radius: 18px; }
+  #geraetWahl .wahl { display: flex; gap: 14px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  #geraetWahl button { font: 800 20px system-ui, sans-serif; padding: 18px 22px; border: 4px solid #333; border-radius: 16px; background: #fff;
+    cursor: pointer; min-width: 150px; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  #geraetWahl button small { display: block; font-size: 13px; font-weight: 600; color: #2e7d32; margin-top: 4px; }
+  /* ===== Schnellknöpfe für Techniken (Handy und PC) */
+  #schnell { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+  #schnell button { font: 800 15px system-ui, sans-serif; padding: 8px 12px; border: 3px solid #333; border-radius: 12px; background: #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,.3); cursor: pointer; white-space: nowrap; }
+  #schnell button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.3); }
+  #schnell .abzeichen { font: 700 13px system-ui, sans-serif; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.8); border: 2px solid #333; }
+  /* ===== Handy-Steuerung: Joystick links, A-Knopf rechts */
+  #handySteuerung { display: none; }
+  #menueKnopf, #geraetKnopf { display: none; }
+  body:not(.handy) #geraetKnopf { display: inline-block; }
+  body.handy #hud > button.chip:not(#menueKnopf), body.handy #hud #schritte { display: none; }
+  body.handy #menueKnopf { display: inline-block; font-size: 17px; }
+  body.handy #hud .chip { font-size: 13px; padding: 4px 9px; }
+  body.handy #handySteuerung { display: block; }
+  body.handy #minimapBox:not(.gross) { right: 8px; bottom: auto; top: 52px; }
+  body.handy #minimapBox:not(.gross) canvas { width: 90px !important; height: auto !important; }
+  body.handy #meldung { bottom: 190px; }
+  body.handy #schnell { left: auto; right: 14px; bottom: 140px; transform: none; flex-direction: column; align-items: flex-end; }
+  body.handy #schnell button { font-size: 17px; padding: 10px 14px; }
+  #joystick { position: fixed; left: 22px; bottom: 26px; width: 140px; height: 140px; border-radius: 50%; z-index: 5;
+    background: radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,.15)); border: 4px solid rgba(30,30,40,.6); touch-action: none; }
+  #joystickKnubbel { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+    background: #fff; border: 4px solid #333; box-shadow: 0 4px 0 rgba(0,0,0,.35); pointer-events: none; }
+  #aKnopf { position: fixed; right: 24px; bottom: 40px; width: 84px; height: 84px; border-radius: 50%; z-index: 5; touch-action: none;
+    font: 900 30px system-ui, sans-serif; background: #ffd54f; border: 4px solid #333; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  #aKnopf:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  #fenster:not([hidden]) ~ #schnell, #fenster:not([hidden]) ~ #handySteuerung { display: none; }
+  .menue-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menue-liste button { font: 800 16px system-ui, sans-serif; padding: 14px 8px; border: 3px solid #333; border-radius: 12px; background: #fff; cursor: pointer; }
   #meldung {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: #fff; border: 4px solid #333; border-radius: 8px; padding: 12px 18px;
@@ -257,6 +294,8 @@
   <button class="chip" id="speicherKnopf">💾 Speichern</button>
   <input type="file" id="sicherungDatei" accept=".json,application/json" hidden>
   <button class="chip" id="technikKnopf">📀 Techniken</button>
+  <button class="chip" id="geraetKnopf" title="Auf Handy-Steuerung umschalten">📱</button>
+  <button class="chip" id="menueKnopf">☰ Menü</button>
 </div>
 <div id="meldung" hidden></div>
 <div id="hinweis" hidden>🏠 Lauf dorthin, wo dein <b>Zuhause</b> sein soll, und drück die <b>Leertaste</b>.<br>
@@ -287,6 +326,20 @@
   </div>
 </div>
 <div id="fenster" class="fenster" hidden><div class="karte" id="fensterInhalt"></div></div>
+<div id="schnell"></div>
+<div id="handySteuerung">
+  <div id="joystick"><div id="joystickKnubbel"></div></div>
+  <button id="aKnopf" aria-label="Aktion">A</button>
+</div>
+<div id="geraetWahl" hidden><div class="karte">
+  <h2>🎮 Wo spielst du?</h2>
+  <p>Auf dem Handy bekommst du einen Joystick zum Laufen, einen A-Knopf und ein Menü. Am Computer spielst du mit der Tastatur.</p>
+  <div class="wahl">
+    <button onclick="setzeGeraet('handy')">📱 Handy<small id="handyEmpfohlen" hidden>empfohlen</small></button>
+    <button onclick="setzeGeraet('pc')">💻 Computer<small id="pcEmpfohlen" hidden>empfohlen</small></button>
+  </div>
+  <p class="klein">Du kannst das später im Menü wieder ändern.</p>
+</div></div>
 
 <script>
 // ---------- Fehler-Anzeige: Wenn beim Spielen ein Fehler passiert, siehst du ihn hier (statt dass das Spiel einfach stehen bleibt)
@@ -9376,6 +9429,7 @@ const BILD = {
 // 5) SPIELER UND STEUERUNG (man läuft Kachel für Kachel)
 // =====================================================================
 const tasten = {};
+const joy = { richtung: null, rennen: false }; // was der Handy-Joystick gerade sagt
 addEventListener("keydown", (e) => { tasten[e.key.toLowerCase()] = true; if (e.key.startsWith("Arrow")) e.preventDefault(); });
 addEventListener("keyup", (e) => { tasten[e.key.toLowerCase()] = false; });
 
@@ -9404,6 +9458,7 @@ const GEHEN = 6, RENNEN = 12; // Kacheln pro Sekunde (Rennen mit Shift)
 let pausiert = false;
 
 function gedrueckteRichtung() {
+  if (joy.richtung) return joy.richtung; // Handy-Joystick
   if (tasten["arrowleft"] || tasten["a"]) return "links";
   if (tasten["arrowright"] || tasten["d"]) return "rechts";
   if (tasten["arrowup"] || tasten["w"]) return "oben";
@@ -9444,9 +9499,9 @@ function bewege(dt) {
     }
     spieler.ziel = { tx: nx, ty: ny };
   }
-  const tempo = stand.fliegt && !drinnen ? (tasten["shift"] ? 28 : 20) // fliegen ist am schnellsten
-    : stand.aufRad && !drinnen ? (tasten["shift"] ? 22 : 15) // auf dem Fahrrad bist du viel schneller
-    : tasten["shift"] ? RENNEN : GEHEN;
+  const tempo = stand.fliegt && !drinnen ? ((tasten["shift"] || joy.rennen) ? 28 : 20) // fliegen ist am schnellsten
+    : stand.aufRad && !drinnen ? ((tasten["shift"] || joy.rennen) ? 22 : 15) // auf dem Fahrrad bist du viel schneller
+    : (tasten["shift"] || joy.rennen) ? RENNEN : GEHEN;
   spieler.fortschritt += tempo * dt;
   spieler.laufen += tempo * dt;
   if (spieler.fortschritt >= 1) { // auf der neuen Kachel angekommen
@@ -10697,12 +10752,13 @@ function wechsleMinikarte() {
 }
 document.getElementById("minimapBox").onclick = wechsleMinikarte;
 addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "m" && !e.repeat) wechsleMinikarte(); });
-addEventListener("keydown", (e) => { // F: aufs Fahrrad steigen (wenn du den Führerschein hast)
-  if (e.key.toLowerCase() !== "f" || e.repeat || pausiert || drinnen) return;
+function wechsleFahrrad() { // aufs Fahrrad steigen (wenn du den Führerschein hast) – Taste F oder Schnellknopf
+  if (pausiert || drinnen) return;
   if (!stand.fahrrad) { zeigeMeldung("🚲 Für das Fahrrad brauchst du erst den Führerschein aus der Fahrschule."); return; }
-  stand.aufRad = !stand.aufRad; speichere();
-  zeigeMeldung(stand.aufRad ? "🚲 Los geht's! Du fährst jetzt Fahrrad (F zum Absteigen)." : "🚶 Du gehst wieder zu Fuß.");
-});
+  stand.aufRad = !stand.aufRad; speichere(); aktualisiereHud();
+  zeigeMeldung(stand.aufRad ? "🚲 Los geht's! Du fährst jetzt Fahrrad." : "🚶 Du gehst wieder zu Fuß.");
+}
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.repeat) wechsleFahrrad(); });
 
 // =====================================================================
 // 7) DER GAME LOOP: läuft ca. 60-mal pro Sekunde
@@ -10743,6 +10799,7 @@ function aktualisiereHud() {
   const min = Math.floor(uhrzeit());
   document.getElementById("uhr").textContent = `${istNacht() ? "🌙" : "☀️"} ${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
   stand.tx = pos.tx; stand.ty = pos.ty;
+  zeigeSchnellknoepfe();
   speichere();
 }
 
@@ -14195,12 +14252,99 @@ function typBadge(typ) {
 // =====================================================================
 // LOS GEHT'S
 // =====================================================================
+// 13) HANDY ODER PC? Joystick, A-Knopf, Menü und Schnellknöpfe für Techniken
+// =====================================================================
+const handyModus = () => typeof document.body !== "undefined" && !!document.body?.classList.contains("handy");
+function setzeGeraet(g) {
+  try { localStorage.setItem("monsterspiel-geraet", g); } catch (e) {}
+  document.body?.classList.toggle("handy", g === "handy");
+  document.getElementById("geraetWahl").hidden = true;
+  document.getElementById("geraetKnopf").textContent = "📱";
+  joy.richtung = null; joy.rennen = false;
+  zeigeSchnellknoepfe(true);
+  if (typeof groesseAnpassen === "function") groesseAnpassen();
+}
+function frageGeraet() {
+  let g = null; try { g = localStorage.getItem("monsterspiel-geraet"); } catch (e) {}
+  if (g) { setzeGeraet(g); return; }
+  const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  document.getElementById(touch ? "handyEmpfohlen" : "pcEmpfohlen").hidden = false;
+  document.getElementById("geraetWahl").hidden = false;
+}
+document.getElementById("geraetKnopf").onclick = () => setzeGeraet("handy");
+// Das Handy-Menü: alle Knöpfe von oben, groß zum Antippen
+function zeigeHandyMenue() {
+  const k = (id, text) => `<button onclick="schliesseFenster(); document.getElementById('${id}').click()">${text}</button>`;
+  const p = partner();
+  oeffneFenster(`<h2>☰ Menü</h2>
+    <p class="klein">${document.getElementById("schritte").textContent}</p>
+    <div class="menue-liste">
+      ${k("partnerKnopf", p ? `⭐ ${art(p).name}` : "⭐ Partner")}
+      ${k("dexKnopf", `📖 Monsterdex ${stand.dex.length}/${MONSTER.length}`)}
+      ${k("taschenKnopf", `🎒 Tasche · 💰 ${stand.muenzen}`)}
+      ${k("geschichteKnopf", "📜 Geschichte")}
+      ${k("nebenKnopf", "🗺️ Nebengeschichten")}
+      ${k("technikKnopf", "📀 Techniken")}
+      ${k("minimapBox", "🗺️ Große Karte")}
+      ${k("speicherKnopf", "💾 Speichern")}
+      ${stand.fahrrad ? `<button onclick="schliesseFenster(); wechsleFahrrad()">${stand.aufRad ? "🚶 Absteigen" : "🚲 Fahrrad"}</button>` : ""}
+      <button onclick="setzeGeraet('pc'); schliesseFenster()">💻 Computer-Modus</button>
+    </div>${weiterKnopf}`);
+}
+document.getElementById("menueKnopf").onclick = () => zeigeHandyMenue();
+// Der A-Knopf macht dasselbe wie die Leertaste (reden, Türen, Zuhause wählen …)
+document.getElementById("aKnopf").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+});
+// Der Joystick: Daumen auf die Fläche, in eine Richtung ziehen. Ganz außen = rennen.
+(() => {
+  const flaeche = document.getElementById("joystick"), knubbel = document.getElementById("joystickKnubbel");
+  let aktiv = null;
+  const setze = (e) => {
+    const r = flaeche.getBoundingClientRect(), radius = r.width / 2;
+    let dx = e.clientX - (r.left + radius), dy = e.clientY - (r.top + radius);
+    const weit = Math.hypot(dx, dy), max = radius * 0.8;
+    if (weit > max) { dx = dx / weit * max; dy = dy / weit * max; }
+    knubbel.style.transform = `translate(${dx}px, ${dy}px)`;
+    joySetze(dx / max, dy / max);
+  };
+  flaeche.addEventListener("pointerdown", (e) => { e.preventDefault(); aktiv = e.pointerId; flaeche.setPointerCapture?.(e.pointerId); setze(e); });
+  flaeche.addEventListener("pointermove", (e) => { if (e.pointerId === aktiv) setze(e); });
+  const los = (e) => { if (e.pointerId !== aktiv) return; aktiv = null; knubbel.style.transform = ""; joySetze(0, 0); };
+  flaeche.addEventListener("pointerup", los); flaeche.addEventListener("pointercancel", los);
+})();
+function joySetze(x, y) { // x, y von -1 bis 1
+  const staerke = Math.hypot(x, y);
+  joy.richtung = staerke < 0.25 ? null : Math.abs(x) > Math.abs(y) ? (x < 0 ? "links" : "rechts") : (y < 0 ? "oben" : "unten");
+  joy.rennen = staerke > 0.75;
+}
+// Schnellknöpfe: jede Technik, die ein Monster im Team kann, direkt einsetzen – ohne Menü
+function zeigeSchnellknoepfe(immer = false) {
+  const box = document.getElementById("schnell");
+  if (!box) return;
+  const pc = !handyModus(), taste = (t) => pc ? ` <small>(${t})</small>` : "";
+  const knoepfe = [];
+  if (stand.starter && !drinnen) {
+    if (kann("fliegen")) knoepfe.push(`<button onclick="wechsleFliegen()">${stand.fliegt ? "🛬 Landen" : "🛫 Fliegen"}${taste("G")}</button>`);
+    if (kann("teleport")) knoepfe.push(`<button onclick="zeigeTeleport()">🌀 Teleport${taste("T")}</button>`);
+    if (kann("heilen")) knoepfe.push(`<button onclick="zeigeHeilenFeld()">💗 Heilen</button>`);
+    if (stand.fahrrad && !stand.fliegt) knoepfe.push(`<button onclick="wechsleFahrrad()">${stand.aufRad ? "🚶 Absteigen" : "🚲 Fahrrad"}${taste("F")}</button>`);
+    if (kann("tauchen")) knoepfe.push(`<span class="abzeichen" title="Mit Tauchen schwimmst du automatisch durchs Wasser">🌊 Tauchen an</span>`);
+  }
+  const html = knoepfe.join("");
+  if (!immer && box.dataset.html === html) return; // nur neu bauen, wenn sich etwas geändert hat
+  box.dataset.html = html; box.innerHTML = html;
+}
+
+// =====================================================================
 // Reihenfolge am Anfang: 1. Gebiet wählen → 2. Starter wählen → 3. Wohnort eingeben
 if (stand.heimat == null) zeigeRegionWahl();
 else if (!stand.starter) starterAuswahl();
 else if (sucheZuhause()) zeigeWohnortEingabe();
 zeigeHinweis();
 document.getElementById("laden")?.remove(); // fertig geladen: Lade-Anzeige weg
+frageGeraet(); // Handy oder PC? (nur beim ersten Mal)
 requestAnimationFrame(gameLoop);
 </script>
 </body>
