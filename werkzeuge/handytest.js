@@ -44,6 +44,7 @@ try {
 'bewege(0.01); out.push("Ziel nach bewege: " + JSON.stringify(spieler.ziel) + " (Start " + x0 + "/" + y0 + ") Richtung " + spieler.richtung);' +
 'for (var i=0;i<30;i++) bewege(0.02);' +
 'out.push("Nach 30 Schritten: " + spieler.tx + "/" + spieler.ty);' +
+'rennenKnopf(true); out.push("Rennknopf gedrückt: " + JSON.stringify(joy)); rennenKnopf(false); out.push("losgelassen: " + JSON.stringify(joy));' +
 'joySetze(0.1,0.05); out.push("Joystick Mitte: " + JSON.stringify(joy));' +
 'joySetze(0,-0.5); out.push("Joystick oben halb: " + JSON.stringify(joy));' +
 'joySetze(0,0);' +
