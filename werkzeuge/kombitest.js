@@ -36,7 +36,7 @@ try {
  'var fenster=function(){return document.getElementById("fensterInhalt").innerHTML.replace(/<[^>]*>/g," ").replace(/\\s+/g," ").slice(0,140)};' +
  'var fenster=function(){return document.getElementById("fensterInhalt").innerHTML.replace(/<[^>]*>/g," ").replace(/\\s+/g," ").slice(0,200)};' +
 'var M=function(id,st){return neuesMonster(id,st)};' +
-'stand.dex.push(247); stand.team=[M(1,30),M(4,25),M(22,28)]; stand.partner=0; stand.lager=[];' +
+'stand.dex.push(247); stand.team=[M(1,30),M(4,25),M(87,28)]; stand.partner=0; stand.lager=[];' +
 'out.push("Maschine: " + JSON.stringify({tx:NPCS.find(function(n){return n.kombi}).tx}) + " Kasten " + JSON.stringify(WERKZEUGKASTEN_PLATZ) + " Gebiet " + regionBei(WERKZEUGKASTEN_PLATZ.tx, WERKZEUGKASTEN_PLATZ.ty));' +
 'out.push("Monster 293-314: " + [293,295,301,313,314].map(function(i){return monsterMit(i).name}).join(", ") + " | Anzahl " + MONSTER.length);' +
 'zeigeKombi(); out.push("START: " + fenster());' +
@@ -48,7 +48,7 @@ try {
 'stand.kombi.fertig = Date.now() - 1; zeigeKombi(); out.push("FERTIG: " + fenster());' +
 'kombiAbholen(); var n=stand.team[stand.team.length-1]; out.push("NEU: " + art(n).name + " St " + n.stufe + " stark " + n.stark + " LP " + maxLeben(n) + " Att " + n.attacken.join("/"));' +
 'out.push("Teamkarte: " + teamKnopf(n, 0, "").replace(/<[^>]*>/g," ").replace(/\\s+/g," ").slice(0,160));' +
-'stand.team=[M(1,30)]; stand.lager=[M(4,30)]; kombiStart("t0","l0"); out.push("letztes Team-Monster schützen -> läuft? " + !!stand.kombi);' +
+'stand.team=[M(1,30)]; stand.lager=[M(87,30)]; kombiStart("t0","l0"); out.push("letztes Team-Monster schützen -> läuft? " + !!stand.kombi);' +
 'out.push("Kasten da? " + werkzeugkastenDa());' +
 'spieler.tx=WERKZEUGKASTEN_PLATZ.tx; spieler.ty=WERKZEUGKASTEN_PLATZ.ty; pruefeWerkzeugkasten(); out.push("KASTEN: " + fenster() + " -> " + stand.werkzeugkasten);' +
 'stand.lager=WERKZEUG_ENDEN.map(function(i){return M(i,46)}); stand.team=[M(1,30)].concat([M(295,50)]);' +
@@ -58,6 +58,21 @@ try {
 'stand.kombi.fertig=Date.now()-1; kombiAbholen(); out.push("ULTRA: " + fenster());' +
 'out.push("Team: " + stand.team.map(function(t){return art(t).name+" "+t.stufe}).join(", ") + " | dex 314 " + stand.dex.includes(314) + " | Kasten noch da? " + werkzeugkastenDa());' +
 'zeichneKombiMaschine(0,0,1000); zeichneWerkzeugkasten(0,0,48,1000,0,0); out.push("Zeichnen ok");' +
+'out.push("--- PASSEN: Feuer+Drache " + kombiPasst(M(1,10),M(87,10)) + " | Feuer+Geist " + kombiPasst(M(1,10),M(22,10)) + " | gleiche Familie (Glutfuchs+Flammenwolf) " + kombiPasst(M(1,10),M(monsterMit(1).wird.id,10)) + " | Feuer passt zu " + passtZuTyp("Feuer").join("/"));' +
+'stand.team=[M(1,30),M(22,30),M(87,30)]; stand.lager=[]; stand.kombi=null; kombiStart("t0","t1"); out.push("unpassend starten -> läuft? " + !!stand.kombi);' +
+'var fehlt=Object.values(AUFWERTUNGEN).filter(function(a){return !NPCS.some(function(n){return n.id===a.von && n.team})}).map(function(a){return a.name}); out.push("--- AUFWERTUNGEN: " + Object.keys(AUFWERTUNGEN).length + " Stück, Trainer fehlt bei: [" + fehlt.join(",") + "]");' +
+'var famFalsch=Object.values(AUFWERTUNGEN).filter(function(a){return familieWurzel(a.familie)!==a.familie}).map(function(a){return a.name}); out.push("Familie nicht erste Stufe: [" + famFalsch.join(",") + "]");' +
+'stand.aufwertungen=[]; stand.besiegt.jonas=true; out.push("offen bei Jonas: " + aufwertungOffen("jonas"));' +
+'out.push("Sieg-Text: " + gibAufwertung("jonas").replace(/<[^>]*>/g,"")); out.push("nochmal: [" + gibAufwertung("jonas") + "]");' +
+'gibAufwertung("klara"); stand.team=[M(monsterMit(1).wird.id,30),M(4,30)]; var g=stand.team[0]; var lp0=maxLeben(g), att0=attackenVon(g).length;' +
+'out.push("frei: " + freieAufwertungen().join(","));' +
+'zeigeAufwertungen(); out.push("FENSTER: " + fenster());' +
+'aufwertungAnbauen("flammenhelm","t0"); aufwertungAnbauen("glutklauen","t0"); aufwertungAnbauen("flammenhelm","t1");' +
+'out.push("Flammenwolf trägt: " + (g.teile||[]).join(",") + " | Spatzflitz trägt: " + (stand.team[1].teile||[]).join(",") + " | frei: [" + freieAufwertungen().join(",") + "]");' +
+'out.push("Rüstung " + teilSumme(g,"ruestung") + " Kraft " + teilSumme(g,"kraft"));' +
+'stand.aufwertungen.push("taucherhelm","wellendreizack"); var f=M(2,30); stand.team.push(f); aufwertungAnbauen("taucherhelm","t2"); aufwertungAnbauen("wellendreizack","t2");' +
+'out.push("Frosch LP " + maxLeben(M(2,30)) + " -> " + maxLeben(f) + " | Attacken: " + attackenVon(f).map(function(a){return a.name}).join("/"));' +
+'out.push("Bild-URL eigenes: " + (monsterBildURLFuer(f) !== monsterBildURL(2)) + " | Kombi-Bild: " + (monsterBildURLFuer({art:1,mit:[87]}) !== monsterBildURL(1)));' +
 '} catch(e) { out.push("FEHLER: " + e + " " + (e.line||"") + " " + (e.stack||"").split("\\n").slice(0,4).join(" < ")); } return out.join("\\n"); })();');
   ergebnis = 'OK ✔ ' + this.__test;
 } catch(e) { ergebnis = 'FEHLER: ' + e + (e.line ? ' (Zeile ' + e.line + ')' : ''); }

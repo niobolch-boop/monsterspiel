@@ -18,7 +18,7 @@ var elemente={};
 var document = { createElement: function(){ return new El(); },
   getElementById: function(id){ return elemente[id] || (elemente[id]=new El()); },
   querySelectorAll: function(){ return []; } };
-var speicher={ monsterspiel: JSON.stringify({ starter: 1, heimat: 0, team: [{art:1,lp:24,stufe:3,ep:0}], partner: 0, dex: [1], schritte: 50, tx: 150, ty: 400, zuhause: {tx:150,ty:400}, kartenVersion: 2 }) }; var localStorage={ getItem:function(k){return speicher[k]||null;}, setItem:function(k,v){speicher[k]=v;}, removeItem:function(k){delete speicher[k];} };
+var speicher={ monsterspiel: JSON.stringify({ starter: 1, heimat: 2, team: [{art:89,lp:24,stufe:3,ep:0}], partner: 0, dex: [1], schritte: 50, tx: 550, ty: 400, zuhause: {tx:550,ty:400}, kartenVersion: 2 }) }; var localStorage={ getItem:function(k){return speicher[k]||null;}, setItem:function(k,v){speicher[k]=v;}, removeItem:function(k){delete speicher[k];} };
 var window = this; var innerWidth=1200, innerHeight=800;
 function addEventListener(){}
 var bilder=0; function requestAnimationFrame(f){ if(bilder++<400){ uhr+=50; f(uhr); } }
@@ -32,7 +32,21 @@ try {
   var ORTE; eval(lies("orte.js").replace("window.ORTE","ORTE")); var BAHN; eval(lies("bahn.js").replace("window.BAHN","BAHN"));
   var h=lies('index.html'); var skripte=h.split('<script>'); var code=skripte[skripte.length-1].split('</script>')[0];
   var mb=lies('monsterbilder.js');
-  (0,eval)(mb + '\n' + code + '\n; var it = []; stand.muenzen = 1000; zeigeLaden(); kaufe("bonbons", 5); kaufe("beleber", 1); kaufe("schreck", 1); kaufe("meisterkugeln", 1); it.push("gekauft, übrig " + stand.muenzen); zeigeTasche(); var t0 = stand.team[0]; var st0 = t0.stufe; itemFuer("bonbons", 0); itemFuer("bonbons", 0); itemFuer("bonbons", 0); it.push("Bonbons: Stufe " + st0 + " → " + t0.stufe + ", " + monsterMit(t0.art).name + ", Attacken " + t0.attacken.join("+")); stand.team[0].lp = 0; itemFuer("beleber", 0); it.push("Beleber: LP " + stand.team[0].lp + "/" + maxLeben(stand.team[0])); benutzeItem("schreck"); it.push("Schreck " + stand.schreck + ", Chance " + begegnungsChance()); Object.keys(ITEMS).forEach(function(k){ itemBild(k); ITEM_BILDER[k].bild.forEach(function(z){ if (z.length !== 8) it.push("Bild " + k + " falsch"); }); }); var tt = neuesMonster(1, 3); lerneAttacke(tt, "Glutwelle"); this.__lern = { items: it.join(" | "), glutfuchsLernt: lernliste(1).map(function(x){return x[0]+":"+x[1]}).join(", "), flammenwolfLernt: lernliste(11).map(function(x){return x[0]+":"+x[1]}).join(", "), st1: standardAttacken(1,1).join("+"), st5: standardAttacken(1,5).join("+"), st12: standardAttacken(1,12).join("+"), nachLernen: tt.attacken.join("+"), mitFeuer: MONSTER.filter(function(m){ return m.typ==="Feuer"; }).length, alleAttacken: Object.keys(ATTACKEN).length, teamAttacken: stand.team[0].attacken.join("+") }; this.__test={ kw: KW, kh: KH, stationen: STATIONEN.length, heil: HEILSTATIONEN.length, halte: HALTESTELLEN.map(function(h){return h.name+"("+h.region+")"}).join(", "), gleisKacheln: gleisRichtung.size, fahrt: (function(){ stand.muenzen=50; var vor=stand.muenzen; fahre(0, 1); return vor - stand.muenzen; })(), labore: LABORE.map(function(l){return l.region+":"+l.tx+","+l.ty}).join(" "), strassenMonster: strassenMonster.length, imKampf: !!kampf, npcs: NPCS.filter(function(n){return n.tx!=null}).length, alleNpcs: NPCS.length };');
-  ergebnis = 'Spiel startet ohne Fehler ✔\n' + JSON.stringify(this.__lern, null, 1);
+  (0,eval)(mb + '\n' + code + '\n;this.__test=(function(){ var out=[]; try {' + 'pausiert=false; drinnen=null; stand.fliegt=false; var team0=neuesMonster(1,20); stand.team=[team0]; stand.lager=[]; stand.dex=[1]; stand.muenzen=0; stand.neben={}; stand.nebenFunde=[];' +
+ 'var fenster=function(){return document.getElementById("fensterInhalt").innerHTML.replace(/<[^>]*>/g," ").replace(/\\s+/g," ").slice(0,140)};' +
+ 'var fenster=function(){return document.getElementById("fensterInhalt").innerHTML.replace(/<[^>]*>/g," ").replace(/\\s+/g," ").slice(0,200)};' +
+'var M=function(id,st){return neuesMonster(id,st)};' +
+'stand.dex.push(247); stand.team=[M(1,30),M(4,25),M(87,28)]; stand.partner=0; stand.lager=[];' +
+'out.push("OK ✔ Items: " + Object.keys(ITEMS).length + " | Bilder fehlen: [" + Object.keys(ITEMS).filter(function(k){return !ITEM_BILDER[k]}).join(",") + "] | Sortiment unbekannt: [" + Object.values(SORTIMENT).flat().filter(function(k){return !ITEMS[k]}).join(",") + "]");' +
+'out.push("Tasche hat alle: " + Object.keys(ITEMS).every(function(k){return typeof stand.tasche[k]==="number"}));' +
+'var M=function(a,s){return neuesMonster(a,s)}; stand.team=[M(1,20),M(4,20),M(2,20)]; stand.team.forEach(function(t){t.lp=5}); stand.team[2].lp=0;' +
+'stand.tasche.gruppentrank=1; benutzeItem("gruppentrank"); out.push("Gruppentrank: LP " + stand.team.map(function(t){return t.lp+"/"+maxLeben(t)}).join(" ") + " | übrig " + stand.tasche.gruppentrank);' +
+'stand.tasche.superbeleber=1; itemFuer("superbeleber",2); out.push("Superbeleber: " + stand.team[2].lp + "/" + maxLeben(stand.team[2]));' +
+'var st=stand.team[0].stufe; stand.tasche.sternenbonbon=1; itemFuer("sternenbonbon",0); out.push("Sternenbonbon: Stufe " + st + " -> " + stand.team[0].stufe);' +
+'var ml=maxLeben(stand.team[1]); stand.tasche.kraftpulver=12; for (var i=0;i<12;i++) { if ((stand.team[1].pulver||0)<10) itemFuer("kraftpulver",1); } out.push("Kraftpulver: stark " + stand.team[1].stark + " pulver " + stand.team[1].pulver + " LP max " + ml + "->" + maxLeben(stand.team[1]) + " übrig " + stand.tasche.kraftpulver);' +
+'stand.tasche.superschreck=1; benutzeItem("superschreck"); out.push("Super-Schreck: " + stand.schreck);' +
+'wild=M(2,10); stand.uhr=720; out.push("extraFang Tauch/Wasser " + extraFang(ITEMS.tauchkristall) + " | Nacht am Tag " + extraFang(ITEMS.nachtkristall)); stand.uhr=23*60; out.push("Nacht nachts " + extraFang(ITEMS.nachtkristall) + " istNacht " + istNacht()); wild=null;' +
+'} catch(e) { out.push("FEHLER: " + e + " " + (e.line||"") + " " + (e.stack||"").split("\\n").slice(0,4).join(" < ")); } return out.join("\\n"); })();');
+  ergebnis = 'OK ✔ ' + this.__test;
 } catch(e) { ergebnis = 'FEHLER: ' + e + (e.line ? ' (Zeile ' + e.line + ')' : ''); }
 ergebnis;

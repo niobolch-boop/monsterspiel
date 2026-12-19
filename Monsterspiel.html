@@ -291,6 +291,61 @@
   .ziel-liste button { padding: 8px; text-align: left; cursor: pointer; font-size: 13px; }
   .teleport-wirbel { font-size: 84px; animation: drehen .9s linear infinite; display: inline-block; }
   @keyframes drehen { to { transform: rotate(360deg); } }
+  /* ===== Kampf auf einem flachen Bildschirm (Handy quer): Kampffeld links, Text und Knöpfe rechts – nichts liegt übereinander */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .karte.kampfkarte { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+      gap: 6px 10px; width: 98vw; max-width: 98vw; height: 94vh; max-height: 94vh; padding: 8px; box-sizing: border-box; overflow: hidden; align-items: start; }
+    .karte.kampfkarte > .arena { grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; }
+    .karte.kampfkarte > :not(.arena) { grid-column: 2; max-width: none; margin: 0; }
+    .kampfkarte .kampftext { margin: 0; min-height: 0; font-size: 14px; line-height: 1.3; padding: 6px 9px; max-height: 34vh; overflow-y: auto; }
+    .kampfkarte #kKnoepfe { overflow-y: auto; max-height: calc(94vh - 16px - 34vh); align-self: stretch; }
+    .kampfkarte #kKnoepfe .aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .kampfkarte #kKnoepfe .aktionen button { padding: 6px 6px; font-size: 13px; min-width: 0; margin: 0; }
+    .kampfkarte #kKnoepfe .aktionen button .typ { font-size: 11px; }
+    .kampfkarte #kKnoepfe .aktionen:first-child button:only-child { grid-column: span 2; }
+    /* Info-Kästen klein in die Ecken, Monster in die anderen Ecken */
+    .kampfkarte #gInfo, .kampfkarte #pInfo { width: 42%; font-size: 11px; line-height: 1.2; padding: 3px 7px; }
+    .kampfkarte .infobox .typ { font-size: 10px; }
+    .kampfkarte .infobox .lebensbalken { margin: 2px 0; }
+    .kampfkarte #gInfo { left: 2%; top: 3%; }
+    .kampfkarte #pInfo { right: 2%; bottom: 3%; }
+    .kampfkarte #gBild { right: 6%; bottom: auto; top: 15%; }
+    .kampfkarte #pBild { left: 5%; bottom: 9%; }
+    .kampfkarte .sprite.gross { width: min(30vh, 120px); height: min(30vh, 120px); }
+    .kampfkarte .sprite.gross.riesig { width: min(40vh, 160px); height: min(40vh, 160px); }
+    .kampfkarte #gBild .sprite.gross { width: min(24vh, 96px); height: min(24vh, 96px); }
+    .kampfkarte #gBild .sprite.gross.riesig { width: min(34vh, 130px); height: min(34vh, 130px); }
+    .kampfkarte .trainer-schild { top: 3%; right: 3%; font-size: 11px; padding: 1px 6px; }
+  }
+.ei-wackelt img, .ei-brut img { display: inline-block; }
+/* Ei-Enthüllung */
+#eiBuehne { text-align: center; }
+.ei-knopf { position: relative; width: 190px; height: 190px; border-radius: 50%; border: none; background: radial-gradient(circle, var(--h) 0%, transparent 65%); cursor: pointer; overflow: visible; }
+.ei-knopf:disabled { cursor: default; opacity: 1; }
+.ei-knopf img { position: relative; width: 96px; height: 120px; image-rendering: pixelated; filter: drop-shadow(0 6px 4px rgba(0,0,0,.3)); }
+.ei-strahlen { position: absolute; inset: -20px; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(var(--f) 0deg 10deg, transparent 10deg 30deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); }
+.ei-wartet img { animation: eiWackeln 0.9s ease-in-out infinite; }
+.ei-hoch img { animation: eiHoch 0.6s ease-out, eiWackeln 0.9s ease-in-out 0.6s infinite; }
+.ei-hoch .ei-strahlen { animation: eiBlitz 0.8s ease-out, eiDrehen 6s linear infinite; opacity: .5; }
+.ei-stark .ei-strahlen { opacity: .8; }
+.ei-fertig img { animation: eiFertig 0.9s ease-out forwards; }
+.ei-fertig .ei-strahlen { opacity: .9; animation: eiBlitz 1s ease-out, eiDrehen 4s linear infinite; }
+@keyframes eiHoch { 0% { transform: scale(.6) rotate(-15deg); filter: brightness(3); } 50% { transform: scale(1.3) rotate(8deg); } 100% { transform: scale(1); } }
+@keyframes eiFertig { 0% { transform: scale(1); filter: brightness(4); } 40% { transform: scale(1.5); } 100% { transform: scale(1.25); filter: brightness(1); } }
+@keyframes eiBlitz { 0% { opacity: 1; transform: scale(.3); } 100% { transform: scale(1); } }
+@keyframes eiDrehen { to { transform: rotate(360deg); } }
+.ei-leiste { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+.ei-rang { padding: 3px 8px; border-radius: 10px; background: #e0e0e0; color: #9e9e9e; font-weight: bold; font-size: 12px; }
+.ei-rang.an { background: var(--f); color: #fff; }
+.ei-wackelt { animation: eiWackeln 0.5s ease-in-out infinite; display: inline-block; }
+.ei-brut { animation: eiWackeln 2.4s ease-in-out infinite; display: inline-block; }
+@keyframes eiWackeln { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.ei-schluepfen { display: inline-block; animation: eiPlatzt 1.2s forwards; }
+.ei-baby { animation: babyKommt 1.6s forwards; opacity: 0; }
+@keyframes eiPlatzt { 0% { transform: rotate(0); } 15% { transform: rotate(-12deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-12deg); }
+  60% { transform: rotate(12deg) scale(1.1); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; height: 0; } }
+@keyframes babyKommt { 0%, 60% { opacity: 0; transform: scale(.3); } 100% { opacity: 1; transform: scale(1); } }
 </style>
 </head>
 <body>
@@ -305,6 +360,8 @@
   <span class="chip" id="schritte">👟 0</span>
   <button class="chip" id="partnerKnopf">⭐ Partner</button>
   <button class="chip" id="dexKnopf">📖 Monsterdex 0/0</button>
+  <button class="chip" id="ruestungKnopf">🛡️ Rüstungen</button>
+  <button class="chip" id="eierKnopf">🥚 Eier</button>
   <button class="chip" id="taschenKnopf">🎒 Tasche</button>
   <button class="chip" id="geschichteKnopf">📜 Geschichte</button>
   <button class="chip" id="nebenKnopf">🗺️ Nebengeschichten</button>
@@ -7275,7 +7332,747 @@ const MONSTER_BILDER = {
       "........dddddddd.dddddddd.......",
       "........dddddddd.dddddddd.......",
     ],
+  },  315: { // Glutgreif – LEGENDÄR aus dem Ei: Greif mit Flammenflügeln
+    farben: {"a": "#d84315", "b": "#8d2a0b", "c": "#ffab40", "d": "#3e2723", "f": "#ff6d00", "g": "#ffd600", "h": "#ff3d00", "i": "#fff8e1", "j": "#ffca28", "k": "#ffb300"},
+    bild: [
+      "................................",
+      ".............g..................",
+      "........hh..gg.....h............",
+      "........hh.ggg....hh............",
+      "........hhgggg....hhh.......h...",
+      ".......hhhhggg....hhff.....hh...",
+      ".......jjjjjjg...hhhff.....hh...",
+      "......jjjjjjjj...hhhfff...hhh...",
+      "......jjjjjjjj...hhffgg..hhgh...",
+      ".....ikjjjjjjii.hhhffggfhhggh...",
+      "....kkkiiwweiii.hhffgggfhhgg....",
+      "...ddkkiiweeiii.hhffggghhgggg...",
+      "...ddkkiieeeiiihhffggghhgggggg..",
+      "......kiiiiiii.hhffggghhgggggga.",
+      "......iiiiiiiiahhfggghhgggggggg.",
+      "........iiiicchhffffhhggggghaa..",
+      "..........ccccchhccccccc...aaa..",
+      ".........cccccccccccccccc.aaa...",
+      "........accccccccccccccccaaa....",
+      "........aaccccccccccccccaaaa....",
+      "........aaaaaccccccccaaaaaa.....",
+      "........aaaaaaaaaaaaaaaaaa......",
+      ".........aaaaaaaaaaaaaaaa.......",
+      "..........aaaaaaaaaaaaaa........",
+      "..........aaaaaaaaaaaaaa........",
+      "..........aaaabbbaaaaaaa........",
+      "..........aaa.bbb....aaa........",
+      "..........aaa.bbb....aaa........",
+      "..........aaa.bbb....aaa........",
+      ".........dddddbbb...ddddd.......",
+      ".........ddddd......ddddd.......",
+      "................................",
+    ],
   },
+  316: { // Flutleviathan – LEGENDÄR aus dem Ei: Seeschlange
+    farben: {"a": "#1565c0", "b": "#00bfa5", "c": "#90caf9", "d": "#0d1b3e", "f": "#4fc3f7", "g": "#e1f5fe"},
+    bild: [
+      "....b.....bb....b...............",
+      ".....bbb...bb..bb...............",
+      "......bbbbbbbbbbba..............",
+      ".......bbbaaaaaaaaaa............",
+      ".........aaaaaaaaaaaa...........",
+      "........aaaaaaawweaaaa..........",
+      "........aaaaaaaweeccca..........",
+      "........aaaaaaaeeecccc..........",
+      "........aaaaaaacccccccc.........",
+      ".........aaaaaacccccccc.........",
+      ".........aaaaaaacccccw..........",
+      "........aaacaaaaacddddd.........",
+      "........aaacaa..................",
+      ".......aaaacaa.........bb.bb....",
+      ".......aaaacaa.........bb.bb....",
+      ".......aaacaa..........bb.bb....",
+      "......aaaacaa.........bbbbbbb...",
+      "......aaaaca........aaaaaaaa....",
+      ".....aaaaaca........aaccccaa....",
+      "....aaaaacaa.......aaccccccaa...",
+      "....aaaaacaa....aaaaaacccccaa...",
+      "....aaaaaaaa.aaaaaaaaaffffcaa...",
+      "....aaffffaaaaaaaaaaaafffffaa...",
+      "....aaffffaaaaaaaaaaaafffffa....",
+      "...faaffffaaaaaaaaagaaffffaaf...",
+      "..fffaffffaaaaaaggggggaaaaffff..",
+      "..ffggggggggggggggggggggggggff..",
+      "...fggggggggggggggggggggggggf...",
+      ".....fggggggggggggggggggggf.....",
+      ".........gggggggggggggg.........",
+      "................................",
+      "................................",
+    ],
+  },
+  317: { // Donnerhirsch – LEGENDÄR aus dem Ei: Hirsch mit Blitz-Geweih
+    farben: {"a": "#5c6bc0", "c": "#c5cae9", "d": "#1a237e", "f": "#ffeb3b", "g": "#fff59d"},
+    bild: [
+      ".g.............g................",
+      ".g...f.....f...g................",
+      ".gfff......ff.fg................",
+      "...fff....ffff..................",
+      "....fff..fff....................",
+      ".....ff..ff.....................",
+      ".....ffffff.....................",
+      "......ffff......................",
+      ".....aaaaaa.....................",
+      "...ccccaweaa....................",
+      "...ccccaeeaa....................",
+      "...dcccaaaa.....................",
+      "...ccccaaaa.....................",
+      "......aaaaa..................ff.",
+      ".......aaaa.................fff.",
+      ".......aaaaa.aaaaaaaa.....ffff..",
+      ".......aaaaaaaagaaaaaaa..ffff...",
+      ".......aaaaaaaaagaaaaaaaaff.....",
+      "........aaaaaaaagaaaaaaaaa......",
+      "........aaaaaccccgcccaaaaa......",
+      "........aaaccccccggccccaaa......",
+      "........aaccccccgcccccccaa......",
+      ".........acccccccgcccccca.......",
+      "..........aaccaaccgcaac.aa......",
+      "..........aa.caaccgcaa..aa......",
+      "..........aa..aa...gaa..aa......",
+      "..........aa..aa....aa..aa......",
+      "..........aa..aa....aa..aa......",
+      "..........aa..aa....aa..aa......",
+      "..........aa..aa....aa..aa......",
+      "..........dd..dd....dd..dd......",
+      "..........dd..dd....dd..dd......",
+    ],
+  },
+  318: { // Ovumion – MYTHISCH aus dem Ei: Wesen in einer Sternen-Eierschale
+    farben: {"a": "#7b1fa2", "c": "#ce93d8", "d": "#4a148c", "f": "#fff3e0", "g": "#f3e5f5", "h": "#ffe0b2", "s": "#ffd600"},
+    bild: [
+      "................................",
+      "......f..................f......",
+      "......ff.....aaaaaa.....ff......",
+      ".....ffff..aaccssccaa..ffff.....",
+      ".....fffffaccccssccccafffff.....",
+      ".....fffaaccggccccccccaafff.....",
+      "........accggggcccccccca........",
+      ".......accggggggcccccccca.......",
+      "......aaccggggggccccccccaa......",
+      "......aaccggggggccccccccaa......",
+      "......acccggggggccccccccca......",
+      ".....aaccccwwegcccwweccccaa.....",
+      ".....aaccccweeccccweeccccaa.....",
+      ".....aacccceeecccceeeccccaa.....",
+      ".....aaccccccccccccccccccaa.....",
+      ".....aacccccccddddcccccccaa.....",
+      ".....afacccccfccccccfcccaaaf....",
+      ".....affccfccffccfccffccfaaff...",
+      ".....fffcfffffffffffffcffffff...",
+      "......aaaffffffffffffffaaa......",
+      "......affffffffffffffffffa......",
+      "......ffffffffffffffffffff......",
+      ".....ffffffffffffffffffsfff.....",
+      ".....ffffsfhhhhhhhhhhffffff.....",
+      ".....fffhhhhhhhhhhhhhhhhfff.....",
+      ".....ffhhhhhhhhhhhhhshhhhff.....",
+      "......fhhhhhhhhhhhhhhhhhhf......",
+      ".......fhhhhhhshhhhhhhhhf.......",
+      ".........ffhhhhhhhhhhff.........",
+      "............ffffffff............",
+      "................................",
+      "................................",
+    ],
+  },
+  319: { // Sternwal – MYTHISCH aus dem Ei: Wal aus Sternenhimmel
+    farben: {"a": "#283593", "b": "#1a237e", "c": "#9fa8da", "d": "#0d1137", "g": "#fff59d", "s": "#ffffff"},
+    bild: [
+      "................................",
+      "................................",
+      "............s...................",
+      ".........s..g...................",
+      "......s..g..g...................",
+      ".......g.g.g....................",
+      "........gg.g....................",
+      "........g.gg....................",
+      ".........gg...................a.",
+      "..........gaaaaaaaaa.........aa.",
+      ".......aaaaaaaaaaaaaaga.....aaa.",
+      "......aaaaaaaasagaaagsga...aaaa.",
+      "....aaaaaaaaaaagsgaaagaaasaaaaa.",
+      "...aaaaasaaaaaaagaasaaaaaaaaaaa.",
+      "...aaaaaaaaaaaaaaaaaaaaaaaaaaaa.",
+      "..aaaaaaaaaaaaaaasaaaaaaaaaa.aa.",
+      "..aaaawweaasaaaaaaaaaasaaaaaaaa.",
+      "..aaaaweeccccccccccaaaaaaaaaaaa.",
+      "..aaaceeeccccccccccccccaaaaaaaa.",
+      "...accccccccccccccccccccaaa.aaa.",
+      "...ccccccccccccccccccccccaa..aa.",
+      "...cddddccccccccccccccccca....a.",
+      "....ccccdddddbbbbbcccccc........",
+      ".....cccccccbbbbbcccccc.........",
+      ".........cccbbbbccca............",
+      ".............bb.................",
+      ".............b..................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+    ],
+  },
+  320: { // Frostlöwe – LEGENDÄR aus dem Ei: Löwe mit Eiszapfen-Mähne
+    farben: {"a": "#b3e5fc", "b": "#e1f5fe", "c": "#29b6f6", "d": "#01579b", "f": "#ffffff"},
+    bild: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "......c....c....................",
+      "......cc..cc....................",
+      "..c...aaaaaa...c................",
+      "...ccaaaaaaaacc.................",
+      "....aaaaaaaaaa..............ccf.",
+      "....aaweaaweaa..............cc..",
+      "..ccaaeeaaeeaacc...........cccaa",
+      "..ccaaaaaaaaaacc.............cca",
+      "....aabbbbaaaa...............aa.",
+      "....abddbbbaaa..............aaa.",
+      "...ccbbbbbbaaccaaaaaaaa....aaa..",
+      "..c...bbbbaa.aacaaaaaaaaa..aa...",
+      "......ccd.ccaaaaaaaaaaaaaaaaa...",
+      "......c...acaaaaaaaaaaaaaaaa....",
+      "..........aaaaabbbbbbbbaaaaa....",
+      "..........aaabbbbbbbbbbbbaaa....",
+      "..........aabbbbbbbbbbbbbbaa....",
+      "...........abbbbbbbbbbbbbba.....",
+      "............aaabaaabbbaaa.aaa...",
+      "............aaabaaabbbaaa.aaa...",
+      "............aaa.aaa...aaa.aaa...",
+      "............aaa.aaa...aaa.aaa...",
+      "............aaa.aaa...aaa.aaa...",
+      "............aaa.aaa...aaa.aaa...",
+      "............ddd.ddd...ddd.ddd...",
+      "............ddd.ddd...ddd.ddd...",
+    ],
+  },
+  321: { // Waldschildus – LEGENDÄR aus dem Ei: Schildkröte mit Baum
+    farben: {"a": "#2e7d32", "b": "#558b2f", "d": "#1b3a1b", "g": "#43a047", "h": "#8d6e63", "l": "#81c784", "r": "#e53935", "t": "#5d4037"},
+    bild: [
+      "................................",
+      "...........gggggggggggg.........",
+      "..........gllllllggggggg........",
+      ".........gllllllllggggrgg.......",
+      "........ggllllllllgllllggg......",
+      "........gggllllllgllllllgg......",
+      ".........ggrggggggllllllg.......",
+      "..........gggggggrgllllg........",
+      "...........gggggggggggg.........",
+      "................ttt.............",
+      "................ttt.............",
+      "................ttt.............",
+      "................ttt.............",
+      "................ttt.............",
+      ".............aaatttaa...........",
+      "..........aaaaaatttaaaaa........",
+      "........aaaaaaaaaaaaaaaaaa......",
+      ".......aaaaabbbaagabbbaaaaa.....",
+      ".hhhhhhaaaagabbaaaabbaagaaaa....",
+      "hhhhhhhhbaaaabbbaabbbaaaabbaa...",
+      "hhwehhhhbbaabbbbbbbbbbaabbbaa...",
+      "hheehhhhbbbbbaabbbbaabbbbbbba...",
+      "hhhhhhhhbbbbaagabbaagabbbbbba...",
+      ".dhhhhhbbbbbaaaabbaaaabbbbba....",
+      ".......bbbbbbaabbbbaabbbbbbhh...",
+      "........abbbbbbbbbbbbbbbbahhh...",
+      "........hhaabbbbbbbbbbaa.hhhh...",
+      "........hhhh.aaaaaaaahhh.hhhh...",
+      "........hhhh..hhhh..hhhh.hhhh...",
+      "........dddd..dddd..dddd.dddd...",
+      "........dddd..dddd..dddd.dddd...",
+      "................................",
+    ],
+  },
+  322: { // Kristallon – LEGENDÄR aus dem Ei: Golem aus Kristallen
+    farben: {"a": "#7e57c2", "b": "#4527a0", "c": "#80deea", "f": "#e0f7fa"},
+    bild: [
+      "................................",
+      "...............cc...............",
+      "...............cc...............",
+      "..............cccc..............",
+      ".............ccffcc.............",
+      ".............ccffcc.............",
+      "............ccffffcc............",
+      "............ccffffcc............",
+      "...........ccffffffcc...........",
+      "...........bbbbbbbbbbb..........",
+      "...........bwebbbbwebb..........",
+      "...........beebbbbeebb..........",
+      "...........bbbbbbbbbbb..........",
+      "......cc...bbbbbbbbbbb..cc......",
+      ".....ccc....bbaafabb....ccc.....",
+      ".....ccc...bbbaafabbb...ccc.....",
+      "....ccccc..bbaaafaabb..ccccc....",
+      "....ccccc.bbbaaafaabbb.ccccc....",
+      "...ccccc.bbbfffffffffbb.ccccc...",
+      "..cccc...bbaaaaafaaaabb...cccc..",
+      "..cc....bbbaaaaafaaaabbb....cc..",
+      ".c.....bbbaaaaaaaaaaaabbb.....c.",
+      "........aa............aa........",
+      "........aa............aa........",
+      "........aa............aa........",
+      ".......aaaa..........aaaa.......",
+      ".......aaaa..........aaaa.......",
+      ".......aaaa..........aaaa.......",
+      "......aaaaaa........aaaaaa......",
+      "......aaaaaa........aaaaaa......",
+      "................................",
+      "................................",
+    ],
+  },
+  323: { // Nachtmähne – LEGENDÄR aus dem Ei: Geisterpferd
+    farben: {"a": "#37474f", "b": "#607d8b", "g": "#b388ff", "m": "#7c4dff"},
+    bild: [
+      "................................",
+      ".........m......................",
+      "....a...mmm.....................",
+      "...aaaammmm.....................",
+      "..aaaammmmmm....................",
+      ".aaaweaaa.mmm...................",
+      "bbbbeeaaammmm...................",
+      "bbbbaaaammmmmm..................",
+      "...aaaaaaa..mmm.................",
+      "......aaaaammmm.................",
+      "......aaaammmmm...............m.",
+      "......aaaaaa.mmm.............mm.",
+      ".......aaaaammmm............mmm.",
+      "........aaammmmmaaaaaa.....mmmm.",
+      "........aaaaaaaaaaaaaaaa..mmmmg.",
+      "........aaaaaaaaaaaaaaaaaammgg..",
+      ".........aaaaaaaaaaaaaaaaaaggg..",
+      ".........aaaaabbbbbbbbaaaaa.gg..",
+      ".........aaabbbbbbbbbbbbaaa..m..",
+      ".........aabbbbbbbbbbbbbbaa.....",
+      "..........abbbbbbbbbbbbbba......",
+      "...........aabbaabbbbaab.aa.....",
+      "...........aa.baabbbbaa..aa.....",
+      "...........aa..aa....aa..aa.....",
+      "...........aa..aa....aa..aa.....",
+      "...........aa..aa....aa..aa.....",
+      "...........aa..aa....aa..aa.....",
+      "...........gg..gg....gg..gg.....",
+      "...........gg..gg....gg..gg.....",
+      "...........gg..gg....gg..gg.....",
+      "................................",
+      "................................",
+    ],
+  },
+  324: { // Toxikobra – LEGENDÄR aus dem Ei: Giftkobra
+    farben: {"a": "#6a1b9a", "b": "#9c27b0", "c": "#ce93d8", "g": "#76ff03", "r": "#ff1744"},
+    bild: [
+      "................................",
+      "................................",
+      ".............aaaaaa.............",
+      "............aaaaaaaa............",
+      "...........aaweaaawea...........",
+      "..........aaaeeaaaeeaa..........",
+      ".........aggaaaaaaaagga.........",
+      ".........aggcaaaaaacgga.........",
+      "........aaaacccwrwccaaaa........",
+      "........aaacccccrccccaaa........",
+      "........aaacccccrccccaaa........",
+      "........aaaccccrcrcccaaa........",
+      ".........aaccccccccccaa.........",
+      ".........aaacccggcccaaa.........",
+      "..........aacccggcccaa..........",
+      "...........aaaccccaaa...........",
+      ".............aaaaaa.............",
+      "..............aaaaa.............",
+      "..............ggggg.............",
+      "..............aaaaa.............",
+      "..............aaaaa.............",
+      "..............ggggg.............",
+      "..............aaaaa.............",
+      "...........aaaaaaaaaa...........",
+      ".......aaaaaaaaaaaaaaaaaa.......",
+      "......aaaaabbbaaaaabbaaaaa......",
+      ".....aaabbbbbbaaaaabbbbbaaa.....",
+      ".....aaabbbbbbbbbbbbbbbbaaa.....",
+      "......aaaaabbbbbbbbbbaaaaa......",
+      ".......aaaaaaaaaaaaaaaaaa.......",
+      "...........aaaaaaaaaa...........",
+      "................................",
+    ],
+  },
+  325: { // Chronofalter – MYTHISCH aus dem Ei: Schmetterling mit Uhren-Flügeln
+    farben: {"a": "#4a148c", "c": "#9575cd", "d": "#1a1033", "f": "#fff8e1", "g": "#ffd740"},
+    bild: [
+      "............g.......g...........",
+      ".............d.....d............",
+      "..............d...d.............",
+      ".....aaaaaa....d.d...aaaaaa.....",
+      "....aaaaaaaa..dddd..aaaaaaaa....",
+      "...aaccccccaa.dwed.aaccccccaa...",
+      "..aaccccccccaadeedaaccccccccaa..",
+      ".aacccffdfcccaddddacccffdfcccaa.",
+      ".aaccfffdffccaadddaccfffdffccaa.",
+      ".aaccfffdffccaadddaccfffdffccaa.",
+      ".aaccdffddddcaadddaccdffddddcaa.",
+      ".aaccffffffccaadddaccffffffccaa.",
+      ".aacccffffcccaadddacccffffcccaa.",
+      "..aaccccdcccaa.dddaaccccdcccaa..",
+      "...aaccccccaa..ddd.aaccccccaa...",
+      "....aaaaaaaa...ddd..aaaaaaaa....",
+      ".....aaaaaa....ddd...aaaaaa.....",
+      ".......aaaa....ddd...aaaa.......",
+      ".....aaaaaaaa..ddd.aaaaaaaa.....",
+      "....aaccccccaa.dddaaccccccaa....",
+      "....acccggccca.dddacccggccca....",
+      "....accggggcca.dddaccggggcca....",
+      "....accggggcca.dddaccggggcca....",
+      "....acccggccca.dddacccggccca....",
+      "....aaccccccaa.dddaaccccccaa....",
+      ".....aaaaaaaa..ddd.aaaaaaaa.....",
+      ".......aaaa....ddd...aaaa.......",
+      "...............ddd..............",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+    ],
+  },
+  326: { // Lunarion – MYTHISCH aus dem Ei: Mondhase in der Mondsichel
+    farben: {"a": "#fafafa", "k": "#fbc02d", "m": "#ffee58", "p": "#f48fb1", "s": "#fff59d"},
+    bild: [
+      "................................",
+      "................................",
+      "................................",
+      ".....s......m...................",
+      "....sss...mm...aa...aa.....s....",
+      ".....s..mmm....aa...aa....sss...",
+      ".......mmm.....pa...pa.....s....",
+      "......mmm......pa...pa..........",
+      ".....mmmm......pa...pa..........",
+      "....mmmmm......pa...pa..........",
+      "....mmmm.......pa...pa..........",
+      "...mmmmm.......aaaaaaa.......s..",
+      "...mmmmm......aaaaaaaa......sss.",
+      "..mmmmmm......aaaaaaaa.......s..",
+      "..mmmkkm......aaweawea..........",
+      "..mmmkkm......aaeeaeea..........",
+      "..mmmmmmm.....aaaaaaaa..........",
+      "..mmmmmmm.....aaaapaaa..........",
+      "..mmmmmmm.....aaaaaaaa..........",
+      "..mmmmmmmm...aaaaaaaaaa.........",
+      "..mmmmmmmmm.aaaaaaaaaaaa.....m..",
+      "...mmmmmmmmmaaaaaaaaaaaa....m...",
+      "...mmmmmmmmmaaaaaaaaaaaa...mm...",
+      "....mmmmmkkmaaaaaaaaaaaa..mm....",
+      "....mmmmmkkmmaaaaaaaaaammmmm....",
+      ".....mmmmmmmmmaaaaaaaammmsm.....",
+      "......mmmmmmmmmaaaaaammmsss.....",
+      ".......mmmmmmmmmmmmmmmmmms......",
+      "........mmmmmmmmmmmmmmmm........",
+      "..........mmmmmmmmmmmm..........",
+      "............mmmmmmmm............",
+      "................................",
+    ],
+  },
+  327: { // Urdrache – MYTHISCH aus dem Ei: uralter Drache
+    farben: {"a": "#00695c", "c": "#26a69a", "d": "#00251a", "f": "#004d40", "g": "#a5d6a7", "k": "#ffca28"},
+    bild: [
+      "................................",
+      "................................",
+      "..f......k............k.......f.",
+      "...ff....kk..........kk.....ff..",
+      "....ff....kk........kk....fff...",
+      "....cfff..kkkaaaaaakkk..fffc....",
+      ".....ccfff.kaaaaaaaak..ffccf....",
+      "......ccfffaaaaaaaaaafffccf.....",
+      "......ccccaawweaaawweacccc......",
+      ".......cccaaweeaaaweeaccc.......",
+      "........ccaaeeeaaaeeeaccf.......",
+      "........ccaaaggggggaaacc........",
+      ".........ccaggggggggacc.........",
+      "..........c.gggdgdgg.c..........",
+      ".............gggggg.............",
+      "...........aaaaaaaaaa...........",
+      "..........aaaaaaaaaaaa..........",
+      ".........aaaaaaaaaaaaaa.........",
+      ".........aaaaaggggaaaaa.........",
+      "........aaaaggggggggaaaa........",
+      "........aaaagkkkkkkkaaaa........",
+      "........aaaggggggggggaaa........",
+      "........aaaggggggggggaaa........",
+      ".........aaggkkkkkkkgaaaa.......",
+      ".........aaggggggggggaaaaaa.....",
+      "..........aaggggggggaa..aaaa....",
+      "..........aaaakkkkkaaaa...aakk..",
+      "..........aaaaggggaaaaa....akka.",
+      "..........aaaa.....aaaa.....kka.",
+      "..........aaaa.....aaaa....kkkk.",
+      ".........ddddd.....ddddd.....kk.",
+      ".........ddddd.....ddddd........",
+    ],
+  },
+  328: { // Iridia – MYTHISCH aus dem Ei: Regenbogen-Schlange mit Flügeln
+    farben: {"r": "#ef5350", "o": "#ffa726", "y": "#ffee58", "g": "#66bb6a", "b": "#42a5f5", "v": "#ab47bc", "c": "#e1f5fe", "d": "#1a1a24"},
+    bild: [
+      "................................",
+      "................................",
+      "......w................w........",
+      ".......w........................",
+      ".......ww...c.........w....c....",
+      "........ww..cc........w...c.....",
+      "........www..cc......ww..cc.....",
+      ".........www.ccc....ww..cc......",
+      ".........wwwwccc....ww.cc.......",
+      "..........wwwcccc..wwwcccvv.....",
+      "..........wwwccccc.wwcccvvvv....",
+      "..yy.......wwwccccwwccccvvvvv...",
+      "..yy.......wwwccccbwcccvvvrrrr..",
+      ".yyyy.......w.c..bbbbcbvvvrrrr..",
+      ".rrrrrr.........ggbbbbb..rrrrrr.",
+      "rrrrrrrr........ggbbbb....rrrrrr",
+      "rrrwerrr.......gggggg......rrrr.",
+      "rrreerrr.......ggggg.......rrrr.",
+      "drrrrrrr......gggggg............",
+      ".rrrrrrr.....gggggg.............",
+      "...rrrrrr....gggggg.............",
+      "...rrrroo...yygggg..............",
+      "....rrooooyyyyygg...............",
+      ".....oooooyyyyyyy...............",
+      ".....roooyyyyyyy................",
+      "......ooooyyyyy.................",
+      ".......oooyyyy..................",
+      "..........oo....................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+    ],
+  },
+  329: { // Schlüpfi – EPISCH aus dem Ei: Küken in der Eierschale
+    farben: {"y": "#ffeb3b", "l": "#fff59d", "o": "#ff9800", "s": "#fff8e1", "t": "#ffecb3", "p": "#ffb74d"},
+    bild: [
+      "...............ss...............",
+      "..............ssss..............",
+      ".............ssssss.............",
+      "............ssssssss............",
+      "...........sssssssssss..........",
+      "...........sssssssssss..........",
+      "................................",
+      ".............yyyyyy.............",
+      "...........yyllllllyy...........",
+      "..........yyllllllllyy..........",
+      "..........ylllllllllly..........",
+      ".........yylwellllwelyy.........",
+      ".........yyyeelllleeyyy.........",
+      ".........yyyyllllllyyyy.........",
+      ".........yyyyyooooyyyyy.........",
+      ".......s..yyyssssssysy.....s....",
+      ".......ss.ssssssssssss..s.ss....",
+      "......sssssssssssssssssss.sss...",
+      "........sssssttttttsssss........",
+      ".......ssssttttttttttssss.......",
+      ".......sssttttttttttttsss.......",
+      "......sssttttttttttttttsss......",
+      "......ssttttttttttttttttss......",
+      "......sstttttttttttttpttss......",
+      "......ssttttttttttttttttss......",
+      ".......stttttttttttttttts.......",
+      ".......sstpttttttttttttss.......",
+      "........ssttttttttttttss........",
+      ".........ssttttptttttss.........",
+      "..........sssttttttsss..........",
+      ".............ssssss.............",
+      "................................",
+    ],
+  },
+  330: { // Schalenritter – EPISCH: Küken-Ritter mit Eierschalen-Rüstung
+    farben: {"y": "#ffeb3b", "l": "#fff59d", "o": "#ff9800", "s": "#fff8e1", "p": "#ffb74d", "r": "#e53935", "m": "#cfd8dc"},
+    bild: [
+      "...............rr...............",
+      "..............rrrr..............",
+      "..........ssssssssss............",
+      "........ssssssssssssss..........",
+      ".......ssssssssssssssss.........",
+      ".......ssssssssssssssss.........",
+      ".......sssssssssssssssss........",
+      ".......sssssssssssssssss........",
+      "........sssssssssssssss..mm.....",
+      "........yyswesssswesyy...mm.....",
+      "........yyyeeyyyyeeyyy...mm.....",
+      ".........yyyyooooyyyy....mm.....",
+      ".........yyyyyooyyyyy....mm.....",
+      ".........yyyyyyyyyyyy....mm.....",
+      "...ssss.yyyyyyyyyyyyyy...mm.....",
+      "..ssssssyyyyyyyyyyyyyy...mm.....",
+      ".ssppppssyyyyllllyyyyyy..mm.....",
+      ".sspsspssyyllllllllyyyy..mm.....",
+      ".sppssppsyyllllllllyyyy..mm.....",
+      ".sppssppsyllllllllllyyy..mm.....",
+      ".sppssppsyllllllllllyyy..mm.....",
+      ".sppssppsyllllllllllyyyoooooo...",
+      ".sspsspssyllllllllllyy.oooooo...",
+      ".sspsspssyyllllllllyyy...oo.....",
+      "..ssssss.yyllllllllyy....oo.....",
+      "...ssss...yyyllllyyy.....oo.....",
+      "..........oooyyyyyooo...........",
+      "..........ooo.....ooo...........",
+      "..........ooo.....ooo...........",
+      "..........ooo.....ooo...........",
+      "..........ooo.....ooo...........",
+      "................................",
+    ],
+  },
+  331: { // Frostküken – EPISCH aus dem Ei: flauschiges Eis-Küken
+    farben: {"a": "#b3e5fc", "b": "#e1f5fe", "c": "#0288d1", "o": "#ffb300"},
+    bild: [
+      "................................",
+      "................................",
+      "................................",
+      "................c...............",
+      ".............c..c..c............",
+      "..............c.c.c.............",
+      "............ccccccccc...........",
+      "...............ccc..............",
+      "..............c.c.c.............",
+      ".............c.ac..c............",
+      ".............aaacaa.............",
+      "..........aaaaaaaaaaaa..........",
+      ".........aaaaaaaaaaaaaa.........",
+      ".....aa.aaaaaaaaaaaaaaaa.aa.....",
+      "....aaaaaaaaaaaaaaaaaaaaaaaa....",
+      "....aaaaaaaaabbbbbbaaaaaaaaa....",
+      ".....aaaaaawebbbbbbweaaaaaa.....",
+      "......aaaabeebbbbbbeebaaaa......",
+      "......aaaabbbbbbbbbbbbaaaa......",
+      "......aaabbbbboooobbbbbaaa......",
+      "......aaabbbbbboobbbbbbaaa......",
+      "......aaabbbbbbbbbbbbbbaaa......",
+      ".......aabbbbbbbbbbbbbbaa.......",
+      ".......aaabbbbbbbbbbbbaaa.......",
+      "........aabbbbbbbbbbbbaa........",
+      ".......aaaabbbbbbbbbbaaaa.......",
+      ".......aaaaaabbbbbbaaaaaa.......",
+      "........aa..ooaaaaaoo.aa........",
+      "............oo.....oo...........",
+      "............oo.....oo...........",
+      "............oo.....oo...........",
+      "................................",
+    ],
+  },
+  332: { // Schneefalke – EPISCH: weißer Falke mit Eisflügeln
+    farben: {"a": "#eceff1", "b": "#ffffff", "c": "#4fc3f7", "o": "#ffb300"},
+    bild: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "c.............aaaa............c.",
+      "cc..........aaaaaaaa.........cc.",
+      ".ccc........aaaaaaaa........ccc.",
+      ".cccc.......aweaaawe......cccc..",
+      ".ccacc......aeeaaaee.....cccac..",
+      ".ccaaccc....aaaaaaaa....cccaac..",
+      "..ccaaacc...aaaooaaa...ccaaacc..",
+      "..ccaaaaccc..aaooaa..cccaaaacc..",
+      "..ccaaaaacccaaaaaaaacccaaaaac...",
+      "..ccaaaaaaacaaaaaaaacaaaaaaac...",
+      "...ccaaaaaaaaabbbbaaaaaaaaacc...",
+      "...ccaaaaaaaaabbbbaaaaaaaaacc...",
+      "...ccaaaaa.aabbbbbbaa.aaaaacc...",
+      "...cccaaa..aabbbbbbaa..aaacc....",
+      "....cca....aabbbbbbaa....acc....",
+      "....c......aabbbbbbaa......c....",
+      "............abbbbbba............",
+      "............abbbbbba............",
+      ".............abbbba.............",
+      ".............cccccc.............",
+      ".............oocccoo............",
+      ".............oocccoo............",
+      ".............oocccoo............",
+      "...............cc...............",
+      "...............cc...............",
+      "................................",
+      "................................",
+      "................................",
+    ],
+  },
+  333: { // Kristallküken – EPISCH aus dem Ei: Küken mit Kristall
+    farben: {"a": "#ba68c8", "b": "#e1bee7", "c": "#00e5ff", "f": "#e0f7fa", "o": "#ffb300"},
+    bild: [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "...............cc...............",
+      "...............cc...............",
+      "..............cfcc..............",
+      "..............cfcc..............",
+      "..............cfcc..............",
+      ".............cffccc.............",
+      ".............aaaaaa.............",
+      "...........aaaaaaaaaa...........",
+      ".........aaaaaaaaaaaaaa.........",
+      ".........aaaaaaaaaaaaaa.........",
+      "........aaaweaaaaaaweaaa........",
+      ".......aaaaeebbbbbbeeaaaa.......",
+      ".......aaaaabbbbbbbbaaaaa.......",
+      ".....aaaaaabbbbbbbbbbaaaaaa.....",
+      "....aaaaaabbbboooobbbbaaaaaa....",
+      "....aaaaaabbbbboobbbbbaaaaaa....",
+      "...aaaaaaabbbbbbbbbbbbaaaaaaa...",
+      ".....aaaaabbbbbbbbbbbbaaaaa.....",
+      ".........aabbbbbbbbbbaa.........",
+      ".........aaabbbbbbbbaaa.........",
+      "...........aabbbbbbaa...........",
+      "............ooaaaaaoo...........",
+      "............oo.....oo...........",
+      "............oo.....oo...........",
+      "............oo.....oo...........",
+      "................................",
+    ],
+  },
+  334: { // Orakeleule – EPISCH: Eule mit drittem Auge
+    farben: {"a": "#5e35b1", "b": "#9575cd", "c": "#00e5ff", "o": "#ffb300", "s": "#fff59d"},
+    bild: [
+      "................................",
+      "................................",
+      ".........a............a.........",
+      "........aa............aa........",
+      "........aaa..........aaa........",
+      "........aaa..........aaa........",
+      ".......aaaaa.aaaaaa.aaaaa.......",
+      ".......aaa.aaaaccaaaa.aaa.......",
+      ".........aaaaaaccaaaaaa.........",
+      "........awwwwaaaaaawwwwa........",
+      ".......awwwwwwaaaawwwwwwa.......",
+      ".......wwweewwwaawwweewww.......",
+      "......awweweewwbbwweweewwa......",
+      "......awweeeewwbbwweeeewwa......",
+      ".....aawwweewwwbbwwweewwwaa.....",
+      ".....aaawwwwwwbbbbwwwwwwaaa.....",
+      ".....aaaawwwwbboobbwwwwaaaa.....",
+      ".....aaaabbbbbboobbbbbbaaaa.....",
+      ".....aaaabbbbbbbbbbbbbbaaaa.....",
+      ".....aaaabbbbbbbbbbbbbbaaaa.....",
+      ".....asaabbbbbbbbbbbbbbaaaa.....",
+      ".....aaaabbbbbbbbbbbbbbaasa.....",
+      "......aaabbbbbbbbbbbbbbaaa......",
+      "......aaaabbbbbbbbbbbbaaaa......",
+      ".......aaabbbbbbbbbbbbaaa.......",
+      ".......asaabbbbbbbbbbaaaa.......",
+      "........aaaabbbbsbbbaaaas.......",
+      ".........aaaaabbbbaaaaa.........",
+      "...........aaaaaaaaaa...........",
+      "............oooaaaooo...........",
+      "............ooo...ooo...........",
+      "................................",
+    ],
+  },
+
 };
 
 
@@ -7329,9 +8126,9 @@ function mischeFarbe(a, b, anteil) { // Farbe a mit Farbe b mischen (anteil = wi
   const [p, q] = [z(a.length === 4 ? "#" + [...a.slice(1)].map(c => c + c).join("") : a), z(b)];
   return "#" + p.map((v, i) => Math.round(v + (q[i] - v) * anteil).toString(16).padStart(2, "0")).join("");
 }
-function monsterRaster(id) {
+function monsterRaster(id, eigeneDaten = null) {
   const m = typeof MONSTER !== "undefined" ? MONSTER.find(x => x.id === id) : null;
-  const daten = bildDaten(id), stufe = m?.legendaer ? 4 : entwicklungsStufe(id); // Legendäre leuchten und funkeln wie Endformen
+  const daten = eigeneDaten || bildDaten(id), stufe = m?.legendaer ? 4 : entwicklungsStufe(id); // Legendäre leuchten und funkeln wie Endformen
   const typFarbe = (typeof TYPFARBE !== "undefined" && m && TYPFARBE[m.typ]) || "#fff59d";
   const N = 32, R = 2, G = N + 2 * R; // 32 Pixel + Rand für Umrandung und Aura
   const zeilen = daten.bild.length >= 32 ? daten.bild.map(z => z.padEnd(32, ".")) : scale2x(daten.bild.map(z => z.padEnd(16, ".")));
@@ -7382,6 +8179,99 @@ function monsterRaster(id) {
   if (stufe >= 4)
     for (const [x, y] of [[0, 4], [34, 9], [2, 31], [35, 25], [33, 34]]) raster[y][x] = ["#ffffff", 1];
   return raster;
+}
+// ---------------------------------------------------------------------
+// Eigene Bilder für einzelne Monster: KOMBINIERT (Mischung aus zwei Monstern) und mit AUFWERTUNGEN (Rüstungsteile)
+// ---------------------------------------------------------------------
+function zeilen32(id) { // das Bild immer als 32 x 32 Zeichen
+  const d = bildDaten(id);
+  return { farben: { e: "#1a1a24", w: "#ffffff", ...d.farben },
+    bild: d.bild.length >= 32 ? d.bild.map(z => z.padEnd(32, ".").slice(0, 32)) : scale2x(d.bild.map(z => z.padEnd(16, "."))) };
+}
+const ZUSATZ_ZEICHEN = "0123456789!#$%&*+-=?@^~"; // freie Zeichen für die Farben vom zweiten Monster
+function haeufigsteFarben(bild) {
+  const n = {};
+  for (const z of bild) for (const c of z) if (c !== "." && c !== "e" && c !== "w") n[c] = (n[c] || 0) + 1;
+  return Object.keys(n).sort((x, y) => n[y] - n[x]);
+}
+function kombiDaten(idA, idB) {
+  // Körper vom ersten Monster. Vom zweiten kommen die Teile dazu, die oben über den Körper hinausragen
+  // (Ohren, Hörner, Flügel, Mähne …) – in seinen Farben. Und die zweite Farbe vom ersten wird zur Hauptfarbe vom zweiten.
+  const A = zeilen32(idA), B = zeilen32(idB);
+  const farben = { ...A.farben }, umbenannt = {};
+  haeufigsteFarben(B.bild).forEach((c, i) => { if (i < ZUSATZ_ZEICHEN.length) { umbenannt[c] = ZUSATZ_ZEICHEN[i]; farben[ZUSATZ_ZEICHEN[i]] = B.farben[c]; } });
+  const fa = haeufigsteFarben(A.bild), fb = haeufigsteFarben(B.bild);
+  if (fa[1] && fb[0]) farben[fa[1]] = B.farben[fb[0]];           // Muster/Flecken in der Farbe vom zweiten
+  if (fa[0] && fb[0]) farben[fa[0]] = mischeFarbe(A.farben[fa[0]], B.farben[fb[0]], fa[1] ? 0.35 : 0.5); // Körperfarbe: halb-halb gemischt
+  if (fa[2] && fb[1]) farben[fa[2]] = B.farben[fb[1]];
+  const reihen = A.bild.map((z, y) => [...z].some(c => c !== ".") ? y : -1).filter(y => y >= 0);
+  const oben = reihen[0] ?? 0, unten = reihen[reihen.length - 1] ?? 31, mitte = Math.round((oben + unten) / 2);
+  const bild = A.bild.map((z, y) => [...z].map((c, x) => {
+    if (c !== ".") return c;
+    const b = B.bild[y][x];
+    if (b === "." || b === "e" || b === "w" || y > mitte) return ".";
+    return umbenannt[b] || ".";
+  }).join(""));
+  return { farben, bild };
+}
+function mitTeilen(daten, teile) { // Rüstungsteile auf das Bild malen (sie folgen der Form vom Monster)
+  const bild = daten.bild.map(z => [...z]), farben = { ...daten.farben };
+  const voll = (x, y) => bild[y] && bild[y][x] && bild[y][x] !== ".";
+  const setze = (x, y, c) => { if (y >= 0 && y < 32 && x >= 0 && x < 32) bild[y][x] = c; };
+  const reihen = bild.map((z, y) => z.some(c => c !== ".") ? y : -1).filter(y => y >= 0);
+  if (!reihen.length) return daten;
+  const oben = reihen[0], unten = reihen[reihen.length - 1];
+  const augen = bild.map((z, y) => z.some(c => c === "e" || c === "w") ? y : -1).filter(y => y >= 0);
+  const augeOben = augen.length ? augen[0] : oben + 5, augeUnten = augen.length ? augen[augen.length - 1] : oben + 6;
+  const mitte = Math.max(Math.round((oben + unten) / 2), augeUnten + 3);
+  const rand = (y) => { const xs = bild[y].map((c, x) => c !== "." ? x : -1).filter(x => x >= 0); return xs.length ? [xs[0], xs[xs.length - 1]] : null; };
+  const zeichen = { kopf: ["Q", "R"], koerper: ["S", "T"], ruecken: ["U", "Y"], waffe: ["V", "X"] };
+  for (const a of teile) {
+    const [f, h] = zeichen[a.slot]; farben[f] = a.farbe; farben[h] = a.hell;
+    const innen = (x, y) => voll(x, y) && bild[y][x] !== "e" && bild[y][x] !== "w";
+    if (a.slot === "kopf") { // Helm: die obersten Reihen, mit hellem Rand und einem Kamm obendrauf
+      const bis = Math.max(oben + 3, augeOben - 1); // der Helm geht bis knapp über die Augen
+      for (let y = oben; y <= bis; y++) for (let x = 0; x < 32; x++) if (innen(x, y)) setze(x, y, y === bis ? h : (y === oben || !innen(x - 1, y) || !innen(x + 1, y)) ? h : f);
+      const r = rand(oben); if (r) { const m = Math.round((r[0] + r[1]) / 2); for (let y = oben - 3; y < oben; y++) { setze(m, y, f); setze(m + 1, y, h); } }
+    }
+    if (a.slot === "koerper") { // Brustpanzer: ein Band in der Mitte, mit Nieten
+      for (let y = mitte - 2; y <= mitte + 4; y++) for (let x = 0; x < 32; x++) if (innen(x, y)) setze(x, y, (y === mitte - 2) ? h : f);
+      for (let x = 0; x < 32; x += 4) if (innen(x, mitte + 1)) setze(x, mitte + 1, h);
+    }
+    if (a.slot === "ruecken") { // Flügel/Stacheln an beiden Seiten
+      for (let i = 0; i < 3; i++) {
+        const y = oben + 4 + i * 3, r = rand(Math.min(unten, y)); if (!r) continue;
+        for (let d = 1; d <= 4 - i; d++) { setze(r[0] - d, y - Math.floor(d / 2), d === 1 ? h : f); setze(r[1] + d, y - Math.floor(d / 2), d === 1 ? h : f);
+          setze(r[0] - d, y - Math.floor(d / 2) + 1, f); setze(r[1] + d, y - Math.floor(d / 2) + 1, f); }
+      }
+    }
+    if (a.slot === "waffe") { // Schwert/Schild an der Seite
+      const y0 = mitte, r = rand(y0) || [8, 24], x0 = Math.min(30, r[1] + 1);
+      for (let y = y0 - 7; y <= y0 + 5; y++) { setze(x0, y, h); setze(x0 + 1, y, f); }
+      for (let x = x0 - 2; x <= x0 + 3; x++) setze(x, y0 + 2, f);
+      setze(x0, y0 - 8, h); setze(x0 + 1, y0 + 6, f); setze(x0, y0 + 6, f);
+    }
+  }
+  return { farben, bild: bild.map(z => z.join("")) };
+}
+const _eigeneBilder = {};
+function monsterBildURLFuer(t) { // Bild für genau dieses Monster (mit Mischung und Aufwertungen)
+  const mit = (t.mit || []).filter(id => id !== t.art), b = mit[mit.length - 1];
+  const teile = typeof teileVon === "function" ? teileVon(t) : [];
+  if (!b && !teile.length) return monsterBildURL(t.art);
+  const schluessel = t.art + "|" + (b || "") + "|" + (t.teile || []).slice().sort().join(",");
+  if (_eigeneBilder[schluessel]) return _eigeneBilder[schluessel];
+  let daten = b ? kombiDaten(t.art, b) : zeilen32(t.art);
+  if (teile.length) daten = mitTeilen(daten, teile);
+  const raster = monsterRaster(t.art, daten), G = raster.length;
+  const c = document.createElement("canvas"); c.width = c.height = G;
+  const k = c.getContext("2d");
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const p = raster[y][x]; if (!p) continue; k.globalAlpha = p[1]; k.fillStyle = p[0]; k.fillRect(x, y, 1, 1); }
+  return (_eigeneBilder[schluessel] = c.toDataURL());
+}
+function monsterBildVon(t, groesse = "mittel", extraKlasse = "") { // wie monsterBild, aber für ein bestimmtes Monster aus deinem Team
+  const url = monsterBildURLFuer(t);
+  return monsterBild(t.art, groesse, extraKlasse).replace(monsterBildURL(t.art), url);
 }
 const _bildSpeicher = {};
 function monsterBildURL(id) {
@@ -8141,6 +9031,46 @@ const MONSTER = [
     attacken: [A("Königsschnitt", "Stahl", 15, 0.85), A("Doppelklinge", "Kampf", 14, 0.9)] },
   { id: 314, name: "Werkzeugtitan",   emoji: "🧰", typ: "Stahl",   leben: 96, selten: 0,  region: 6, legendaer: true, riesig: true, nurEigene: true,
     attacken: [A("Werkzeugsturm", "Stahl", 24, 0.85), A("Titanhammer", "Kampf", 22, 0.9), A("Kreissägensturm", "Stahl", 26, 0.8)] },
+  // ----- Ei-Monster: gibt es nur aus legendären und mythischen Eiern (in der Brutstation im KIT ausbrüten)
+  { id: 315, name: "Glutgreif",       emoji: "🦅", typ: "Feuer",   leben: 70, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Greifenglut", "Feuer", 20, 0.9), A("Flammenschwinge", "Flug", 18, 0.95), A("Greifensturm", "Feuer", 24, 0.8)] },
+  { id: 316, name: "Flutleviathan",   emoji: "🐍", typ: "Wasser",  leben: 74, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Leviathanflut", "Wasser", 20, 0.9), A("Tiefseestrudel", "Wasser", 24, 0.8), A("Schuppenpanzer-Stoß", "Drache", 18, 0.95)] },
+  { id: 317, name: "Donnerhirsch",    emoji: "🦌", typ: "Elektro", leben: 68, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Hirschdonner", "Elektro", 20, 0.9), A("Geweihblitz", "Elektro", 24, 0.8), A("Hufgewitter", "Kampf", 18, 0.95)] },
+  { id: 318, name: "Ovumion",         emoji: "🥚", typ: "Psycho",  leben: 82, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true,
+    attacken: [A("Schalenbruch", "Psycho", 22, 0.95), A("Urknall", "Psycho", 28, 0.8), A("Sternenschale", "Licht", 20, 1)] },
+  { id: 319, name: "Sternwal",        emoji: "🐋", typ: "Licht",   leben: 86, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true, riesig: true,
+    attacken: [A("Sternenflut", "Licht", 22, 0.95), A("Walgesang", "Psycho", 20, 1), A("Milchstraßenwelle", "Wasser", 28, 0.8)] },  { id: 320, name: "Frostlöwe",       emoji: "🦁", typ: "Eis",     leben: 72, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Eismähne", "Eis", 20, 0.9), A("Frostgebrüll", "Eis", 24, 0.8), A("Löwensprung", "Kampf", 18, 0.95)] },
+  { id: 321, name: "Waldschildus",    emoji: "🐢", typ: "Pflanze", leben: 80, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Baumkronenhieb", "Pflanze", 20, 0.9), A("Urwaldbeben", "Gestein", 18, 0.95), A("Weltenbaum", "Pflanze", 24, 0.8)] },
+  { id: 322, name: "Kristallon",      emoji: "💎", typ: "Gestein", leben: 76, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Kristallfaust", "Gestein", 20, 0.9), A("Prismastrahl", "Licht", 18, 0.95), A("Kristallsplitter-Sturm", "Gestein", 24, 0.8)] },
+  { id: 323, name: "Nachtmähne",      emoji: "🐴", typ: "Geist",   leben: 70, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Geistergalopp", "Geist", 20, 0.9), A("Schattenmähne", "Geist", 24, 0.8), A("Nachthufschlag", "Kampf", 18, 0.95)] },
+  { id: 324, name: "Toxikobra",       emoji: "🐍", typ: "Gift",    leben: 70, selten: 0,  region: 6, legendaer: true, ausEi: true,
+    attacken: [A("Kobrabiss", "Gift", 20, 0.9), A("Giftnebel-Schild", "Gift", 24, 0.8), A("Schlangenblick", "Psycho", 18, 0.95)] },
+  { id: 325, name: "Chronofalter",    emoji: "🦋", typ: "Psycho",  leben: 84, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true,
+    attacken: [A("Zeitstopp", "Psycho", 22, 0.95), A("Uhrwerkwirbel", "Psycho", 28, 0.8), A("Flügelschlag der Zeit", "Flug", 20, 1)] },
+  { id: 326, name: "Lunarion",        emoji: "🌙", typ: "Licht",   leben: 82, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true,
+    attacken: [A("Mondstrahl", "Licht", 22, 0.95), A("Vollmondsprung", "Normal", 20, 1), A("Mondfinsternis", "Geist", 28, 0.8)] },
+  { id: 327, name: "Urdrache",        emoji: "🐲", typ: "Drache",  leben: 90, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true, riesig: true,
+    attacken: [A("Urzeitfeuer", "Feuer", 22, 0.95), A("Drachenzorn der Urzeit", "Drache", 28, 0.8), A("Goldschuppen", "Stahl", 20, 1)] },
+  { id: 328, name: "Iridia",          emoji: "🌈", typ: "Flug",    leben: 84, selten: 0,  region: 6, legendaer: true, mythisch: true, ausEi: true, nurEigene: true,
+    attacken: [A("Regenbogenstrahl", "Licht", 22, 0.95), A("Federsturm", "Flug", 28, 0.8), A("Farbenwirbel", "Psycho", 20, 1)] },
+  { id: 329, name: "Schlüpfi",        emoji: "🐣", typ: "Normal",  leben: 32, selten: 0,  region: 6, ausEi: true, wird: { id: 330, stufe: 30 },
+    attacken: [A("Schalenwurf", "Normal", 9), A("Pieps-Attacke", "Normal", 7, 1), A("Eierkopfstoß", "Normal", 13, 0.85)] },
+  { id: 330, name: "Schalenritter",   emoji: "🛡️", typ: "Normal",  leben: 56, selten: 0,  region: 6, ausEi: true,
+    attacken: [A("Schalenschwert", "Normal", 18, 0.9), A("Rittersturm", "Kampf", 16, 0.95), A("Schalenschild-Stoß", "Normal", 22, 0.8)] },
+  { id: 331, name: "Frostküken",      emoji: "🐥", typ: "Eis",     leben: 30, selten: 0,  region: 6, ausEi: true, wird: { id: 332, stufe: 30 },
+    attacken: [A("Schneeflöckchen", "Eis", 9), A("Kükenpicker", "Flug", 7, 1), A("Frostpiepser", "Eis", 13, 0.85)] },
+  { id: 332, name: "Schneefalke",     emoji: "🦅", typ: "Eis",     leben: 54, selten: 0,  region: 6, ausEi: true,
+    attacken: [A("Eisflügel", "Eis", 18, 0.9), A("Sturzflug im Schnee", "Flug", 16, 0.95), A("Blizzardschwinge", "Eis", 22, 0.8)] },
+  { id: 333, name: "Kristallküken",   emoji: "🐤", typ: "Psycho",  leben: 30, selten: 0,  region: 6, ausEi: true, wird: { id: 334, stufe: 30 },
+    attacken: [A("Kristallblick", "Psycho", 9), A("Glitzerpicker", "Normal", 7, 1), A("Gedankenpieps", "Psycho", 13, 0.85)] },
+  { id: 334, name: "Orakeleule",      emoji: "🦉", typ: "Psycho",  leben: 56, selten: 0,  region: 6, ausEi: true,
+    attacken: [A("Drittes Auge", "Psycho", 18, 0.9), A("Sternenflug", "Flug", 16, 0.95), A("Orakelspruch", "Psycho", 22, 0.8)] },
 ];
 for (const m of MONSTER) m.region ??= 0;
 
@@ -8192,9 +9122,9 @@ const BEKANNTE_HAEUSER = [
 const HAUS_SYMBOL = { schule: "🏫", fahrschule: "🚲", konzert: "🎵", theater: "🎭", kino: "🎬", hotel: "🏨", markt: "🛒", apotheke: "💊", kiosk: "🗞️", baeckerei: "🥐", museum: "🦕", bibliothek: "📚", mensa: "🍽️" };
 // Was es in welchem Laden gibt (Supermärkte haben alles)
 const SORTIMENT = {
-  apotheke:  ["traenke", "supertraenke", "vollheiler", "beleber"],
-  kiosk:     ["kugeln", "superkugeln", "kraftriegel", "schreck", "locke"],
-  baeckerei: ["bonbons", "kraftriegel", "traenke"],
+  apotheke:  ["beerensaft", "traenke", "supertraenke", "vollheiler", "gruppentrank", "beleber", "superbeleber", "schutzschild"],
+  kiosk:     ["kugeln", "superkugeln", "nachtkristall", "tauchkristall", "heilkristall", "kraftriegel", "zielbrille", "rauchbombe", "schreck", "locke", "superschreck", "superlocke"],
+  baeckerei: ["beerensaft", "bonbons", "megabonbon", "sternenbonbon", "kraftriegel", "traenke"],
 };
 const HAUS_FARBE = { schule: "#1565c0", fahrschule: "#2e7d32", konzert: "#6a1b9a", theater: "#b71c1c", kino: "#212121", hotel: "#00897b", markt: "#f9a825",
   apotheke: "#43a047", kiosk: "#ef6c00", baeckerei: "#8d6e63", museum: "#5d4037", bibliothek: "#283593", mensa: "#e65100" };
@@ -8577,6 +9507,28 @@ NPCS.push(
 );
 // Die Kombinier-Maschine im Hochspannungslabor (ebenfalls ganz hinten)
 NPCS.push({ id: "kombi_maschine", name: "Kombinier-Maschine", region: 6, lat: 49.01205, lon: 8.41232, kombi: true, aussehen: L("#90a4ae", "#455a64", "#455a64", "#263238", null) });
+NPCS.push({ id: "brutstation", name: "Brutstation", region: 6, lat: 49.01160, lon: 8.41300, brut: true, aussehen: L("#fff3e0", "#ffcc80", "#ffcc80", "#8d6e63", null) });
+// Die Gebiets-Geschichten (Zoostadt, Innenstadt, Akademieviertel): Auftraggeber und Bosse (ganz hinten, damit alle alten Plätze gleich bleiben)
+NPCS.push(
+  { id: "gs_zoo_wiesel", name: "Zoodirektorin Wiesel", region: 2, lat: 49.00075, lon: 8.40050, gebietGeber: "zoo", aussehen: L("#f2c49b", "#6d4c41", "#2e7d32", "#5d4037", "#827717"),
+    text: "Danke, dass du den Zoo gerettet hast! Alle Monster sind wieder in ihren Gehegen." },
+  { id: "gs_zoo_krallmann", name: "Tierfänger Krallmann", region: 2, lat: 49.00420, lon: 8.39640, gebietBoss: "zoo", aussehen: L("#e0ac69", "#3e2723", "#795548", "#33691e", "#4e342e"),
+    team: [[107, 24], [159, 25], [122, 26], [87, 28]], preis: 700,
+    vorher: "Du hast meine Ausreißer zurückgebracht?! Ich habe die Gehege extra aufgemacht, um die seltenen Zoo-Monster einzufangen und teuer zu verkaufen! Und jetzt nehme ich mir DEINE!",
+    nachher: "Grrr … schon gut, ich lasse die Zoo-Monster in Ruhe. Hier, nimm den Schlüssel für die Gehege zurück." },
+  { id: "gs_stadt_faecher", name: "Bürgermeisterin Fächer", region: 3, lat: 49.00880, lon: 8.40350, gebietGeber: "stadt", aussehen: L("#f5d0b5", "#9e9e9e", "#1a237e", "#212121", null, { langeHaare: true }),
+    text: "Der goldene Stadtschlüssel ist wieder da! Ganz Karlsruhe ist dir dankbar." },
+  { id: "gs_stadt_elster", name: "Meisterdieb Elster", region: 3, lat: 49.00850, lon: 8.39660, gebietBoss: "stadt", aussehen: L("#f2c49b", "#212121", "#212121", "#212121", "#eceff1"),
+    team: [[21, 27], [22, 28], [27, 29], [62, 31]], preis: 900,
+    vorher: "Hihihi! Du bist meinen Federn, Fußspuren und Zetteln gefolgt? Schlau! Aber den goldenen Stadtschlüssel bekommst du nie – meine Vogel-Monster lieben alles, was glänzt!",
+    nachher: "Krah! Gut, gut … hier ist der Schlüssel. Ich klaue nie wieder etwas. Ehrenwort. Fast." },
+  { id: "gs_akad_palette", name: "Professorin Palette", region: 4, lat: 49.01250, lon: 8.39150, gebietGeber: "akad", aussehen: L("#e0ac69", "#c2185b", "#f5f5f5", "#37474f", null, { langeHaare: true }),
+    text: "Alle Bilder hängen wieder ruhig an der Wand. Das war Kunst – und du warst die Rettung!" },
+  { id: "gs_akad_pinselbart", name: "Bilderzauberer Pinselbart", region: 4, lat: 49.01100, lon: 8.39400, gebietBoss: "akad", aussehen: L("#f5d0b5", "#eceff1", "#6a1b9a", "#311b92", "#6a1b9a"),
+    team: [[182, 31], [48, 32], [191, 32], [207, 34], [197, 35]], preis: 1100,
+    vorher: "Mit meinem Zauberpinsel erwacht jedes Bild zum Leben! Die ganze Kunstakademie wird MEIN Museum der lebendigen Monster! Und du wirst mein nächstes Kunstwerk!",
+    nachher: "Mein Zauberpinsel … zerbrochen! Na gut. Vielleicht male ich ab jetzt einfach ganz normale Bilder." },
+);
 
 // Preise im Laden (in Münzen)
 // Alle Gegenstände (Items): Preis im Laden, was sie tun und wo man sie benutzen kann
@@ -8593,23 +9545,50 @@ const ITEMS = {
   kraftriegel:   { name: "Kraftriegel",    preis: 40,  wo: "kampf",  kraft: 1.5,  text: "Im Kampf: die Attacken deines Partners sind 50 % stärker." },
   schreck:       { name: "Monsterschreck", preis: 60,  wo: "karte",  schreck: 150, text: "150 Schritte lang kommen keine wilden Monster." },
   locke:         { name: "Monsterlocke",   preis: 60,  wo: "karte",  locke: 150,  text: "150 Schritte lang kommen viel mehr wilde Monster." },
+  // ----- neue Items
+  nachtkristall: { name: "Nachtkristall",  preis: 70,  wo: "kampf",  fang: 0, nachtFang: 0.4, farbe: "#7986cb", text: "Fängt nachts viel leichter (🌙)." },
+  tauchkristall: { name: "Tauchkristall",  preis: 70,  wo: "kampf",  fang: 0, typFang: ["Wasser", "Eis"], farbe: "#4fc3f7", text: "Fängt Wasser- und Eis-Monster viel leichter." },
+  heilkristall:  { name: "Heilkristall",   preis: 60,  wo: "kampf",  fang: 0.1, fangHeilt: true, farbe: "#f48fb1", text: "Das gefangene Monster ist sofort ganz gesund." },
+  beerensaft:    { name: "Beerensaft",     preis: 15,  wo: "beides", heilt: 8,    text: "Heilt 8 Lebenspunkte. Billig und lecker!" },
+  gruppentrank:  { name: "Gruppentrank",   preis: 160, wo: "karte",  teamHeilt: 30, text: "Heilt ALLE Monster im Team um 30 Lebenspunkte." },
+  superbeleber:  { name: "Superbeleber",   preis: 300, wo: "karte",  belebt: true, voll: true, text: "Weckt ein erschöpftes Monster mit allen Lebenspunkten auf." },
+  schutzschild:  { name: "Schutzschild",   preis: 80,  wo: "kampf",  schutz: 0.35, text: "Im Kampf: dein Partner bekommt 35 % weniger Schaden." },
+  zielbrille:    { name: "Zielbrille",     preis: 60,  wo: "kampf",  zielen: 0.2, text: "Im Kampf: die Attacken deines Partners treffen viel öfter." },
+  rauchbombe:    { name: "Rauchbombe",     preis: 40,  wo: "kampf",  flucht: true, text: "Puff! Du entkommst sicher aus jedem Kampf gegen wilde Monster." },
+  megabonbon:    { name: "Mega-Bonbon",    preis: 320, wo: "karte",  ep: 150,     text: "Gibt einem Monster 150 EP!" },
+  sternenbonbon: { name: "Sternenbonbon",  preis: 800, wo: "karte",  stufeHoch: true, text: "Ein Monster steigt sofort eine Stufe auf." },
+  kraftpulver:   { name: "Kraftpulver",    preis: 500, wo: "karte",  stark: 1,    text: "Macht ein Monster für immer etwas stärker (✨ +1, höchstens 10-mal)." },
+  superschreck:  { name: "Super-Schreck",  preis: 140, wo: "karte",  schreck: 400, text: "400 Schritte lang kommen keine wilden Monster." },
+  superlocke:    { name: "Super-Locke",    preis: 140, wo: "karte",  locke: 400,  text: "400 Schritte lang kommen viel mehr wilde Monster." },
 };
-// Pixel-Bilder der Items (8 x 8): k = dunkle Umrandung, w = weiß, die anderen Buchstaben stehen in "f"
-const KRISTALL = ["...kk...", "..klrk..", ".klllrk.", "klwllrrk", "kllllrrk", ".kllrrk.", "..klrk..", "...kk..."]; // ein Edelstein
-const FLASCHE = ["...cc...", "..kkkk..", "...kk...", "..kllk..", ".kllllk.", ".klwllk.", ".kllllk.", "..kkkk.."];
-const DOSE = ["..nn....", "..kk....", ".kssk...", ".kssk...", ".kwsk...", ".kssk...", ".kssk...", ".kkkk..."];
+// Pixel-Bilder der Items (32 x 32 mit Licht und Schatten, erzeugt von werkzeuge/item_bilder.py).
+// Die dunkle Umrandung malt das Spiel automatisch um jedes Bild herum.
 const ITEM_BILDER = {
-  kugeln:        { f: { l: "#4dd0e1", r: "#00838f", k: "#006064" }, bild: KRISTALL },
-  superkugeln:   { f: { l: "#81c784", r: "#2e7d32", k: "#1b5e20" }, bild: KRISTALL },
-  meisterkugeln: { f: { l: "#ffd54f", r: "#ff8f00", k: "#e65100" }, bild: KRISTALL },
-  traenke:       { f: { c: "#8d6e63", l: "#f06292" }, bild: FLASCHE },
-  supertraenke:  { f: { c: "#8d6e63", l: "#42a5f5" }, bild: FLASCHE },
-  vollheiler:    { f: { c: "#8d6e63", l: "#ffca28" }, bild: FLASCHE },
-  beleber:       { f: { y: "#fdd835", o: "#ffb300" }, bild: ["...yy...", "..yooy..", ".yowooy.", "yooooooy", ".yooooy.", "..yooy..", "...yy...", "........"] },
-  bonbons:       { f: { p: "#ec407a", c: "#ffb74d" }, bild: ["........", "p......p", "pp.cc.pp", "ppcwccpp", "ppccccpp", "pp.cc.pp", "p......p", "........"] },
-  kraftriegel:   { f: { b: "#4e342e", c: "#8d6e63", r: "#e53935" }, bild: ["........", "........", ".bbbbbb.", "bcccccrb", "bcccccrb", ".bbbbbb.", "........", "........"] },
-  schreck:       { f: { n: "#9e9e9e", s: "#43a047" }, bild: DOSE },
-  locke:         { f: { n: "#9e9e9e", s: "#f06292" }, bild: DOSE },
+  kugeln: { f: {"a": "#86d1db", "b": "#4fbcca", "c": "#1a6575", "d": "#23abbd", "e": "#1e8495", "f": "#a5e7f0", "g": "#7ddde9", "h": "#3a7c89", "i": "#5cd4e3", "j": "#49a3b1", "l": "#9de5ee", "m": "#47cfe0", "n": "#26c6da", "o": "#3cccde", "p": "#1f8fa1", "q": "#b3ebf2", "r": "#ffffff"}, bild: ["................................", ".........................r......", ".........................r......", ".......................rrrrr....", ".........ffffgggggggggh..r......", "........rrrrgggmmgggiinn.r......", ".......rrlgggggmmgiiiinnn.......", "......lrlllgiimmmiiiinnnnn......", ".....lrllllliimmmmiinnnnnnn.....", "....lrlllllliimmmmijnnnnnnnn....", "...llrlllllllmmmmmmnnnnnnnnnn...", "...qqqqqqqqqqqqqqqqqqqqqqqqqqq..", "....ooooooooonnnnnnppppppppp....", ".....oooooooonnnnnnpppppppp.....", "......oooooooonnnnpppppppp......", "......oooooooonnnnpppppppp......", ".......ooooooonnnnppppppp.......", ".......roooooonnnnpppppp........", "........oooooonnnnpppppp........", ".........ooooonnnnppppp.........", "..........ooooonnppppp..........", "...........oooonnpppp...........", "...........oooonnpppp...........", "............ooonnppp............", ".............oonnpp.............", ".............oonnpp.............", "..............oopp..............", "...............op...............", "................................", "................................", "................................", "................................"] },
+  superkugeln: { f: {"a": "#93bf96", "b": "#62a167", "c": "#285330", "d": "#3b8a41", "e": "#306c38", "f": "#b1d8b3", "g": "#8ec691", "h": "#466c4d", "i": "#72b875", "j": "#5a8e5f", "l": "#aad4ac", "m": "#5fae63", "n": "#43a047", "o": "#56aa59", "p": "#34753a", "q": "#bddebf", "r": "#ffffff", "s": "#fff7b4", "t": "#fff491", "u": "#938c4e", "v": "#fff176", "x": "#c3b960"}, bild: ["................................", ".........................r......", ".........................r......", ".......................rrrrr....", ".........ffffgggggggggh..r......", "........rrrrgggmmgggiinn.r......", ".......rrlgggggmmgiiiinnn.......", "......lrlllgiimmmiiiinnnnn......", ".....lrllllliimmmmiinnnnnnn.....", "....lrlllllliimmmmijnnnnnnnn....", "...llrlllllllmmmmmmnnnnnnnnnn...", "...qqqqqqqqqqqqqqqqqqqqqqqqqqq..", "....ooooooooonnnnnnppppppppp....", ".....oooooooonsstunpppppppp.....", "......ooooooossrrvuppppppp......", "......ooooooosrrrruppppppp......", ".......ooooootrrrrupppppp.......", ".......rooooouvrrxuppppp........", "........oooooouuuupppppp........", ".........ooooonnnnppppp.........", "..........ooooonnppppp..........", "...........oooonnpppp...........", "...........oooonnpppp...........", "............ooonnppp............", ".............oonnpp.............", ".............oonnpp.............", "..............oopp..............", "...............op...............", "................................", "................................", "................................", "................................"] },
+  meisterkugeln: { f: {"a": "#ebc875", "b": "#e2af36", "c": "#805c0f", "d": "#db9b04", "e": "#a8780a", "f": "#ffe096", "g": "#ffd166", "h": "#937430", "i": "#ffc640", "j": "#c39837", "l": "#ffdd8c", "m": "#ffbe26", "n": "#ffb300", "o": "#ffbb1a", "p": "#b78208", "q": "#ffe4a6", "r": "#ffffff", "s": "#ea615d", "t": "#f19290", "u": "#e53935", "v": "#85272a", "x": "#b02f2f", "y": "#fff59d"}, bild: ["...............ss...............", "...........t..ssrv..v....r......", "..........ssv.uuuv.xxv...r......", "..........vyvvvvyvvvvy.rrrrr....", ".........ffffgggggggggh..r......", "........rrrrgggmmgggiinn.r......", ".......rrlgggggmmgiiiinnn.......", "......lrlllgiimmmiiiinnnnn......", ".....lrllllliimmmmiinnnnnnn.....", "....lrlllllliimmmmijnnnnnnnn....", "...llrlllllllmmmmmmnnnnnnnnnn...", "...qqqqqqqqqqqqqqqqqqqqqqqqqqq..", "....ooooooooonnnnnnppppppppp....", ".....oooooooonnnnnnpppppppp.....", "......oooooooonnnnpppppppp......", "......oooooooonnnnpppppppp......", ".......ooooooonnnnppppppp.......", ".......roooooonnnnpppppp........", "........oooooonnnnpppppp........", ".........ooooonnnnppppp.........", "..........ooooonnppppp..........", "...........oooonnpppp...........", "...........oooonnpppp...........", "............ooonnppp............", ".............oonnpp.............", ".............oonnpp.............", "..............oopp..............", "...............op...............", "................................", "................................", "................................", "................................"] },
+  traenke: { f: {"a": "#f0f8fe", "b": "#e9f5fd", "c": "#848c98", "d": "#e3f2fd", "e": "#aebac5", "f": "#f1f8fe", "g": "#f6a2be", "h": "#ef588c", "i": "#e91e63", "j": "#6a1639", "l": "#a2194c", "m": "#f48eb1", "n": "#c0afa9", "o": "#a48b82", "p": "#8d6e63", "q": "#554443", "r": "#6e5651", "s": "#bcaaa4", "t": "#6d4c41", "u": "#f6a5c1", "v": "#ffffff"}, bild: ["................................", "............ssssssss............", "............nnoooppq............", "............ottttttq............", "............opppprrq............", "............qqqqqqqq............", "............aabbbddc............", "............avbbdddc............", "............bvbddddc............", "...........ffffffffff...........", "...........ffffffffff...........", "..........aaccccccccbc..........", "........avvaabbbbbbbbddc........", ".......aavabbbbbbbbbddddc.......", ".......aaabbbbbbbbbdddddc.......", "......ammmmmmmmmmmmmmmmmmm......", "......agvgggghhhhhhhhiiijc......", ".....aagvggghhhhhhhhiiiijdc.....", ".....abgvghhvvvvvvvviiiijdc.....", ".....bbgvhhvvvvvvvvvvuiijdc.....", ".....bggvhhvvvvvvvvvviiiijc.....", ".....bbhvhuuvvvvvvvviiiijec.....", ".....bbhvhuuivvvvvviiiiijec.....", "......bhvhhiiivvvviiiilljc......", "......cjhiiiiiivviiiillljc......", ".......djiiiiiiiiiuullljc.......", ".......cdjiiiiiiiiuulljec.......", "........ccjjiiiilllljjcc........", "..........cdjjjjjjjjec..........", "...........cccccccccc...........", "................................", "................................"] },
+  supertraenke: { f: {"a": "#f0f8fe", "b": "#e9f5fd", "c": "#848c98", "d": "#e3f2fd", "e": "#aebac5", "f": "#f1f8fe", "g": "#a2cef4", "h": "#58a7ec", "i": "#1e88e5", "j": "#16426f", "l": "#1961a4", "m": "#8ec4f2", "n": "#c0afa9", "o": "#a48b82", "p": "#8d6e63", "q": "#554443", "r": "#6e5651", "s": "#bcaaa4", "t": "#6d4c41", "u": "#a5cff5", "v": "#ffffff"}, bild: ["................................", "............ssssssss............", "............nnoooppq............", "............ottttttq............", "............opppprrq............", "............qqqqqqqq............", "............aabbbddc............", "............avbbdddc............", "............bvbddddc............", "...........ffffffffff...........", "...........ffffffffff...........", "..........aaccccccccbc..........", "........avvaabbbbbbbbddc........", ".......aavabbbbbbbbbddddc.......", ".......aaabbbbbbbbbdddddc.......", "......ammmmmmmmmmmmmmmmmmm......", "......agvgggghhhhhhhhiiijc......", ".....aagvggghhhhhhhhiiiijdc.....", ".....abgvghhvvvvvvvviiiijdc.....", ".....bbgvhhvvvvvvvvvvuivjdc.....", ".....bggvhhvvvvvvvvvviivijc.....", ".....bbhvhuuvvvvvvvvivvvvvc.....", ".....bbhvhuuivvvvvviiiivjec.....", "......bhvhhiiivvvviiiilvjc......", "......cjhiiiiiivviiiillljc......", ".......djiiiiiiiiiuullljc.......", ".......cdjiiiiiiiiuulljec.......", "........ccjjiiiilllljjcc........", "..........cdjjjjjjjjec..........", "...........cccccccccc...........", "................................", "................................"] },
+  vollheiler: { f: {"a": "#f0f8fe", "b": "#e9f5fd", "c": "#848c98", "d": "#e3f2fd", "e": "#aebac5", "f": "#f1f8fe", "g": "#ffdf95", "h": "#ffc742", "i": "#ffb300", "j": "#735410", "l": "#b17e09", "m": "#ffd980", "n": "#c0afa9", "o": "#a48b82", "p": "#8d6e63", "q": "#554443", "r": "#6e5651", "s": "#bcaaa4", "t": "#6d4c41", "u": "#ffe199", "v": "#ffffff"}, bild: ["................................", "............ssssssss............", "........v...nnoooppq............", "........v...ottttttq............", "......vvvvv.opppprrq............", "........v...qqqqqqqq.....v......", "........v...aabbbddc.....v......", "............avbbdddc...vvvvv....", "............bvbddddc.....v......", "...........ffffffffff....v......", "...........ffffffffff...........", "..........aaccccccccbc..........", "........avvaabbbbbbbbddc........", ".......aavabbbbbbbbbddddc.......", ".......aaabbbbbbbbbdddddc.......", "......ammmmmmmmmmmmmmmmmmm......", "......agvgggghhhhhhhhiiijc......", ".....aagvggghhhvvhhhiiiijdc.....", ".....abgvghhhhhvvhiiiiiijdc.....", ".....bbgvhhhhhhvviiiiuiijdc.....", ".....bggvhhhvvvvvvvviiiiijc.....", ".....bbhvhuuhvvvvvviiiiijec.....", ".....bbhvhuuiivvvviiiiiijec.....", "......bhvhhiivvvvvviiilljc......", "......cjhiiiivviivviillljc......", ".......djiiiiiiiiiuullljc.......", ".......cdjiiiiiiiiuulljec.......", "........ccjjiiiilllljjcc........", "..........cdjjjjjjjjec..........", "...........cccccccccc...........", "................................", "................................"] },
+  beleber: { f: {"a": "#927e2a", "b": "#fde05d", "c": "#fdd835", "d": "#fff59d", "e": "#f9a825", "f": "#fff8e1", "g": "#bcaaa4", "h": "#ffffff"}, bild: ["................................", "................................", "........................a.......", ".......................bdd......", "......................bddff.....", ".....................bddhfca....", "....................bddffeeeee..", "...................bddffecca....", "......h...........bbddfdcca.....", "......h..........bbddfeeeee.....", "....hhhhh........bddfedcca......", "......h.........bddfddcca.......", "......h........bddfdeeeee.......", "..............bcdffeccca........", ".............bccffdccca.........", ".............ccffeeeee..........", "............bccfdecca...........", "...........bccfdccca............", "..........bccfdeeeee............", "..........ccfcceca..............", ".........ccfcccca...............", ".........cffccca................", ".........ffcceeeee..............", "........ggaaaa..................", ".......gga......................", "......gg........................", "......g.........................", ".....g..........................", "....g...........................", "....g...........................", "................................", "................................"] },
+  bonbons: { f: {"a": "#f596b6", "b": "#f06695", "c": "#892a50", "d": "#ec407a", "e": "#b53462", "f": "#ffcf88", "g": "#ffb951", "h": "#936322", "i": "#ffa726", "j": "#c38124", "l": "#ffdca8", "m": "#ffffff"}, bild: ["................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "a..........ffffgggggh..........c", "aa........ffffgggggggh........dc", ".aab....ffllllggggggiiih....bdc.", ".ebbbc..fllmmllggggiiiih..bbbee.", ".aebbdcffllllllggiiiiiiihabbeec.", ".bbeddfffgllllggiiiiiiiiihbeedc.", "..bbedfggggggggiiiiiiiiiiheedc..", "..bddeggggggggiiiiiiiiiiiheddc..", ".eeeeeggggggiiiiiiiiiiiijheeeee.", "..ddeegggggiiiiiiiiiiijjjheddc..", ".bdeedggggiiiiiiiiiiijjjjhdeddc.", ".deedechgiiiiiiiiiiijjjjhcddeec.", ".eedcc..iiiiiiiiiiijjjjh..ccdec.", ".ecc....hhiiiiiiijjjjjhh....cce.", "dc........hiiiiijjjjjh........cc", "c..........hhhhhhhhhh..........c", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................"] },
+  kraftriegel: { f: {"a": "#8a7067", "b": "#433130", "c": "#6d4c41", "d": "#4e342e", "e": "#8d6e63", "f": "#85272a", "g": "#e53935", "h": "#ea615d", "i": "#ffeb3b", "j": "#93882d", "l": "#ffef62", "m": "#a1887f", "n": "#ffffff"}, bild: ["................................", "................................", "................................", "................................", "................................", "................................", "....................ab..........", "...................aaab.........", ".....n...........ammmacb........", ".....n.........aammaacccb.......", "...nnnnn......ammaaccccccb......", ".....n......aammaaceddccccb.....", ".....n.....ammaaaccdddcccccb....", ".........ammmaacccccccccccccb...", "........ammaaaeddcccccccccccbf..", "......ammaaaacdddcccccceddbgggf.", "....aammaaaccccccccccccdddggggf.", "...ammaaaeddcccccccccccbgiijgf..", "...amaaaadddcccccceddbbgiijjf...", "....baacccccccccccdddgiiijf.....", ".....bccccccccccccbbliijjf......", "......bcccccceddcbhiijjff.......", ".......bcccccdddhiiijgf.........", "........bccccbbliijjff..........", ".........bccbhiiijgf............", "..........bbhjijjgf.............", "...........fggjgff..............", "............gggf................", "............fgf.................", ".............f..................", "................................", "................................"] },
+  schreck: { f: {"a": "#a9d3aa", "b": "#70b773", "c": "#43a047", "d": "#275230", "e": "#34753a", "f": "#85c187", "g": "#cacaca", "h": "#b1b1b1", "i": "#9e9e9e", "j": "#5e5e64", "l": "#7a7a7e", "m": "#a8a8a8", "n": "#818181", "o": "#3d3d42", "p": "#616161", "q": "#4d4d50", "r": "#424242", "s": "#fafafa", "t": "#e0e0e0", "u": "#bdbdbd", "v": "#98cb9a", "x": "#69b36c", "y": "#2c5f34", "z": "#ffffff"}, bild: [".............mmmnno.............", ".............mnnpporr...........", ".............npppqo.............", ".............oooooo.............", "..........ggggghhhhhij..........", "..........gghhhhiiiiij..........", "..........hhiiiiiiillj..........", "..........jjjjjjjjjjjj..........", ".........fffaaabbbbbeee.........", ".........fzfaaabbbbbeee.........", ".........fzfaabbbbbceee.........", ".........fzfabbbbbbceee.........", ".........fzfabbbbbcceee.........", ".........tztttttttttttt.........", ".........szvvvvxxxxcyss.........", ".........szvvvxxxxccyss.........", ".........szvvxxxccccyss.........", ".........szvxxxcccccyss.........", ".........szsxxcccccysss.........", ".........szssyccccyssss.........", ".........szsssyccysssss.........", ".........szssssyyssssss.........", ".........uzuuuuuuuuuuuu.........", ".........fzfccccccceeee.........", ".........fzfccccccceeee.........", ".........fzfcccccceeeee.........", ".........fzfcccccceeeee.........", ".........fzfccccceeeeee.........", ".........fzfcccceeeeeee.........", ".........fzfcccceeeeeee.........", ".........fffddddddddeee.........", "................................"] },
+  locke: { f: {"a": "#f6a7c2", "b": "#f16e9a", "c": "#ec407a", "d": "#752647", "e": "#aa325e", "f": "#f383a9", "g": "#cacaca", "h": "#b1b1b1", "i": "#9e9e9e", "j": "#5e5e64", "l": "#7a7a7e", "m": "#a8a8a8", "n": "#818181", "o": "#3d3d42", "p": "#616161", "q": "#4d4d50", "r": "#424242", "s": "#fafafa", "t": "#e0e0e0", "u": "#bdbdbd", "v": "#ffffff"}, bild: [".............mmmnno.............", ".............mnnpporr...........", ".............npppqo.............", ".............oooooo.............", "..........ggggghhhhhij..........", "..........gghhhhiiiiij..........", "..........hhiiiiiiillj..........", "..........jjjjjjjjjjjj..........", ".........fffaaabbbbbeee.........", ".........fvfaaabbbbbeee.........", ".........fvfaabbbbbceee.........", ".........fvfabbbbbbceee.........", ".........fvfabbbbbcceee.........", ".........tvtttttttttttt.........", ".........svssccssccssss.........", ".........svsccccccccsss.........", ".........svccccccccccss.........", ".........svsccccccccsss.........", ".........svssccccccssss.........", ".........svsssccccsssss.........", ".........svssssccssssss.........", ".........svssssssssssss.........", ".........uvuuuuuuuuuuuu.........", ".........fvfccccccceeee.........", ".........fvfccccccceeee.........", ".........fvfcccccceeeee.........", ".........fvfcccccceeeee.........", ".........fvfccccceeeeee.........", ".........fvfcccceeeeeee.........", ".........fvfcccceeeeeee.........", ".........fffddddddddeee.........", "................................"] },
+  nachtkristall: { f: {"a": "#8f96c5", "b": "#5c66ab", "c": "#232a5f", "d": "#334096", "e": "#2a3478", "f": "#adb4dc", "g": "#8891cd", "h": "#424876", "i": "#6a76c0", "j": "#545c97", "l": "#a6add9", "m": "#8892cd", "n": "#5764b8", "o": "#3949ab", "p": "#4d5bb3", "q": "#2d3880", "r": "#babfe2", "s": "#ffffff", "t": "#fff59d"}, bild: ["................................", ".........................s......", ".........................s......", ".......................sssss....", ".........ffffmmmmmmgggh..s......", "........ssssggmnnmggiioo.s......", ".......sslggggmnnmiiiiooo.......", "......lslllgiinnniiiiooooo......", ".....lsllllliinnnniiooooooo.....", "....lslllllliinnnnijoooooooo....", "...llslllllllnnnnnnoooooooooo...", "...rrrrrrrrrrrrrroorrrrrrrrrrr..", "....pppppppppttooooooqqqqqqq....", ".....ppppppptttooooooqqqqqq.....", "......ppppppttooooooooqqqq......", "......ppppppttooooooooqqqq......", ".......ppppptttooooooqqqq.......", ".......spppptttooooooqqq........", "........pppptttttootqqqq........", ".........ppppttttttqqqq.........", "..........pppppooqqqqs..........", "...........psppooqqqq...........", "...........ppppooqqqq...........", "............pppooqqq............", ".............ppooqq.............", ".............ppooqq.............", "..............ppqq..............", "...............pq...............", "................................", "................................", "................................", "................................"] },
+  tauchkristall: { f: {"a": "#75b4d7", "b": "#3691c5", "c": "#094871", "d": "#0476b6", "e": "#075c90", "f": "#96ceec", "g": "#67b8e3", "h": "#2b6386", "i": "#41a6dc", "j": "#3580ac", "l": "#8dc9ea", "m": "#289ad8", "n": "#0288d1", "o": "#1b94d6", "p": "#06649b", "q": "#a6d5ef", "r": "#ffffff", "s": "#e1f5fe", "t": "#4fc3f7"}, bild: ["................................", ".........................r......", ".........................r......", ".......................rrrrr....", ".........ffffgggggggggh..r......", "........rrrrgggmmgggiinn.r......", ".......rrlgggggmmgiiiinnn.......", "......lrlllgiimmmiiiinnnnn......", ".....lrllllliimmmmiinnnnnnn.....", "....lrlllllliimmmmijnnnnnnnn....", "...llrlllllllmmmmmmnnnnnnnnnn...", "...qqqqqqqqqqqqqqqqqqqqqqqqqqq..", "....ooooooooonnnnnnppppppppp....", ".....oooooooonnnnnnpppppppp.....", "......oooooooonnnnpppppppp......", "......oooooooonnnnpppppppp......", ".......ossssssnnnnppppssss......", ".......sttttttsnnnppsstttt......", ".......tooooootsssssttpp........", ".........ooooontttttppp.........", "..........ooooonnppppp..........", "...........ossonnpppp...........", "...........ossonnpppp...........", "............ooonnppp............", ".............oonssp.............", ".............oonssp.............", "..............oopp..............", "...............op...............", "................................", "................................", "................................", "................................"] },
+  heilkristall: { f: {"a": "#e292ae", "b": "#d56189", "c": "#772748", "d": "#cb396c", "e": "#9c2f58", "f": "#f7b0c8", "g": "#f48daf", "h": "#8c4562", "i": "#f1709b", "j": "#b9587b", "l": "#f6a9c3", "m": "#f48caf", "n": "#ef5d8e", "o": "#ec407a", "p": "#ee5387", "q": "#aa325e", "r": "#f8bcd0", "s": "#ffffff"}, bild: ["................................", ".........................s......", ".........................s......", ".......................sssss....", ".........ffffmmmmmmgggh..s......", "........ssssggmnnmggiioo.s......", ".......sslggggmnnmiiiiooo.......", "......lslllgiinnniiiiooooo......", ".....lsllllliinnnniiooooooo.....", "....lslllllliinnnnijoooooooo....", "...llslllllllnnnnnnoooooooooo...", "...rrrrrrrrrrrrrrrrrrrrrrrrrrr..", "....pppppppppossssoqqqqqqqqq....", ".....ppppppppossssoqqqqqqqq.....", "......ppppppppssssqqqqqqqq......", "......pppppssssssssssqqqqq......", ".......ppppssssssssssqqqq.......", ".......spppssssssssssqqq........", "........pppssssssssssqqq........", ".........pppppssssqqqqq.........", "..........ppppssssqqqq..........", "...........pppssssqqq...........", "...........pppssssqqq...........", "............pppooqqq............", ".............ppooqq.............", ".............ppooqq.............", "..............ppqq..............", "...............pq...............", "................................", "................................", "................................", "................................"] },
+  beerensaft: { f: {"a": "#f0f8fe", "b": "#e9f5fd", "c": "#e3f2fd", "d": "#848c98", "e": "#aebac5", "f": "#eef7fe", "g": "#c8a2d8", "h": "#9d59ba", "i": "#7b1fa2", "j": "#3c1654", "l": "#581a76", "m": "#ce93d8", "n": "#ffffff", "o": "#e53935", "p": "#c187d0", "q": "#a550bb", "r": "#551b6a", "s": "#8e24aa", "t": "#6e1f86", "u": "#e1bee7", "v": "#69b36c", "x": "#2c5f34"}, bild: ["..........................vx....", "................ooppqrpqrvx.....", "................oopqsrqqsrx.....", "................ooqssnqsssr.....", "................oorrrrusssr.....", ".................ooqqsssssr.....", ".................oorssssstr.....", ".....fffffffffffffoorssstr......", ".....fffffffffffffooorrrr.......", "......aaaaaaabbbbbbooccd........", "......aanaaabbbbbbbooocd........", "......aanaaabbbbbbccoocd........", "......aanaabbbbbbbccoood........", "......amnmmmmmmmmmmmoood........", "......agngggghhhhhhiiooo........", "......agnggghhhhhhiiiooo........", "......agngghhhhhhiiiiioo........", "......agnghhhhhhiiiiiiooo.......", "......bgnhhhhhhiiiiiiijoo.......", "......bgnhhhhhiiiiiiiijooo......", "......bhnhhhhiiiiiiiiijdoo......", "......bhnhhhiiiiiiiiiljd........", "......bhnhhiiiiiiiiilljd........", "......bhnhiiiiiiiiillljd........", "......bhniiiiiiiiilllljd........", "......bhniiiiiiiillllljd........", "......ciniiiiiiilllllljd........", "......ciniiiiiillllllljd........", "......cjjjjjjjjjjjjjjjjd........", "......dddddddddddddddddd........", "................................", "................................"] },
+  gruppentrank: { f: {"a": "#f0f8fe", "b": "#e9f5fd", "c": "#848c98", "d": "#e3f2fd", "e": "#aebac5", "f": "#f6a2be", "g": "#ef588c", "h": "#6a1639", "i": "#e91e63", "j": "#a2194c", "l": "#c0afa9", "m": "#a48b82", "n": "#554443", "o": "#8d6e63", "p": "#ffffff", "q": "#a2cef4", "r": "#58a7ec", "s": "#16426f", "t": "#1e88e5", "u": "#1961a4", "v": "#ffdf95", "x": "#ffc742", "y": "#735410", "z": "#ffb300", "A": "#b17e09"}, bild: ["................p...............", "..............ppppp.............", "................p...............", "..............llpn..............", "..............lmon..............", "..............moon..............", ".....llmn.....nnnn.....llmn.....", ".....lmon.....abbc.....lmon.....", ".....moon.....abdc.....moon.....", ".....nnnn.....abdc.....nnnn.....", ".....abbc.....bbdc.....abbc.....", ".....abdc.....bddc.....abdc.....", ".....bbdc.....bddc.....bbdc.....", ".....bddc.....bdec.....bddc.....", ".....bdec.....ddec.....bdec.....", ".....cccc.....cccc.....cccc.....", "....aabbbc...aabbbc...aabbbc....", "...aabbbbdc.aabbbbdc.aabbbbdc...", "...abbbbddc.abbbbddc.abbbbddc...", "..aapffgghdaapqqrrsdaapvvxxydc..", "..afpfgggihaqpqrrrtsavpvxxxzyc..", "..bfpgggiihbqprrrttsbvpxxxzzyc..", "..bfpggiiihbqprrtttsbvpxxzzzyc..", "..bgpgiiiihbrprttttsbxpxzzzzyc..", "..bgpiiiiihbrptttttsbxpzzzzzyc..", "...gpiiiijh.rpttttus.xpzzzzAy...", "...ciiiijhc.cttttusc.czzzzAyc...", "....hiijjh...sttuus...yzzAAy....", ".....hhhh.....ssss.....yyyy.....", "................................", "................................", "................................"] },
+  superbeleber: { f: {"a": "#892a50", "b": "#f06695", "c": "#ec407a", "d": "#fff59d", "e": "#7e57c2", "f": "#fff8e1", "g": "#bcaaa4", "h": "#ffffff", "i": "#66bb6a", "j": "#42a5f5", "l": "#ffa726", "m": "#ab47bc"}, bild: ["................................", "................................", "........................a.......", ".......................bdd......", "......................bddff.....", ".....................bddhfca....", "....................bddffeeeee..", "...................biiiiiica....", "......h...........bbiiiiiia.....", "......h..........bbdiieeeee.....", "....hhhhh........bjjjjjjca......", "......h.........bdjjjjjja.......", "......h........bddjjeeeee...h...", "..............bcllllllca....h...", ".............bcclllllla...hhhhh.", ".............ccflleeee......h...", "............bcmmmmmma.......h...", "...........bccmmmmmm............", "..........bccfmmeeee............", "..........ccfcceca..............", ".........ccfcccca...............", ".........cffccca................", ".........ffcceeeee..............", "........ggaaaa..................", ".......gga......................", "......gg........................", "......g.........................", ".....g..........................", "....g...........................", "....g...........................", "................................", "................................"] },
+  schutzschild: { f: {"a": "#e5eaec", "b": "#d9e0e3", "c": "#cfd8dc", "d": "#797e86", "e": "#9fa6ac", "f": "#83bef1", "g": "#4ba0ea", "h": "#1e88e5", "i": "#18528b", "j": "#1a6ab3", "l": "#1565c0", "m": "#f5f6f7", "n": "#f0f2f4", "o": "#898b91", "p": "#eceff1", "q": "#b5b7bc", "r": "#ffffff"}, bild: ["...........................r....", ".........................rrrrr..", "...aaaaaaaaaaabbbbbbbbbbcccrd...", "...aaaaaaaaaaabbbbbbbbbbcccrd...", "...aaraaaaaaabbbbbbbbbbcccccd...", "...aarfffffffffgllllllllllccd...", "...aarffffffffggllllllllllccd...", "...aarfffffffgggllllllllllccd...", "...aarffffffggmmnollllllllccd...", "...aarfffffgggmmnollllllllccd...", "...aarffffggggmnnollllllllccd...", "...aarfffgmmmmmnnnnnpollllccd...", "...aarffggmmnnnnpppppollllccd...", "...abrfgggnnpppppppqqollllccd...", "...bbbggggoooooooooooollllccd...", "...bbbggggggghnppollllllllced...", "....bbbggggghhnppolllllllced....", ".....bbbigghhhnppollllllced.....", "......dbbihhhhnppolllllced......", ".......dccihhhppqollllced.......", "........dccihhppqolllced........", ".........cccihoooollced.........", ".........dccchhhlllced..........", "..........dccihhllleed..........", "...........dccihlleed...........", "............dccileed............", ".............dcceed.............", "..............deed..............", "...............dd...............", "................................", "................................", "................................"] },
+  zielbrille: { f: {"a": "#af9d96", "b": "#8a7067", "c": "#6d4c41", "d": "#433130", "e": "#563d38", "f": "#ffb098", "g": "#ff8d69", "h": "#934531", "i": "#ff7043", "j": "#c35839", "l": "#b9edf3", "m": "#99e5ee", "n": "#4e818d", "o": "#80deea", "p": "#64aab6", "q": "#ffffff", "r": "#e0f7fa", "s": "#e53935"}, bild: ["................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", ".....fffggggh......fffggggh.....", "....fffgggggih....fffgggggih....", "aaafffllmmmniihbbfffllmmmniihccd", "aaffllqqqmmoonihffllqqqmmoonihcd", "bbfgllqmmoooonffghllqmmoooonihed", "ddgglmmmooooonfgihlmmmssooonihdd", "..ggmrmooooopngiihmrmsqqsopnjh..", "..ggmmoooooppnhhhhmmosqqsppnjh..", "..hgnnooooppnnjhhgnnoossppnnjh..", "...hiinnnnnnjjh..hiinnnnnnjjh...", "....hiiiijjjjh....hiiiijjjjh....", ".....hhhhhhhh......hhhhhhhh.....", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................"] },
+  rauchbombe: { f: {"a": "#acb3b6", "b": "#6b777d", "c": "#202731", "d": "#37474f", "e": "#2a353e", "f": "#78909c", "g": "#ffffff", "h": "#c2cdd2", "i": "#a6b6be", "j": "#56616c", "l": "#90a4ae", "m": "#707f8a", "n": "#8d6e63", "o": "#ffeb3b", "p": "#ff7043", "q": "#e5eaec", "r": "#d9e0e3", "s": "#797e86", "t": "#cfd8dc"}, bild: [".......qr..................oo...", "......qrts..............noooooo.", "..qqrsrtts.............nnnnop...", "..qrts.ss.............nnnnoooo..", "..rtts...............nnnn.......", "..ssss...............nnn........", ".................hhhinn.........", ".................hiillj.........", "...........aabbbbilllmj.........", "........aaaabbbbbjjjjjj.........", ".......aaaabbbbbbbbdc...........", "......aaaabbbbbbbbdddc..........", ".....aaaffffbbbbbdddddc.........", "....aaaffffffbbbdddddddc........", "....aaaffggffbbddddddddc........", "....aabffffffbdddddddddc........", "...aabbffffffdddddddddddc.......", "...abbbbffffddddddddddddc.......", "...bbbbbbbbdddddddddddddc.......", "...bbbbbbbdddddddddddddec.......", "...bbbbbbdddddddddddddeec.......", "...bbbbbdddddddddddddeeec.......", "....bbbdddddddddddddeeec........", "....bbdddddddddddddeeeec........", "....cdddddddddddddeeeeec........", ".....cdddddddddddeeeeec.........", "......cdddddddddeeeeec..........", ".......cdddddddeeeeec...........", "........cccdddeeeccc............", "...........cccccc...............", "................................", "................................"] },
+  megabonbon: { f: {"a": "#b8a3dd", "b": "#9879ce", "c": "#4d3777", "d": "#7e57c2", "e": "#624598", "f": "#f19290", "g": "#ea615d", "h": "#85272a", "i": "#e53935", "j": "#b02f2f", "l": "#ffffff", "m": "#f5b0ae"}, bild: ["................................", "................................", "............................l...", "............................l...", "..........................lllll.", "............................l...", "............................l...", "................................", "a..........fffllggggh..........c", "aa........llffgllgggll........dc", ".aab....ffmmmmgllgggllih....bdc.", ".ebbbc..fmmllmmgllgiillh..bbbee.", ".aebbdclfmmmmmmglliiillihabbeec.", ".bbeddfllgmmmmggilliiillihbeedc.", "..bbedfllgggllgiilliiilliheedc..", "..bddeggllggglliiilliiillheddc..", ".eeeeeggllggilliiilliiillheeeee.", "..ddeeggglliiilliiillijjlheddc..", ".bdeedggglliiilliiilljjjlhdeddc.", ".deedechgilliiilliiilljjhcddeec.", ".eedcc..iilliiilliijlljh..ccdec.", ".ecc....hhilliiilljjjllh....cce.", "dc........hlliiilljjjl........cc", "c..........hhlhhhllhh..........c", "................................", "................................", "................................", "................................", "....l...........................", "................................", "................................", "................................"] },
+  sternenbonbon: { f: {"a": "#f5f6f7", "b": "#f0f2f4", "c": "#898b91", "d": "#eceff1", "e": "#ffc233", "f": "#936a0d", "g": "#ffb300", "h": "#ffd573", "i": "#c38a07", "j": "#fff176", "l": "#ffffff"}, bild: ["................................", "...............ee...........l...", "...............ee...........l...", "...............ee.........lllll.", "..............eeef..........l...", "..............eeef..........l...", "..............ejjf..............", ".............eejjgf.............", ".............eejjgf.............", "....hheeeeeelljjjjggggggggff....", "......eeejjjlljjjjjjjjjggf......", ".......eeejjjjjjjjjjjjggf.......", "........eeejjjjjjjjjjggf........", ".........ffgjjjjjjjjgff.........", "...........ggjjjjjjgf...........", "...........gjjjjjjjjf...........", "..........ggjjjjjjjjgf..........", "..........ggjjggggjjif..........", "..........ggjgffffgjif..........", ".........ggggf.abcfiiif.........", ".........ggff..abc.ffif.........", ".........gf....abc...ff.........", "....l....f.....abc....f.........", "....l..........adc..............", "..lllll........bdc..............", "....l..........bdc..............", "....l..........bdc..............", "...............bdc..............", "...............bdc..............", "...............ddc..............", "...............ddc..............", "...............ccc.............."] },
+  kraftpulver: { f: {"a": "#e9e3e1", "b": "#dfd6d3", "c": "#7d777b", "d": "#d7ccc8", "e": "#a59d9d", "f": "#c0afa9", "g": "#a48b82", "h": "#8d6e63", "i": "#554443", "j": "#f19290", "l": "#ea615d", "m": "#85272a", "n": "#e53935", "o": "#b02f2f", "p": "#ff8a80", "q": "#937623", "r": "#ffd553", "s": "#ffca28", "t": "#ffffff"}, bild: ["................................", "................................", ".............jjllpm.............", "...........jjlplllnnm...........", "..........jllllnnnnpnm.....t....", "..........lllnnnnnnnom.....t....", "..........ammnnnnnommc...ttttt..", "..........aabmmmmmmddc.....t....", "..........abbbbddddddc.....t....", "..........bbbdddddddec..........", "........fffffffgggggghhi........", "........gggggghhhhhhhhhi........", "........iiiiiiiiiiiiiiii........", ".......aaaabbbbbbbqbddddc.......", "......aaaabbbbbbbqbddddddc......", ".....aaaabbbbbbbrqddddddddc.....", ".....aatbbbbbbbrrqddddddddc.....", "....aabtbbbbbbrrqddddddddddc....", "....abbtbbbbbrrrssssqddddddc....", "....bbbtbbbbrrrssssqdddddddc....", "....bbbtbbbrrqqsssqdddddddec....", "....bbbtbbbddddssqddddddeeec....", "....bbbtbddddddsqddddddeeeec....", ".....bbtddddddssqdddddeeeec.....", ".....cbtddddddsqdddddeeeeec.....", "......cdddddddqddddeeeeeec......", ".......cdddddqddddeeeeeec.......", "........ccdddddddeeeeecc........", "..........ccddddeeeecc..........", "............cccccccc............", "................................", "................................"] },
+  superschreck: { f: {"a": "#96b598", "b": "#528556", "c": "#1b5e20", "d": "#15341e", "e": "#18471f", "f": "#6b966e", "g": "#cacaca", "h": "#b1b1b1", "i": "#9e9e9e", "j": "#5e5e64", "l": "#7a7a7e", "m": "#a8a8a8", "n": "#818181", "o": "#3d3d42", "p": "#616161", "q": "#4d4d50", "r": "#424242", "s": "#fafafa", "t": "#e0e0e0", "u": "#bdbdbd", "v": "#82a684", "x": "#497e4d", "y": "#163b1e", "z": "#ffffff"}, bild: [".............mmmnno.............", ".............mnnpporr.......z...", ".............npppqo.........z...", ".............oooooo.......zzzzz.", "........ggggggghhhhhhiij....z...", "........gghhhhhhiiiiiiij....z...", "........hhhiiiiiiiiilllj........", "........jjjjjjjjjjjjjjjj........", ".......ffffaaaabbbbbbeeee.......", ".......fzffaaabbbbbbbeeee.......", ".......fzffaabbbbbbbceeee.......", ".......fzffaabbbbbbcceeee.......", ".......fzffabbbbbbbcceeee.......", ".......tztttttttttttttttt.......", ".......szssvvvvxxxxcyssss.......", ".......szssvvvxxxxccyssss.......", ".......szssvvxxxccccyssss.......", ".......szssvxxxcccccyssss.......", ".......szsssxxcccccysssss.......", ".......szssssyccccyssssss.......", ".......szsssssyccysssssss.......", ".......szssssssyyssssssss.......", ".......uzuuuuuuuuuuuuuuuu.......", ".......fzffccccccccceeeee.......", "...z...fzffccccccccceeeee.......", "...z...fzffcccccccceeeeee.......", ".zzzzz.fzffccccccceeeeeee.......", "...z...fzffcccccceeeeeeee.......", "...z...fzffcccccceeeeeeee.......", ".......fzffccccceeeeeeeee.......", ".......ffffddddddddddeeee.......", "................................"] },
+  superlocke: { f: {"a": "#d993b2", "b": "#c14c7f", "c": "#ad1457", "d": "#581237", "e": "#7e1345", "f": "#ca6692", "g": "#cacaca", "h": "#b1b1b1", "i": "#9e9e9e", "j": "#5e5e64", "l": "#7a7a7e", "m": "#a8a8a8", "n": "#818181", "o": "#3d3d42", "p": "#616161", "q": "#4d4d50", "r": "#424242", "s": "#fafafa", "t": "#e0e0e0", "u": "#bdbdbd", "v": "#ffffff"}, bild: [".............mmmnno.............", ".............mnnpporr.......v...", ".............npppqo.........v...", ".............oooooo.......vvvvv.", "........ggggggghhhhhhiij....v...", "........gghhhhhhiiiiiiij....v...", "........hhhiiiiiiiiilllj........", "........jjjjjjjjjjjjjjjj........", ".......ffffaaaabbbbbbeeee.......", ".......fvffaaabbbbbbbeeee.......", ".......fvffaabbbbbbbceeee.......", ".......fvffaabbbbbbcceeee.......", ".......fvffabbbbbbbcceeee.......", ".......tvtttttttttttttttt.......", ".......svssssccssccssssss.......", ".......svsssccccccccsssss.......", ".......svssccccccccccssss.......", ".......svsssccccccccsssss.......", ".......svssssccccccssssss.......", ".......svsssssccccsssssss.......", ".......svssssssccssssssss.......", ".......svssssssssssssssss.......", ".......uvuuuuuuuuuuuuuuuu.......", ".......fvffccccccccceeeee.......", "...v...fvffccccccccceeeee.......", "...v...fvffcccccccceeeeee.......", ".vvvvv.fvffccccccceeeeeee.......", "...v...fvffcccccceeeeeeee.......", "...v...fvffcccccceeeeeeee.......", ".......fvffccccceeeeeeeee.......", ".......ffffddddddddddeeee.......", "................................"] },
 };
 const _itemSpeicher = {};
 function itemBild(ding, groesse = 24) {
@@ -8618,9 +9597,18 @@ function itemBild(ding, groesse = 24) {
 function itemBildURL(ding) {
   if (!_itemSpeicher[ding]) {
     const d = ITEM_BILDER[ding], c = document.createElement("canvas"), k = c.getContext("2d");
-    c.width = c.height = 8;
+    const n = d.bild.length, G = n + 2; // 1 Pixel Platz rundherum für die Umrandung
+    c.width = c.height = G;
     const farben = { k: "#37474f", w: "#ffffff", ...d.f };
-    d.bild.forEach((zeile, y) => [...zeile].forEach((ch, x) => { if (farben[ch]) { k.fillStyle = farben[ch]; k.fillRect(x, y, 1, 1); } }));
+    const bei = (x, y) => farben[d.bild[y]?.[x]] ? d.bild[y][x] : null;
+    // 1) dunkle Umrandung: um jedes Pixel herum, in einer dunklen Version seiner eigenen Farbe
+    for (let y = -1; y <= n; y++) for (let x = -1; x <= n; x++) {
+      if (bei(x, y)) continue;
+      const nachbar = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => bei(x + dx, y + dy)).find(ch => ch && ch !== "w" && farben[ch].toLowerCase() !== "#ffffff"); // weißes Funkeln bekommt keinen Rand
+      if (nachbar) { k.fillStyle = tonung(farben[nachbar], -110); k.fillRect(x + 1, y + 1, 1, 1); }
+    }
+    // 2) das Bild selbst
+    d.bild.forEach((zeile, y) => [...zeile].forEach((ch, x) => { if (farben[ch]) { k.fillStyle = farben[ch]; k.fillRect(x + 1, y + 1, 1, 1); } }));
     _itemSpeicher[ding] = c.toDataURL();
   }
   return _itemSpeicher[ding];
@@ -8631,7 +9619,58 @@ const monsterMit = (id) => MONSTER.find(m => m.id === id);
 
 // Ein Monster in deinem Team (oder ein wildes) sieht so aus: { art: 1, lp: 24, stufe: 1, ep: 0 }
 const art = (t) => monsterMit(t.art);
-const maxLeben = (t) => art(t).leben + (t.stufe - 1) * 3 + (t.stark || 0) * 2; // kombinierte Monster haben mehr Leben  // pro Stufe 3 Lebenspunkte mehr
+// ---------------------------------------------------------------------
+// AUFWERTUNGEN: wie Rüstungsteile. Man bekommt sie einmal von bestimmten Trainern, wenn man sie besiegt.
+// Jede passt nur an EINE Monster-Familie (und bleibt beim Entwickeln dran). Anbauen: in der Kombinier-Maschine.
+// slot: kopf / koerper / ruecken / waffe – man sieht sie am Monster. wirkung: ruestung (weniger Schaden),
+// kraft (mehr Schaden), leben (mehr Leben), treffer (trifft öfter), attacke (eine neue Attacke)
+// ---------------------------------------------------------------------
+const AUF = (name, familie, slot, farbe, hell, von, wirkung) => ({ name, familie, slot, farbe, hell, von, wirkung });
+const AUFWERTUNGEN = {
+  flammenhelm:     AUF("Flammenhelm", 1, "kopf", "#b71c1c", "#ff8a65", "jonas", { ruestung: 0.15 }),
+  glutklauen:      AUF("Glutklauen", 1, "waffe", "#ff6f00", "#ffd54f", "klara", { kraft: 3 }),
+  muschelpanzer:   AUF("Muschelpanzer", 2, "koerper", "#f48fb1", "#fce4ec", "gisela", { ruestung: 0.15 }),
+  wellendreizack:  AUF("Wellendreizack", 2, "waffe", "#0277bd", "#81d4fa", "felix", { attacke: A("Dreizackstoß", "Wasser", 13, 0.9) }),
+  rindenruestung:  AUF("Rindenrüstung", 3, "koerper", "#6d4c41", "#a1887f", "karl", { ruestung: 0.15 }),
+  dornenkrone:     AUF("Dornenkrone", 3, "kopf", "#33691e", "#aed581", "lina", { kraft: 2 }),
+  phoenixfedern:   AUF("Phönixfedern", 29, "ruecken", "#e65100", "#ffcc80", "toni", { treffer: 0.1 }),
+  glutmaske:       AUF("Glutmaske", 29, "kopf", "#4e342e", "#ff7043", "viktor", { kraft: 3 }),
+  taucherhelm:     AUF("Taucherhelm", 30, "kopf", "#b0bec5", "#e1f5fe", "kurt", { leben: 20 }),
+  strudelschild:   AUF("Strudelschild", 30, "waffe", "#01579b", "#4fc3f7", "rosa", { ruestung: 0.15 }),
+  bluetenweste:    AUF("Blütenweste", 31, "koerper", "#ec407a", "#f8bbd0", "anton", { leben: 20 }),
+  rosenschwert:    AUF("Rosenschwert", 31, "waffe", "#c2185b", "#c5e1a5", "ella", { attacke: A("Rosenklinge", "Pflanze", 13, 0.9) }),
+  vulkanpanzer:    AUF("Vulkanpanzer", 89, "koerper", "#3e2723", "#ff5722", "tanja", { ruestung: 0.15 }),
+  lavahandschuh:   AUF("Lavahandschuh", 89, "waffe", "#bf360c", "#ffab40", "zora", { kraft: 3 }),
+  eiskrone:        AUF("Eiskrone", 92, "kopf", "#4dd0e1", "#e0f7fa", "polina", { ruestung: 0.1 }),
+  kaiserumhang:    AUF("Kaiserumhang", 92, "ruecken", "#4a148c", "#ffd54f", "hannes", { leben: 25 }),
+  bambusschild:    AUF("Bambusschild", 95, "waffe", "#827717", "#dce775", "moritz", { ruestung: 0.15 }),
+  blaetterhelm:    AUF("Blätterhelm", 95, "kopf", "#2e7d32", "#81c784", "aylin", { treffer: 0.1 }),
+  laternenhelm:    AUF("Laternenhelm", 131, "kopf", "#37474f", "#fff176", "oskar", { treffer: 0.1 }),
+  fackelschwert:   AUF("Fackelschwert", 131, "waffe", "#8d6e63", "#ff9800", "fiona", { attacke: A("Fackelhieb", "Feuer", 13, 0.9) }),
+  brunnenruestung: AUF("Brunnenrüstung", 134, "koerper", "#78909c", "#b3e5fc", "marlene", { ruestung: 0.15 }),
+  fontaenenfluegel: AUF("Fontänenflügel", 134, "ruecken", "#29b6f6", "#e1f5fe", "brunnen_willi", { kraft: 2 }),
+  gaertnerhelm:    AUF("Gärtnerhelm", 137, "kopf", "#f9a825", "#fff59d", "gaertner_anton", { leben: 20 }),
+  stadtbaumpanzer: AUF("Stadtbaum-Panzer", 137, "koerper", "#5d4037", "#66bb6a", "rosalie", { ruestung: 0.15 }),
+  sternenkrone:    AUF("Sternenkrone", 247, "kopf", "#ffb300", "#fffde7", "jonte", { kraft: 3 }),
+  lichtfluegel:    AUF("Lichtflügel", 247, "ruecken", "#fff176", "#ffffff", "agnes", { treffer: 0.1 }),
+  drachenpanzer:   AUF("Goldener Drachenpanzer", 261, "koerper", "#ff8f00", "#ffe082", "lotta", { ruestung: 0.2 }),
+  drachenschwert:  AUF("Drachenschwert", 261, "waffe", "#5c6bc0", "#e8eaf6", "kenji", { attacke: A("Drachenklinge", "Drache", 16, 0.9) }),
+  turboraketen:    AUF("Turbo-Raketen", 271, "ruecken", "#d32f2f", "#ffcc80", "kit_maschinenbauer_tim", { treffer: 0.1 }),
+  titanplatten:    AUF("Titanplatten", 271, "koerper", "#455a64", "#cfd8dc", "kit_prof_ohm", { ruestung: 0.2 }),
+  sturmhelm:       AUF("Sturmhelm", 4, "kopf", "#546e7a", "#b3e5fc", "ole", { ruestung: 0.1 }),
+  windklingen:     AUF("Windklingen", 4, "waffe", "#90a4ae", "#ffffff", "timo", { kraft: 3 }),
+  schattenumhang:  AUF("Schattenumhang", 22, "ruecken", "#311b92", "#9575cd", "norbert", { treffer: 0.1 }),
+  werkzeugguertel: AUF("Werkzeuggürtel", 293, "koerper", "#795548", "#ffca28", "kit_doktorand_ben", { kraft: 2 }),
+};
+const AUFWERTUNG_VON = {}; // Trainer-id → Aufwertung
+for (const [k, a] of Object.entries(AUFWERTUNGEN)) AUFWERTUNG_VON[a.von] = k;
+function familieWurzel(id) { // die erste Stufe einer Entwicklungs-Familie
+  for (let i = 0; i < 10; i++) { const vor = MONSTER.find(m => m.wird && m.wird.id === id); if (!vor) break; id = vor.id; }
+  return id;
+}
+function teileVon(t) { return (t.teile || []).map(k => AUFWERTUNGEN[k]).filter(Boolean); }
+const teilSumme = (t, w) => teileVon(t).reduce((s, a) => s + (a.wirkung[w] || 0), 0);
+const maxLeben = (t) => art(t).leben + (t.stufe - 1) * 3 + (t.stark || 0) * 2 + teilSumme(t, "leben"); // kombinierte und aufgewertete Monster haben mehr Leben  // pro Stufe 3 Lebenspunkte mehr
 const epFuerStufe = (stufe) => 5 + stufe * 4;                    // so viele EP braucht man zum Aufsteigen
 
 // =====================================================================
@@ -8693,7 +9732,8 @@ function neuesMonster(id, stufe) {
   t.lp = maxLeben(t);
   return t;
 }
-const attackenVon = (t) => (t.attacken || standardAttacken(t.art, t.stufe)).map(n => ATTACKEN[n]).filter(Boolean);
+const attackenVon = (t) => [...(t.attacken || standardAttacken(t.art, t.stufe)).map(n => ATTACKEN[n]),
+  ...teileVon(t).filter(a => a.wirkung.attacke).map(a => a.wirkung.attacke)].filter(Boolean); // Aufwertungen können eine Attacke dazugeben
 const naechsteAttacke = (t) => lernliste(t.art).find(([s, n]) => s > t.stufe && !(t.attacken || []).includes(n));
 
 // =====================================================================
@@ -9541,7 +10581,9 @@ function bewege(dt) {
     if (pruefeBande()) return;        // lauert die Schattenbande in der Nähe?
     if (pruefeStrassenKampf()) return; // Donut-Gang gegen Schattenbande!
     if (pruefeNebenFund()) return;
-    if (pruefeWerkzeugkasten()) return; // den Werkzeugkasten auf dem KIT-Campus gefunden?     // etwas für eine Nebengeschichte gefunden?
+    if (pruefeWerkzeugkasten()) return;
+    if (pruefeEiFund()) return;
+    if (pruefeGebietStory()) return; // Ausreißer oder Hinweis einer Gebiets-Geschichte // ein Ei im Gras oder ein Monsternest? // den Werkzeugkasten auf dem KIT-Campus gefunden?     // etwas für eine Nebengeschichte gefunden?
     if (brunnenBei(spieler.tx, spieler.ty) >= 0) { besucheBrunnen(brunnenBei(spieler.tx, spieler.ty)); return; } // Wunschbrunnen
     if (spieler.tx === ZUHAUSE.tx && spieler.ty === ZUHAUSE.ty) besucheZuhause();
     else if (heilBei(spieler.tx, spieler.ty) >= 0) betrete("heil", heilBei(spieler.tx, spieler.ty));
@@ -10008,6 +11050,93 @@ RAEUME.schloss = { name: "🏰 Schloss Karlsruhe", schloss: true,
     "                                                                   ",
   ] };
 
+// ---------------------------------------------------------------------
+// JEDES GEBÄUDE IST ANDERS: Aus dem Ort des Gebäudes wird eine feste Zufallszahl.
+// Damit bekommt jede Heilstation, jedes Labor und jeder Laden: einen eigenen Grundriss,
+// eigene Farben, eine eigene Person mit Namen, eigene Deko und ein eigenes Haustier-Monster.
+// Neue Zeichen: k Krankenbett, g Bild an der Wand, u Uhr, y Sessel, j Aquarium, h Wasserspender, m Haustier-Monster
+// ---------------------------------------------------------------------
+const PLAN_VARIANTEN = {
+  heil: [RAEUME.heil.plan,
+    ["#############", "#P....N....P#", "#..TTTTTTT..#", "#...........#", "#.BB.....BB.#", "#...........#", "#P.........P#", "######D######"],
+    ["###########", "#k.k.N.k.k#", "#...TTT...#", "#.........#", "#B.......B#", "#.........#", "#####D#####"],
+    ["#########", "#P..N..h#", "#.TTTTT.#", "#.......#", "#B.....B#", "#.......#", "####D####"]],
+  labor: [RAEUME.labor.plan,
+    ["#############", "#CCC..N..CCC#", "#...........#", "#.LL.....LL.#", "#...........#", "#.LL.....LL.#", "#R.........R#", "######D######"],
+    ["###########", "#RR..N..CC#", "#.........#", "#L.L...L.L#", "#.........#", "#j.......C#", "#####D#####"]],
+  laden: [RAEUME.laden.plan,
+    ["#############", "#RRRR.N.RRRR#", "#....TTT....#", "#...........#", "#.RR.RR.RR..#", "#...........#", "#P.........P#", "######D######"],
+    ["#########", "#RR.N.RR#", "#..TTT..#", "#.......#", "#R.....R#", "#R.....R#", "#.......#", "####D####"],
+    ["###########", "#R..N....R#", "#.TTT.....#", "#......RR.#", "#.RR......#", "#......RR.#", "#####D#####"]],
+};
+PLAN_VARIANTEN.apotheke = PLAN_VARIANTEN.kiosk = PLAN_VARIANTEN.baeckerei = PLAN_VARIANTEN.laden;
+const FARB_VARIANTEN = {
+  wand: ["#f8bbd0", "#e1f5fe", "#e8f5e9", "#fff9c4", "#f3e5f5", "#ffe0b2", "#d7ccc8", "#cfd8dc", "#ffccbc", "#dcedc8"],
+  boden: [["#ffffff", "#eceff1"], ["#d7a86e", "#c99a60"], ["#bcaaa4", "#ad9c96"], ["#e3f2fd", "#bbdefb"], ["#f1f8e9", "#dcedc8"], ["#efebe9", "#d7ccc8"], ["#fce4ec", "#f8bbd0"], ["#cfd8dc", "#b0bec5"]],
+  theke: ["#ec407a", "#8d6e63", "#43a047", "#1e88e5", "#ef6c00", "#7e57c2", "#00897b", "#c62828", "#5d4037", "#f9a825"],
+};
+const HAUT = ["#f2c49b", "#e0ac69", "#c68642", "#8d5524", "#f5d0b5", "#ffdbac"];
+const HAARE = ["#3e2723", "#212121", "#ffd54f", "#bf360c", "#9e9e9e", "#6d4c41", "#f8bbd0", "#eceff1"];
+const KLEIDUNG = ["#e53935", "#43a047", "#1e88e5", "#fdd835", "#8e24aa", "#00897b", "#f4511e", "#3949ab", "#6d4c41", "#ec407a"];
+const VORNAMEN_W = ["Mia", "Lotte", "Emma", "Ida", "Hanna", "Frieda", "Nele", "Aylin", "Sofia", "Greta", "Mara", "Leni", "Zoe", "Paula", "Elif", "Jule"];
+const VORNAMEN_M = ["Ben", "Karl", "Jonas", "Emil", "Mats", "Theo", "Luca", "Yusuf", "Paul", "Finn", "Ole", "Can", "Henri", "Milo", "Jakob", "Noah"];
+const ROLLEN = { heil: ["Pflegerin", "Pfleger"], laden: ["Verkäuferin", "Verkäufer"], apotheke: ["Apothekerin", "Apotheker"], kiosk: ["Kioskbesitzerin", "Kioskbesitzer"],
+  baeckerei: ["Bäckerin", "Bäcker"], schule: ["Lehrerin", "Lehrer"], kino: ["Kartenverkäuferin", "Kartenverkäufer"], hotel: ["Rezeptionistin", "Rezeptionist"],
+  konzert: ["Musikerin", "Musiker"], theater: ["Schauspielerin", "Schauspieler"], museum: ["Museumsführerin", "Museumsführer"], mensa: ["Köchin", "Koch"], bibliothek: ["Bibliothekarin", "Bibliothekar"] };
+const GRUESSE = {
+  heil: ["Hallo, ich bin {n}! Deine Monster sehen müde aus.", "Willkommen in meiner Heilstation! Ich bin {n}.", "Oh, Besuch! Ich bin {n} – bei mir wird jedes Monster wieder fit.",
+    "Psst, ich bin {n}. Mein Haustier {t} schläft gerade.", "Hereinspaziert! {n} hier. Heute gibt es Kuscheleinheiten gratis."],
+  laden: ["Hallo! Ich bin {n}. Schau dich ruhig um!", "Willkommen! {n} mein Name – heute ist alles frisch eingetroffen.", "Na, was darf's sein? Ich bin {n}.",
+    "Hereinspaziert! Ich bin {n} und kenne jedes Regal auswendig.", "Hallo! Ich bin {n}. {t} passt hier auf, dass nichts runterfällt."],
+};
+const UNVERAENDERT = ["exoten", "donut", "schloss", "unterwasser"]; // diese Räume gibt es nur einmal: die bleiben, wie sie sind
+function zufallVon(text) { // feste Zufallszahlen aus einem Text (gleicher Text = gleiche Zahlen)
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+const _raeume = {};
+function individuellerRaum(art, index, haus) {
+  const basis = RAEUME[art];
+  if (UNVERAENDERT.includes(art)) return basis;
+  const schluessel = haus ? `${haus.art}@${haus.tx},${haus.ty}` : `${art}#${index}`;
+  if (_raeume[schluessel]) return _raeume[schluessel];
+  const z = zufallVon(schluessel), wahl = (liste) => liste[Math.floor(z() * liste.length)];
+  // Grundriss
+  const varianten = PLAN_VARIANTEN[haus?.art === "markt" ? "laden" : art];
+  const plan = (varianten ? wahl(varianten) : basis.plan).map(zeile => [...zeile]);
+  const h = plan.length, w = plan[0].length;
+  // Deko an der Rückwand: Bilder und eine Uhr
+  let uhr = false;
+  for (let x = 2; x < w - 2; x++) if (plan[0][x] === "#" && z() < 0.3) { plan[0][x] = !uhr && z() < 0.4 ? "u" : "g"; uhr ||= plan[0][x] === "u"; }
+  // Deko in den unteren Ecken (dort stört sie nie den Weg zur Tür) – und das Haustier
+  const haustierPool = MONSTER.filter(m => m.selten >= 10 && !m.legendaer);
+  const haustier = wahl(haustierPool).id;
+  const ecken = [[1, h - 2], [w - 2, h - 2]].filter(([x, y]) => plan[y][x] === ".");
+  if (ecken.length) { const [x, y] = ecken.splice(Math.floor(z() * ecken.length), 1)[0]; plan[y][x] = "m"; }
+  for (const [x, y] of ecken) if (z() < 0.7) plan[y][x] = wahl(["y", "j", "h", "P"]);
+  // Farben
+  const boden = wahl(FARB_VARIANTEN.boden), theke = wahl(FARB_VARIANTEN.theke);
+  const farben = { ...basis.farben, wand: z() < 0.75 ? wahl(FARB_VARIANTEN.wand) : basis.farben.wand, boden1: boden[0], boden2: boden[1], theke, thekeOben: tonung(theke, 70) };
+  // Die Person: eigenes Aussehen und eigener Name
+  const frau = z() < 0.5, rolle = ROLLEN[haus?.art === "markt" ? "laden" : haus?.art || art];
+  let name = `${rolle ? rolle[frau ? 0 : 1] + " " : ""}${wahl(frau ? VORNAMEN_W : VORNAMEN_M)}`;
+  if (art === "labor") name = LABORE[index]?.professor || name;
+  const istFrau = art === "labor" ? name.startsWith("Professorin") : frau;
+  const kleidung = art === "heil" ? wahl(["#ffffff", "#f48fb1", "#81d4fa", "#a5d6a7"]) : art === "labor" ? "#ffffff" : wahl(KLEIDUNG);
+  const person = L(wahl(HAUT), art === "labor" ? wahl(["#9e9e9e", "#eceff1", "#3e2723", "#212121"]) : wahl(HAARE), kleidung, wahl(["#37474f", "#212121", "#5d4037", "#1a237e", "#455a64"]),
+    art === "heil" && z() < 0.5 ? "#ffffff" : z() < 0.25 ? wahl(KLEIDUNG) : null, istFrau && z() < 0.75 ? { langeHaare: true } : {});
+  // Name vom Raum, Begrüßung und Hinweis
+  const ort = art === "heil" && HEILSTATIONEN[index] ? naechsteStrasse((HEILSTATIONEN[index].tx + 0.5) * T, (HEILSTATIONEN[index].ty + 0.5) * T) : null;
+  const raumName = art === "heil" ? `Heilstation ${ort || HEILSTATIONEN[index]?.teil || ""}`.trim() : art === "labor" ? `Labor von ${name}` : basis.name;
+  const gruesse = GRUESSE[art === "heil" ? "heil" : "laden"];
+  const gruss = wahl(gruesse).replace("{n}", `<b>${name}</b>`).replace("{t}", monsterMit(haustier).name);
+  const symbol = basis.hinweis.split(" ")[0];
+  const hinweis = `${symbol} Sprich mit ${name} (Leertaste).${art === "labor" ? " Die Computer sind für dein Lager." : ""} ${monsterMit(haustier).name} wohnt auch hier!`;
+  return (_raeume[schluessel] = { ...basis, plan: plan.map(r => r.join("")), farben, person, personName: name, name: raumName, gruss, hinweis, haustier, schluessel,
+    teppich: z() < 0.5 ? wahl(["rgba(198,40,40,.25)", "rgba(21,101,192,.22)", "rgba(46,125,50,.22)", "rgba(123,31,162,.22)", "rgba(249,168,37,.3)"]) : null });
+}
+
 let drinnen = null; // null = draußen, sonst { art, index, raum, draussen: {tx, ty} }
 const raumZeichen = (x, y) => drinnen?.raum.plan[y]?.[x] ?? "#";
 const GEHEGE_IM_HAUS = { W: "terrarium", V: "voliere", S: "schildkroeten", F: "fledermaushoehle", A: "unterwasser", "~": "schloss" }; // Gehege-Zeichen (Exotenhaus, Schloss …)
@@ -10018,11 +11147,11 @@ const begehbarInnen = (x, y) => { // Möbel, Wände und Personen stehen im Weg
 };
 
 function betrete(art, index, haus = null) { // haus = ein bekanntes Gebäude (Schule, Kino …)
-  const raum = RAEUME[art];
+  const raum = individuellerRaum(art, index, haus); // jedes Gebäude sieht anders aus
   drinnen = { art, index, raum, haus, draussen: { tx: spieler.tx, ty: spieler.ty } };
   const tuerY = raum.plan.findIndex(z => z.includes("D")), tuerX = raum.plan[tuerY].indexOf("D");
   Object.assign(spieler, { tx: tuerX, ty: tuerY - 1, ziel: null, fortschritt: 0, richtung: "oben" });
-  zeigeMeldung(haus?.art === "fahrschule" ? "🚲 Sprich mit dem Fahrlehrer an der Tafel (Leertaste)." : raum.hinweis);
+  zeigeMeldung(haus?.art === "fahrschule" ? `🚲 Sprich mit ${raum.personName || "dem Fahrlehrer"} an der Tafel (Leertaste).` : raum.hinweis);
   aktualisiereHud();
 }
 function verlasse() {
@@ -10034,7 +11163,7 @@ function verlasse() {
 function innenAktion() { // Leertaste drinnen: mit der Person reden (auch über die Theke) oder den Computer benutzen
   const [dx, dy] = RICHTUNG[spieler.richtung];
   let x = spieler.tx + dx, y = spieler.ty + dy, ch = raumZeichen(x, y);
-  if (ch === "T") { x += dx; y += dy; ch = raumZeichen(x, y); } // über die Theke hinweg
+  for (let i = 0; i < 3 && (ch === "T" || (ch === "Q" && drinnen.raum.buehne)); i++) { x += dx; y += dy; ch = raumZeichen(x, y); } // über die Theke (oder die Bühne) hinweg
   if (drinnen.art === "donut" && ["N", "1", "2"].includes(ch)) { donutGespraech(ch); return; } // Mail, Nel oder Oin
   if (drinnen.art === "schloss" && schlossAktion(ch)) return; // im Schloss: Geschichte, Tagebuchseiten, Baron, Turm
   if (ch === "N") {
@@ -10044,6 +11173,10 @@ function innenAktion() { // Leertaste drinnen: mit der Person reden (auch über 
     else if (drinnen.art === "exoten") zeigeGehegeInfo();
     else zeigeLaden(undefined, null);
   } else if (ch === "C" && drinnen.art === "labor") zeigeTeam(true);
+  else if (ch === "m" && drinnen.raum.haustier) { // das Haustier-Monster
+    const m = monsterMit(drinnen.raum.haustier);
+    zeigeMeldung(`🐾 Das ist ${m.name}, das Haustier von ${drinnen.raum.personName}. Es freut sich über deinen Besuch!`);
+  }
 }
 
 function zeichneInnen(zeit) {
@@ -10071,6 +11204,15 @@ function zeichneInnen(zeit) {
       if (rand(0, 1)) P(0, 15, 16, 1, "#8d6e63"); if (rand(0, -1)) P(0, 0, 16, 1, "#8d6e63");
       if (rand(1, 0)) P(15, 0, 1, 16, "#8d6e63"); if (rand(-1, 0)) P(0, 0, 1, 16, "#8d6e63");
     }
+    if (drinnen.raum.teppich && rx >= 2 && rx <= plan[0].length - 3 && ry >= 3 && ry <= plan.length - 2 && ch !== "#") P(0, 0, 16, 16, drinnen.raum.teppich); // Teppich
+    if (ch === "g" || ch === "u") { P(0, 0, 16, 16, farben.wand); P(0, 13, 16, 3, tonung(farben.wand, -40)); }
+    if (ch === "g") { const f = ["#e57373", "#64b5f6", "#81c784", "#ffd54f", "#ba68c8"]; P(3, 2, 10, 9, "#5d4037"); P(4, 3, 8, 7, f[(rx * 7 + ry) % 5]); P(4, 7, 8, 3, f[(rx * 3 + 2) % 5]); P(8, 4, 2, 2, "#fff9c4"); } // Bild
+    if (ch === "u") { P(4, 2, 8, 8, "#5d4037"); P(5, 3, 6, 6, "#fafafa"); P(7, 4, 2, 3, "#212121"); P(8, 6, 2, 1, "#212121"); } // Uhr
+    if (ch === "k") { P(1, 2, 14, 13, "#90a4ae"); P(2, 3, 12, 11, "#ffffff"); P(3, 4, 10, 3, "#e1f5fe"); P(2, 8, 12, 6, farben.theke); P(2, 8, 12, 1, farben.thekeOben); } // Krankenbett
+    if (ch === "y") { P(2, 4, 12, 10, tonung(farben.theke, -30)); P(3, 5, 10, 5, farben.theke); P(1, 7, 3, 7, farben.theke); P(12, 7, 3, 7, farben.theke); P(3, 14, 2, 2, "#4e342e"); P(11, 14, 2, 2, "#4e342e"); } // Sessel
+    if (ch === "j") { P(1, 3, 14, 11, "#37474f"); P(2, 4, 12, 9, "#4fc3f7"); P(2, 11, 12, 2, "#c2b280"); const fx = 3 + Math.floor(zeit / 300) % 8; P(fx, 7, 3, 2, "#ff7043"); P(fx + 3, 7, 1, 2, "#ff7043"); P(4, 8, 1, 3, "#43a047"); } // Aquarium
+    if (ch === "h") { P(5, 1, 6, 6, "#b3e5fc"); P(5, 1, 6, 1, "#e1f5fe"); P(4, 7, 8, 8, "#eceff1"); P(6, 9, 2, 1, "#1e88e5"); P(5, 15, 6, 1, "#90a4ae"); } // Wasserspender
+    if (ch === "m" && drinnen.raum.haustier) { const b = monsterImg(drinnen.raum.haustier), hu = Math.abs(Math.sin(zeit / 300)) * u * 1.5; if (b.complete) ctx.drawImage(b, x, y - hu, kp, kp); } // Haustier
     if (drinnen.art === "laden") { P(0, 7, 16, 1, "rgba(0,0,0,.12)"); P(0, 15, 16, 1, "rgba(0,0,0,.12)"); P((ry * 5) % 16, 0, 1, 7, "rgba(0,0,0,.1)"); }
     if (ch === "#") {
       if (ry === 0) { // Rückwand mit Fenstern
@@ -10399,6 +11541,11 @@ function zeichneNPCs(kx, ky, kp, zeit) {
     if (!npc.team && !(npc.schautBis > zeit)) // Leute ohne Kampf schauen sich ab und zu um
       npc.richtung = ["unten", "links", "unten", "rechts"][Math.floor(zeit / 2200 + npc.tx) % 4];
     if (npc.kitStory === "computron") { zeichneComputron(x, y, zeit); continue; }
+    if (npc.brut) {
+      zeichneBrutstation(x, y, zeit);
+      if (Math.abs(npc.tx - spieler.tx) <= 5 && Math.abs(npc.ty - spieler.ty) <= 5) beschrifte("🥚 Brutstation", x + kp / 2, y - 9 * ZOOM, "#d84315");
+      continue;
+    }
     if (npc.kombi) {
       zeichneKombiMaschine(x, y, zeit);
       if (Math.abs(npc.tx - spieler.tx) <= 5 && Math.abs(npc.ty - spieler.ty) <= 5) beschrifte("⚡ Kombinier-Maschine", x + kp / 2, y - 17 * ZOOM, "#4527a0");
@@ -10553,7 +11700,9 @@ function zeichne(zeit) {
   zeichneTechniken(kx, ky, kp, zeit, fx, fy);
   zeichneNeben(kx, ky, kp, zeit, fx, fy);
   zeichneKitStory(kx, ky, kp, zeit, fx, fy);
+  zeichneGebietStory(kx, ky, kp, zeit, fx, fy);
   zeichneWerkzeugkasten(kx, ky, kp, zeit, fx, fy);
+  zeichneEier(kx, ky, kp, zeit, fx, fy); // Eier im Gras und Monsternester
   zeichneSchlossTuer(kx, ky, kp, fx, fy);
   zeichneDrachennest(kx, ky, kp, zeit, fx, fy);
   zeichneSpieler(fx * kp - kx, fy * kp - ky);
@@ -10790,7 +11939,7 @@ let letzteZeit = performance.now(), bildNr = 0;
 function gameLoop(jetzt) {
   const dt = Math.min(0.05, (jetzt - letzteZeit) / 1000);
   letzteZeit = jetzt;
-  if (!pausiert) { bewege(dt); bewegeStrassenMonster(jetzt); bandeTick(jetzt); }
+  if (!pausiert) { bewege(dt); bewegeStrassenMonster(jetzt); bewegeGrasEier(jetzt); bandeTick(jetzt); }
   tickeUhr(dt); // die Zeit läuft immer – auch im Kampf und wenn ein Fenster offen ist
   zeichne(jetzt);
   if (bildNr % 6 === 0) zeichneMinikarte(jetzt); // die Minikarte reicht 10-mal pro Sekunde
@@ -10812,9 +11961,11 @@ function aktualisiereHud() {
   document.getElementById("schritte").textContent = stand.gebiete.length >= REGIONEN.length ? `👟 ${s} – alle Gebiete frei!`
     : s >= schritteFuerNeuesGebiet() ? `👟 ${s} – neues Gebiet frei!` : `👟 ${s} / ${schritteFuerNeuesGebiet()}`;
   document.getElementById("dexKnopf").textContent = `📖 Monsterdex ${stand.dex.length}/${MONSTER.length}`;
+  document.getElementById("eierKnopf").textContent = `🥚 Eier ${stand.eier.length}${stand.brut.some(b => b.fertig <= Date.now()) ? " 🐣" : ""}`;
+  document.getElementById("ruestungKnopf").textContent = `🛡️ Rüstungen ${stand.aufwertungen.length}/${Object.keys(AUFWERTUNGEN).length}`;
   const p = partner();
   const partnerHtml = p
-    ? `⭐ ${monsterBild(p.art, "klein")} ${art(p).name} St. ${p.stufe} ❤️ ${p.lp}/${maxLeben(p)}` : "⭐ Partner";
+    ? `⭐ ${monsterBildVon(p, "klein")} ${art(p).name} St. ${p.stufe} ❤️ ${p.lp}/${maxLeben(p)}` : "⭐ Partner";
   const knopf = document.getElementById("partnerKnopf");
   if (knopf.dataset.html !== partnerHtml) { knopf.innerHTML = partnerHtml; knopf.dataset.html = partnerHtml; } // nur bei Änderung neu
   document.getElementById("taschenKnopf").textContent =
@@ -10876,12 +12027,14 @@ function besucheStation(i) {
 // --- Laden: Gegenstände kaufen. sortiment = welche Items es hier gibt (null = alle)
 let aktuellesSortiment = null;
 let aktuellerTitel = null;
-function zeigeLaden(text = "Was möchtest du kaufen?", sortiment = null, titel = null) {
+function zeigeLaden(text = null, sortiment = null, titel = null) {
+  const drinnenGruss = !titel && drinnen?.raum.gruss; // drinnen im Laden: die eigene Begrüßung von der Person dort
+  text ??= drinnenGruss ? drinnen.raum.gruss + " Was möchtest du kaufen?" : "Was möchtest du kaufen?";
   aktuellerTitel = titel;
   aktuellesSortiment = sortiment;
   const name = titel || (drinnen?.haus ? HAUS_SYMBOL[drinnen.haus.art] + " " + drinnen.haus.name : "Monster-Laden");
   oeffneFenster(`
-    <div class="monster-bild">🏪</div>
+    ${drinnenGruss ? `<div>${personBild()}</div>` : `<div class="monster-bild">🏪</div>`}
     <h2>${name}</h2>
     <p>${text}</p>
     <p><b>💰 ${stand.muenzen} Münzen</b></p>
@@ -10917,10 +12070,10 @@ function besucheHeilstation(i) {
   stand.heilpunkt = { tx: h.tx, ty: h.ty }; // hier wachst du auf, wenn alle Monster erschöpft sind
   speichere();
   oeffneFenster(`
-    <div class="monster-bild">💗</div>
-    <h2>Monster-Heilstation</h2>
+    ${drinnen?.art === "heil" ? `<div>${personBild()}</div>` : `<div class="monster-bild">💗</div>`}
+    <h2>${drinnen?.art === "heil" ? "💗 " + drinnen.raum.name : "Monster-Heilstation"}</h2>
     <p class="klein">${strasse ? strasse + " · " : ""}${REGIONEN[h.region].name}</p>
-    <p>Willkommen! Sollen wir deine Monster wieder fit machen?</p>
+    <p>${drinnen?.art === "heil" ? drinnen.raum.gruss + " " : "Willkommen! "}Sollen wir deine Monster wieder fit machen?</p>
     <div class="auswahl">${stand.team.map((t, j) => `<div class="heil-monster" id="heil${j}">
       ${monsterBild(t.art)}<div class="typ">❤️ ${t.lp}/${maxLeben(t)}</div></div>`).join("")}</div>
     <div class="aktionen" id="heilKnoepfe">
@@ -10950,7 +12103,7 @@ function besucheLabor(i) {
   const lab = LABORE[i];
   const strasse = naechsteStrasse((lab.tx + 0.5) * T, (lab.ty + 0.5) * T);
   oeffneFenster(`
-    <div>${npcBild({ id: "prof" + i, aussehen: PROFESSOR_LOOK })}</div>
+    <div>${drinnen?.art === "labor" ? personBild() : npcBild({ id: "prof" + i, aussehen: PROFESSOR_LOOK })}</div>
     <h2>🔬 Monster-Labor</h2>
     <p class="klein">${strasse ? strasse + " · " : ""}${REGIONEN[lab.region].name}</p>
     <p>„Hallo! Ich bin <b>${lab.professor}</b>. Bei mir kannst du Monster ins Lager bringen und wieder abholen.“</p>
@@ -11061,7 +12214,7 @@ function warteNoch(name, minuten) { // wie viele Minuten noch, bis man hier wied
 }
 const zufallAus = (liste) => liste[Math.floor(Math.random() * liste.length)];
 const mische = (liste) => liste.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-const personBild = () => npcBild({ id: "haus-" + drinnen.art, aussehen: drinnen.raum.person });
+const personBild = () => npcBild({ id: "haus-" + (drinnen.raum.schluessel || drinnen.art), aussehen: drinnen.raum.person });
 
 function hausAktion(haus) {
   if (haus.art === "schule" || haus.art === "fahrschule" || haus.art === "museum") starteUnterricht(haus); // im Museum gibt es eine Quiz-Führung
@@ -11279,7 +12432,7 @@ function zeigeTasche(text = "") {
     ${text ? `<p><b>${text}</b></p>` : ""}
     <div class="item-liste">${Object.entries(ITEMS).map(([ding, it]) => `
       <div class="item-zeile ${stand.tasche[ding] ? "" : "leer"}">
-        ${itemBild(ding, 32)}
+        ${itemBild(ding, 44)}
         <span class="item-text"><b>${it.name}</b> × ${stand.tasche[ding]}<br><span class="typ">${it.text}</span></span>
         ${it.wo === "kampf" ? `<span class="typ">nur im Kampf</span>`
           : `<button ${stand.tasche[ding] ? "" : "disabled"} onclick="benutzeItem('${ding}')">Benutzen</button>`}
@@ -11298,7 +12451,15 @@ function benutzeItem(ding) {
     return;
   }
   // sonst: für welches Monster?
-  const passt = (t) => it.belebt ? t.lp === 0 : it.heilt ? t.lp > 0 && t.lp < maxLeben(t) : true;
+  if (it.teamHeilt) { // Gruppentrank: alle auf einmal
+    if (!stand.team.some(t => t.lp > 0 && t.lp < maxLeben(t))) { zeigeTasche("Alle Monster sind schon gesund."); return; }
+    stand.tasche[ding]--;
+    for (const t of stand.team) if (t.lp > 0) t.lp = Math.min(maxLeben(t), t.lp + it.teamHeilt);
+    speichere(); aktualisiereHud();
+    zeigeTasche(`💗 Alle Monster im Team wurden um bis zu ${it.teamHeilt} Lebenspunkte geheilt!`);
+    return;
+  }
+  const passt = (t) => it.belebt ? t.lp === 0 : it.heilt ? t.lp > 0 && t.lp < maxLeben(t) : it.stark ? (t.pulver || 0) < 10 : true;
   oeffneFenster(`
     <h2>${itemBild(ding, 32)} ${it.name}</h2>
     <p>Für welches Monster?</p>
@@ -11311,7 +12472,9 @@ function itemFuer(ding, i) {
   if (!stand.tasche[ding]) return;
   stand.tasche[ding]--;
   let texte;
-  if (it.belebt) { t.lp = Math.ceil(maxLeben(t) / 2); texte = [`✨ ${art(t).name} ist wieder wach!`]; }
+  if (it.belebt) { t.lp = it.voll ? maxLeben(t) : Math.ceil(maxLeben(t) / 2); texte = [`✨ ${art(t).name} ist wieder wach!`]; }
+  else if (it.stufeHoch) texte = gibEPDraussen(t, Math.max(1, epFuerStufe(t.stufe) - t.ep));
+  else if (it.stark) { t.stark = (t.stark || 0) + 1; t.pulver = (t.pulver || 0) + 1; t.lp += 2; texte = [`✨ ${art(t).name} ist jetzt für immer etwas stärker! (${t.pulver}/10)`]; }
   else if (it.heilt) { const vorher = t.lp; t.lp = Math.min(maxLeben(t), t.lp + it.heilt); texte = [`💗 ${art(t).name} wurde um ${t.lp - vorher} Lebenspunkte geheilt.`]; }
   else if (it.ep) texte = gibEPDraussen(t, it.ep);
   speichere(); aktualisiereHud();
@@ -11497,10 +12660,11 @@ function teamKnopf(t, i, klick, gesperrt = false) {
   const m = art(t), aktiv = i === stand.partner;
   const entw = m.wird ? `Entwickelt sich ab Stufe ${m.wird.stufe}` : "Entwickelt sich nicht";
   return `<button class="${aktiv ? "aktiv" : ""}" ${t.lp === 0 || gesperrt ? "disabled" : ""} onclick="${klick}">
-    <div class="monster-bild">${monsterBild(t.art)}</div>${aktiv ? "⭐ " : ""}${m.name}
+    <div class="monster-bild">${monsterBildVon(t)}</div>${aktiv ? "⭐ " : ""}${m.name}
     <div class="typ">Stufe ${t.stufe} · ❤️ ${t.lp}/${maxLeben(t)}</div>
     <div class="typ">EP ${t.ep}/${epFuerStufe(t.stufe)}</div>
     ${t.stark ? `<div class="typ">✨ Kombiniert (+${t.stark})</div>` : ""}
+    ${teileVon(t).length ? `<div class="typ">🛡️ ${teileVon(t).map(a => a.name).join(", ")}</div>` : ""}
     <div class="typ">⚔️ ${attackenVon(t).map(a => a.name).join(", ")}</div>
     <div class="typ">${naechsteAttacke(t) ? `Lernt ${naechsteAttacke(t)[1]} bei Stufe ${naechsteAttacke(t)[0]}` : ""}</div>
     <div class="typ">${entw}</div></button>`;
@@ -11530,7 +12694,7 @@ function zeigeLager() {
                                      : "Hol Monster in dein Team (es ist noch Platz für " + (TEAM_MAX - stand.team.length) + ").")
                              : "Das Lager ist leer. Wenn dein Team voll ist, kommen gefangene Monster hierher."}</p>
     <div class="auswahl">${stand.lager.map((t, j) => `<div class="team-karte">
-      <div class="lager-monster">${monsterBild(t.art)}<br>${art(t).name}
+      <div class="lager-monster">${monsterBildVon(t)}<br>${art(t).name}
         <div class="typ">${art(t).typ} · Stufe ${t.stufe} · ❤️ ${t.lp}/${maxLeben(t)}</div><div class="typ">${entwicklungKurz(art(t))}</div></div>
       <button class="mini-knopf" onclick="${voll ? `zeigeTauschen(${j})` : `insTeam(${j})`}">${voll ? "🔄 Tauschen" : "➕ Ins Team"}</button>
     </div>`).join("")}</div>
@@ -11588,10 +12752,17 @@ function redeMit(i) {
   const npc = NPCS[i];
   npc.richtung = richtungZu(npc, spieler);
   npc.schautBis = performance.now() + 4000;
-  if (npc.kombi) { zeigeKombi(); return; }             // die Kombinier-Maschine
-  if (npc.kitStory) { kitGespraech(npc); return; }    // gehört zur KIT-Geschichte
+  if (npc.kombi) { zeigeKombi(); return; }
+  if (npc.brut) { zeigeBrut(); return; }               // die Brutstation für Eier             // die Kombinier-Maschine
+  if (npc.kitStory) { kitGespraech(npc); return; }
+  if (npc.gebietGeber) { gsGeberGespraech(npc); return; } // Gebiets-Geschichten
+  if (npc.gebietBoss) { gsBossGespraech(npc); return; }    // gehört zur KIT-Geschichte
   if (npc.id === "kit_prof_quantina" && kitQuantina(npc)) return;
   if (npc.team && !stand.besiegt[npc.id]) { trainerHerausforderung(npc); return; }
+  if (npc.team && aufwertungOffen(npc.id)) { // schon besiegt, aber die Aufwertung noch nicht bekommen (alte Spielstände)
+    oeffneFenster(`<div>${npcBild(npc)}</div><h2>${npc.name}</h2><p>„Du hast mich doch mal besiegt! Hier, das wollte ich dir noch geben.“</p><p>${gibAufwertung(npc.id)}</p>${weiterKnopf}`);
+    return;
+  }
   if (npc.donut) { redeMitDonutFreund(npc); return; } // Mitglied der Donut-Gang
   if (npc.neben) { nebenGespraech(npc); return; }       // gehört zu einer Nebengeschichte
   oeffneFenster(`<div>${npcBild(npc)}</div><h2>${npc.name}</h2>
@@ -11612,7 +12783,8 @@ const SICHT = 4; // so viele Kacheln weit schauen Trainer
 function pruefeTrainerBlick() {
   for (const npc of NPCS) {
     if (!npc.team || stand.besiegt[npc.id] || npc.tx == null) continue;
-    if (npc.kitStory && !kitKampfBereit(npc)) continue; // KIT-Geschichte: erst wenn du so weit bist
+    if (npc.kitStory && !kitKampfBereit(npc)) continue;
+    if (npc.gebietBoss && !gsBossBereit(gsVon(npc.gebietBoss))) continue; // Boss erst nach den 3 Aufgaben // KIT-Geschichte: erst wenn du so weit bist
     const [dx, dy] = RICHTUNG[npc.richtung];
     for (let s = 1; s <= SICHT; s++) {
       const x = npc.tx + dx * s, y = npc.ty + dy * s;
@@ -11772,7 +12944,7 @@ function setzeMonster(t, seite) {
   const neu = seite === "g" && !kampf.trainer && !stand.dex.includes(t.art) ? " <span style='color:#d33'>NEU!</span>" : "";
   document.getElementById(seite + "Info").innerHTML = `<b>${m.name}</b>${neu} ${typBadge(m.typ)} <span class="typ">Stufe ${t.stufe}${m.wird ? ` · ⬆️ ab St. ${m.wird.stufe}` : ""}</span>
     <div class="lebensbalken"><div id="${seite}Balken"></div></div><span class="typ" id="${seite}LP"></span>`;
-  platz(seite).innerHTML = monsterBild(t.art, "gross", seite === "p" ? "gespiegelt" : "");
+  platz(seite).innerHTML = monsterBildVon(t, "gross", seite === "p" ? "gespiegelt" : ""); // mit Kombination und Aufwertungen
   zeigeLP(t, seite);
 }
 function zeigeLP(t, seite) { // der Balken hat eine CSS-Übergangszeit, darum "läuft" er runter
@@ -12031,7 +13203,10 @@ function kampfEnde(html) {
   document.getElementById("kText").innerHTML = html;
   document.getElementById("kKnoepfe").innerHTML = `<div class="aktionen"><button onclick="beendeKampf()">Weiter</button></div>`;
 }
-function beendeKampf() { kampf = null; wild = null; schliesseFenster(); pruefeComputronGefangen(); }
+function beendeKampf() {
+  kampf = null; wild = null; schliesseFenster(); pruefeComputronGefangen();
+  if (eiNachKampf) { const ei = eiNachKampf; eiNachKampf = null; eiEnthuellen(ei, "Das Ei aus dem Nest!"); }
+}
 
 function zeigeKnoepfe() {
   const pm = art(partner());
@@ -12040,7 +13215,7 @@ function zeigeKnoepfe() {
     <div class="aktionen">${attackenVon(partner()).map((a, i) => `<button onclick="spielerAngriff(${i})">
       ⚔️ ${a.name}<div class="typ">${a.typ} · Kraft ${a.kraft}</div></button>`).join("")}</div>
     <div class="aktionen">
-      ${kampf.trainer ? "" : `<button onclick="kugelAuswahl()">${itemBild("kugeln", 18)} Fangen</button>`}
+      ${kampf.trainer || kampf.nest ? "" : `<button onclick="kugelAuswahl()">${itemBild("kugeln", 18)} Fangen</button>`}
       <button onclick="itemAuswahl()">🎒 Items</button>
       <button onclick="wechselAuswahl()">🔄 Wechseln</button>
       ${kampf.trainer ? "" : `<button onclick="flucht()">🏃 Flüchten</button>`}
@@ -12431,13 +13606,16 @@ async function zug(angreifer, ziel, a, seite) {
     await sage(`💗 ${art(angreifer).name} heilt sich um ${angreifer.lp - vorher} Lebenspunkte!`, 1100);
     return;
   }
-  const trifft = Math.random() <= a.treffer;
+  const trifft = Math.random() <= a.treffer + teilSumme(angreifer, "treffer") + (seite === "p" && kampf.zielen ? kampf.zielen : 0); // Aufwertungen und Zielbrille: trifft öfter
   await spieleAttacke(a, seite); // jede Attacke hat ihre eigene Animation
   if (!trifft) { await ausweichen(zielSeite); await sage(`${wer} setzt <b>${a.name}</b> ein… Daneben!`, 900); return; }
   const w = wirkung(a.typ, art(ziel).typ);
   const bonus = Math.floor((angreifer.stufe - 1) / 2) + Math.floor((angreifer.stark || 0) / 5); // höhere Stufe (und Kombinieren) = mehr Schaden
   const riegel = seite === "p" && kampf.kraft ? kampf.kraft : 1; // Kraftriegel macht deine Attacken stärker
-  let schaden = Math.max(1, Math.round((a.kraft + bonus + Math.floor(Math.random() * 3)) * w * riegel));
+  let schaden = Math.max(1, Math.round((a.kraft + bonus + teilSumme(angreifer, "kraft") + Math.floor(Math.random() * 3)) * w * riegel));
+  const ruestung = Math.min(0.5, teilSumme(ziel, "ruestung")); // Rüstungs-Aufwertungen fangen Schaden ab
+  if (ruestung) schaden = Math.max(1, Math.round(schaden * (1 - ruestung)));
+  if (seite === "g" && kampf.schutz) schaden = Math.max(1, Math.round(schaden * (1 - kampf.schutz))); // Schutzschild für deinen Partner
   const sofort = a.sofortBis && ziel.stufe <= a.sofortBis; // z. B. Ultra-Lichtstrahl: bis Stufe 20 sofort besiegt
   if (sofort) schaden = Math.max(schaden, ziel.lp);
   await typEffekt(zielSeite, a.typ);
@@ -12471,15 +13649,21 @@ function kugelAuswahl() {
   if (!kampf || kampf.beschaeftigt || kampf.ende) return;
   document.getElementById("kText").innerHTML = "Welchen Fangkristall willst du werfen?";
   document.getElementById("kKnoepfe").innerHTML = `<div class="aktionen">
-    ${["kugeln", "superkugeln", "meisterkugeln"].map(k => `<button ${stand.tasche[k] ? "" : "disabled"} onclick="fangen('${k}')">
-      ${itemBild(k)} ${ITEMS[k].name} (${stand.tasche[k]})</button>`).join("")}
+    ${Object.keys(ITEMS).filter(k => "fang" in ITEMS[k]).map(k => `<button ${stand.tasche[k] ? "" : "disabled"} onclick="fangen('${k}')">
+      ${itemBild(k)} ${ITEMS[k].name} (${stand.tasche[k]})${extraFang(ITEMS[k]) ? " ⭐" : ""}</button>`).join("")}
     <button onclick="zeigeKnoepfe()">Zurück</button></div>`;
+}
+// Spezial-Kristalle: wirken nur nachts oder bei bestimmten Typen besser
+function extraFang(k) {
+  if (!wild) return 0;
+  return (k.nachtFang && istNacht() ? k.nachtFang : 0) + (k.typFang && k.typFang.includes(art(wild).typ) ? 0.4 : 0);
 }
 // Items im Kampf: Tränke für den Partner oder ein Kraftriegel
 function itemAuswahl() {
   if (!kampf || kampf.beschaeftigt || kampf.ende) return;
   document.getElementById("kText").innerHTML = "Welches Item willst du benutzen?";
-  const im = Object.keys(ITEMS).filter(k => ITEMS[k].wo !== "karte" && !("fang" in ITEMS[k]));
+  const im = Object.keys(ITEMS).filter(k => ITEMS[k].wo !== "karte" && !("fang" in ITEMS[k]) && stand.tasche[k] > 0); // nur was du auch hast
+  if (!im.length) document.getElementById("kText").innerHTML = "Du hast keine Items für den Kampf. Kauf welche im Laden 🏪!";
   document.getElementById("kKnoepfe").innerHTML = `<div class="aktionen">
     ${im.map(k => `<button ${stand.tasche[k] ? "" : "disabled"} onclick="itemImKampf('${k}')">
       ${itemBild(k)} ${ITEMS[k].name} (${stand.tasche[k]})<div class="typ">${ITEMS[k].text}</div></button>`).join("")}
@@ -12498,6 +13682,19 @@ function itemImKampf(ding) {
       fliegendeZahl("p", "+" + (p.lp - vorher), "#2e7d32");
       zeigeLP(p, "p");
       await sage(`🧪 ${art(p).name} trinkt ${it.name === "Heiltrank" ? "einen" : "einen"} ${it.name} und erholt sich.`, 1100);
+    } else if (it.schutz || it.zielen) {
+      const k = it.schutz ? "schutz" : "zielen";
+      if (kampf[k]) { await sage(`${it.name} wirkt schon!`, 1000); return; }
+      stand.tasche[ding]--; kampf[k] = it[k];
+      await aufleuchten("p");
+      await sage(it.schutz ? `🛡️ Ein Schutzschild schimmert um ${art(p).name}!` : `🥽 ${art(p).name} setzt die Zielbrille auf – jetzt wird genau gezielt!`, 1300);
+    } else if (it.flucht) {
+      if (kampf.trainer || kampf.nest) { await sage("Hier kannst du nicht weglaufen!", 1100); return; }
+      stand.tasche[ding]--; aktualisiereHud();
+      await sage("💨 PUFF! Eine dicke Rauchwolke!", 700);
+      await platz("p").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).finished;
+      beendeKampf(); zeigeMeldung("💨 Du bist in der Rauchwolke entkommen!");
+      return;
     } else if (it.kraft) {
       if (kampf.kraft) { await sage("Der Kraftriegel wirkt schon!", 1000); return; }
       stand.tasche[ding]--;
@@ -12579,14 +13776,15 @@ async function gegnerBesiegt() {
     const t = kampf.trainer;
     stand.besiegt[t.id] = true;
     stand.muenzen += t.preis;
-    const extra = t.beiSieg ? t.beiSieg() : ""; // z. B. die Geschichte der Schattenbande geht weiter
+    const extra = (t.beiSieg ? t.beiSieg() : "") + gibAufwertung(t.id); // z. B. die Geschichte geht weiter, oder es gibt eine Aufwertung
     speichere(); aktualisiereHud();
     kampfEnde(`🏆 Du hast <b>${t.name}</b> besiegt!<br>„${t.nachher}“<br>Du bekommst 💰 ${t.preis} Münzen.${extra}`);
   } else {
     const muenzen = 5 + wild.stufe * 2;
     stand.muenzen += muenzen;
+    const ei = kampf.nest === "gs" ? gsAusreisserBesiegt() : kampf.nest ? nestBesiegt(kampf.nest) : ""; // die Nest-Mutter ist besiegt: das Ei gehört dir!
     speichere(); aktualisiereHud();
-    kampfEnde(`Du bekommst 💰 ${muenzen} Münzen.<br><span class="klein">Tipp: Wenn du ein Monster fangen willst, schwäche es nur, statt es zu besiegen.</span>`);
+    kampfEnde(`Du bekommst 💰 ${muenzen} Münzen.${ei}<br><span class="klein">Tipp: Wenn du ein Monster fangen willst, schwäche es nur, statt es zu besiegen.</span>`);
   }
 }
 
@@ -12660,7 +13858,7 @@ function fangen(ball = "kugeln") {
       { transform: an(boden) }], { duration: 550, easing: "ease-in", fill: "forwards" }).finished;
     // 4) pulsieren: bei Erfolg 3-mal, sonst nur 1–2-mal
     const chance = kristall.fang >= 1 ? 1 // Meisterkristall: klappt immer
-      : Math.min(0.95, 0.2 + kristall.fang + 0.65 * (1 - wild.lp / maxLeben(wild))); // je schwächer, desto leichter
+      : Math.min(0.95, 0.2 + kristall.fang + extraFang(kristall) + 0.65 * (1 - wild.lp / maxLeben(wild))); // je schwächer, desto leichter
     const klappt = Math.random() < chance, pulse = klappt ? 3 : 1 + Math.floor(Math.random() * 2);
     for (let i = 0; i < pulse; i++) {
       await warte(280);
@@ -12689,9 +13887,11 @@ function fangen(ball = "kugeln") {
     if (neu) stand.dex.push(m.id);
     let text = neu ? `${m.name} wurde im Monsterdex eingetragen.` : `${m.name} ist schon in deinem Monsterdex.`;
     if (stand.team.length < TEAM_MAX) {
+      if (kristall.fangHeilt) wild.lp = maxLeben(wild); // Heilkristall: ganz gesund
       stand.team.push({ ...wild, ep: 0 }); // behält seine Attacken
       text += " Es ist jetzt in deinem Team!";
     } else {
+      if (kristall.fangHeilt) wild.lp = maxLeben(wild);
       stand.lager.push({ ...wild, ep: 0 });
       text += ` Dein Team ist voll (${TEAM_MAX}), deshalb kommt es ins 📦 Lager. Im 🔬 Monster-Labor kannst du tauschen.`;
     }
@@ -13382,7 +14582,7 @@ function zeigeNebengeschichten() {
     return `<p>🔸 <b>${g.titel}</b><br><span class="klein">${g.schritte[s]}${extra}</span></p>`;
   });
   const fertig = NEBENGESCHICHTEN.filter(g => stand.neben[g.id] === "fertig").length;
-  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer in ganz Karlsruhe · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${schlossFortschrittHtml()}${kitFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
+  oeffneFenster(`<h2>🗺️ Nebengeschichten</h2><p class="klein">Kleine Abenteuer in ganz Karlsruhe · ${fertig} von ${NEBENGESCHICHTEN.length} geschafft</p>${gebietStoriesHtml()}${schlossFortschrittHtml()}${kitFortschrittHtml()}${zeilen.join("")}${weiterKnopf}`);
 }
 document.getElementById("nebenKnopf").onclick = zeigeNebengeschichten;
 
@@ -13870,6 +15070,108 @@ const KOMBI_PLUS = 5, KOMBI_MAX = 30;                 // so viel stärker wird e
 const WERKZEUG_ENDEN = [295, 298, 301, 304, 307, 310, 313];
 const WERKZEUGKASTEN_PLATZ = freierPlatzBei(49.01053, 8.41699); // bei der Windkanalhalle
 stand.kombi ??= null; // was gerade in der Maschine ist
+// Welche Typen passen zusammen? (feste Paare – zum Entdecken)
+const TYP_PAARE = [["Feuer", "Drache"], ["Feuer", "Gestein"], ["Feuer", "Licht"], ["Wasser", "Eis"], ["Wasser", "Pflanze"], ["Wasser", "Flug"],
+  ["Pflanze", "Gift"], ["Pflanze", "Licht"], ["Elektro", "Stahl"], ["Elektro", "Flug"], ["Elektro", "Psycho"], ["Flug", "Drache"],
+  ["Gestein", "Kampf"], ["Gestein", "Stahl"], ["Licht", "Psycho"], ["Geist", "Psycho"], ["Geist", "Gift"], ["Geist", "Eis"],
+  ["Normal", "Kampf"], ["Normal", "Flug"], ["Eis", "Drache"], ["Kampf", "Stahl"]];
+const passtZuTyp = (typ) => TYP_PAARE.filter(p => p.includes(typ)).map(p => p[0] === typ ? p[1] : p[0]);
+function kombiPasst(a, b) { // passen die beiden zusammen? (gleiche Familie geht nicht)
+  if (familieWurzel(a.art) === familieWurzel(b.art)) return false;
+  return passtZuTyp(art(a).typ).includes(art(b).typ);
+}
+// Aufwertungen: welche hast du, welche sind noch nicht angebaut?
+stand.aufwertungen ||= [];
+function alleMonster() { return [...stand.team, ...stand.lager, ...(stand.kombi && !stand.kombi.ultra ? [stand.kombi.ergebnis] : [])]; }
+const freieAufwertungen = () => stand.aufwertungen.filter(k => !alleMonster().some(t => (t.teile || []).includes(k)));
+const aufwertungOffen = (npcId) => !!AUFWERTUNG_VON[npcId] && stand.besiegt[npcId] && !stand.aufwertungen.includes(AUFWERTUNG_VON[npcId]);
+function gibAufwertung(npcId) { // nach dem Sieg: die Aufwertung von diesem Trainer (nur einmal)
+  const k = AUFWERTUNG_VON[npcId];
+  if (!k || stand.aufwertungen.includes(k)) return "";
+  stand.aufwertungen.push(k); speichere();
+  const a = AUFWERTUNGEN[k];
+  return `<br>🛡️ Du bekommst die Aufwertung <b>${a.name}</b>! ${wirkungText(a)} – passt an <b>${monsterMit(a.familie).name}</b> und seine Entwicklungen. Anbauen kannst du sie an der ⚡ Kombinier-Maschine im KIT.`;
+}
+function wirkungText(a) {
+  const w = a.wirkung;
+  return w.ruestung ? `🛡️ −${Math.round(w.ruestung * 100)} % Schaden` : w.kraft ? `⚔️ +${w.kraft} Schaden` : w.leben ? `❤️ +${w.leben} Leben`
+    : w.treffer ? `🎯 trifft öfter` : w.attacke ? `✨ neue Attacke ${w.attacke.name}` : "";
+}
+const SLOT_NAME = { kopf: "Kopf", koerper: "Körper", ruecken: "Rücken", waffe: "Waffe" };
+function zeigeAufwertungen() {
+  const frei = freieAufwertungen();
+  oeffneFenster(`<h2>🛡️ Aufwertungen anbauen</h2>
+    <p class="klein">Du hast ${stand.aufwertungen.length} von ${Object.keys(AUFWERTUNGEN).length} Aufwertungen. Besiege Trainer, um mehr zu bekommen – jede gibt es nur einmal.</p>
+    ${frei.length ? `<div class="auswahl">${frei.map(k => { const a = AUFWERTUNGEN[k], passend = alleMonster().filter(t => familieWurzel(t.art) === a.familie && !(t.teile || []).includes(k) && stand.kombi?.ergebnis !== t);
+      return `<button ${passend.length ? "" : "disabled"} onclick="aufwertungWahl('${k}')"><span class="technik-symbol" style="background:${a.farbe};color:#fff">🛡️</span><br><b>${a.name}</b>
+        <div class="typ">${SLOT_NAME[a.slot]} · ${wirkungText(a)}</div><div class="typ">für ${monsterMit(a.familie).name}-Familie${passend.length ? "" : " (hast du gerade nicht)"}</div></button>`; }).join("")}</div>`
+      : "<p>Du hast gerade keine Aufwertung, die noch nicht angebaut ist.</p>"}
+    <div class="aktionen"><button onclick="zeigeKombi()">Zurück</button></div>`);
+}
+function aufwertungWahl(k) {
+  const a = AUFWERTUNGEN[k];
+  const liste = kombiListe().filter(x => familieWurzel(x.t.art) === a.familie && !(x.t.teile || []).includes(k));
+  oeffneFenster(`<h2>🛡️ ${a.name} anbauen</h2><p>An welches Monster? <span class="klein">(${SLOT_NAME[a.slot]} · ${wirkungText(a)})</span></p>
+    <div class="auswahl">${liste.map(x => kombiKarte(x.t, `aufwertungAnbauen('${k}', '${x.wo}')`)).join("")}</div>
+    <div class="aktionen"><button onclick="zeigeAufwertungen()">Zurück</button></div>`);
+}
+function aufwertungAnbauen(k, wo) {
+  const t = kombiMonster(wo), a = AUFWERTUNGEN[k];
+  if (!t || !freieAufwertungen().includes(k) || familieWurzel(t.art) !== a.familie) return;
+  t.teile = [...(t.teile || []).filter(x => AUFWERTUNGEN[x]?.slot !== a.slot), k]; // pro Stelle (Kopf, Körper …) ein Teil
+  t.lp = Math.min(maxLeben(t), t.lp + (a.wirkung.leben || 0));
+  speichere(); aktualisiereHud();
+  oeffneFenster(`<h2>🛡️ Angebaut!</h2><div>${monsterBildVon(t, "gross")}</div><p><b>${art(t).name}</b> trägt jetzt: ${teileVon(t).map(x => x.name).join(", ")}</p>
+    <div class="aktionen"><button onclick="zeigeAufwertungen()">Noch eine</button><button onclick="schliesseFenster()">Fertig</button></div>`);
+}
+// --- Das Rüstungs-Buch (Knopf oben, wie der Monsterdex): alle Aufwertungen und was man kombinieren kann
+function zeigeRuestungen(seite = "ruestung") {
+  const reiter = `<div class="aktionen" style="margin-top:0">
+    <button class="${seite === "ruestung" ? "aktiv" : ""}" onclick="zeigeRuestungen('ruestung')">🛡️ Rüstungen</button>
+    <button class="${seite === "kombi" ? "aktiv" : ""}" onclick="zeigeRuestungen('kombi')">⚡ Was passt zusammen?</button></div>`;
+  if (seite === "ruestung") {
+    const trager = (k) => alleMonster().find(t => (t.teile || []).includes(k));
+    const zeilen = Object.entries(AUFWERTUNGEN).map(([k, a]) => {
+      const hat = stand.aufwertungen.includes(k), an = hat && trager(k), npc = NPCS.find(n => n.id === a.von);
+      const status = !hat ? `❔ Noch nicht gefunden – besiege <b>${npc ? npc.name : "?"}</b>${npc ? " " + imGebiet(npc.region) : ""}`
+        : an ? `✅ angebaut an <b>${art(an).name}</b>` : "🎒 noch nicht angebaut – an der ⚡ Kombinier-Maschine im KIT";
+      return `<div class="technik ${hat ? "" : "leer"}" style="display:flex;gap:10px;align-items:center;text-align:left">
+        <div>${hat && an ? monsterBildVon(an) : monsterBild(a.familie, "mittel", hat ? "" : "unbekannt")}</div>
+        <div><div class="technik-kopf"><span class="technik-symbol" style="background:${hat ? a.farbe : "#9e9e9e"}">🛡️</span><b>${hat ? a.name : "???"}</b></div>
+        <div class="typ">${SLOT_NAME[a.slot]} · ${hat ? wirkungText(a) : "?"} · für die <b>${monsterMit(a.familie).name}</b>-Familie</div>
+        <div class="typ">${status}</div></div></div>`;
+    });
+    oeffneFenster(`<h2>🛡️ Rüstungen ${stand.aufwertungen.length}/${Object.keys(AUFWERTUNGEN).length}</h2>${reiter}
+      <p class="klein">Rüstungen bekommst du einmal von bestimmten Trainern, wenn du sie besiegst. Jede passt an eine Monster-Familie.</p>
+      ${zeilen.join("")}${weiterKnopf}`);
+    return;
+  }
+  // Seite 2: welche Typen passen, und welche deiner Monster kannst du gerade kombinieren?
+  const typen = Object.keys(TYPFARBE);
+  const tabelle = typen.map(typ => `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:3px 0">${typBadge(typ)} ➕ ${passtZuTyp(typ).map(typBadge).join(" ") || "–"}</div>`).join("");
+  // für jede Art, die du hast: alle passenden Partner-Familien – auch die, die dir noch fehlen
+  const meine = [], gesehen = new Set();
+  for (const x of kombiListe()) { const w = familieWurzel(x.t.art); if (!gesehen.has(x.t.art)) { gesehen.add(x.t.art); meine.push(x.t); } }
+  const hatFamilie = (w) => kombiListe().some(x => familieWurzel(x.t.art) === w);
+  const wurzeln = MONSTER.filter(m => familieWurzel(m.id) === m.id).map(m => m.id);
+  const zeilen = meine.map(t => {
+    const partner = wurzeln.filter(w => kombiPasst(t, { art: w }));
+    const da = partner.filter(hatFamilie), fehlt = partner.filter(w => !hatFamilie(w));
+    const bildchen = (w, hat) => { const kennt = stand.dex.includes(w);
+      return `<span title="${kennt ? monsterMit(w).name : "???"}" style="display:inline-block;text-align:center;width:58px;font-size:10px;vertical-align:top;${hat ? "" : "opacity:.45"}">
+        ${monsterBild(w, "mittel", kennt ? "" : "unbekannt").replace('class="', 'style="width:42px;height:42px" class="')}<br>${hat ? "✅ " : ""}${kennt ? monsterMit(w).name : hat ? "" : "<i>fehlt</i>"}${kennt && !hat ? "<br><i>fehlt</i>" : ""}</span>`; };
+    return `<div class="technik" style="text-align:left;display:flex;gap:10px;align-items:flex-start">
+      <div style="text-align:center;min-width:80px">${monsterBildVon(t)}<br><b>${art(t).name}</b><br>${typBadge(art(t).typ)}</div>
+      <div><div class="typ">passt zu ${passtZuTyp(art(t).typ).map(typBadge).join(" ")} · ✅ ${da.length} hast du · ${fehlt.length} fehlen dir</div>
+      <div>${[...da.map(w => bildchen(w, true)), ...fehlt.map(w => bildchen(w, false))].join("") || "<i>keine</i>"}</div></div></div>`;
+  });
+  oeffneFenster(`<h2>⚡ Was passt zusammen?</h2>${reiter}
+    <p class="klein">Kombinieren geht nur, wenn die Typen zusammenpassen und die Monster nicht aus derselben Familie sind.
+      Bunt mit ✅ = hast du (Team oder Lager). Blass = fehlt dir noch. Grauer Schatten = noch nie gesehen. Es zählt die ganze Familie (alle Entwicklungen).</p>
+    <h3>Deine Monster</h3>${zeilen.join("") || "<p>Du hast noch keine Monster.</p>"}
+    <h3>Diese Typen passen zusammen</h3><div style="text-align:left">${tabelle}</div>${weiterKnopf}`);
+}
+document.getElementById("ruestungKnopf").onclick = () => { if (stand.starter) zeigeRuestungen(); };
 const kombiListe = () => [...stand.team.map((t, i) => ({ t, wo: "t" + i })), ...stand.lager.map((t, i) => ({ t, wo: "l" + i }))];
 const kombiMonster = (wo) => (wo[0] === "t" ? stand.team : stand.lager)[+wo.slice(1)];
 const hatWerkzeugEnde = (id) => [...stand.team, ...stand.lager].some(t => t.art === id);
@@ -13901,8 +15203,8 @@ function entferneMonster(liste) { // liste = [{wo}] – aus Team/Lager nehmen, P
 }
 const restZeit = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)} Min. ${s % 60} Sek.`; };
 function kombiKarte(t, klick, aus = false) {
-  return `<button ${aus ? "disabled" : ""} onclick="${klick}">${monsterBild(t.art)}<br>${art(t).name}
-    <div class="typ">Stufe ${t.stufe}${t.stark ? ` · ✨+${t.stark}` : ""}</div></button>`;
+  return `<button ${aus ? "disabled" : ""} onclick="${klick}">${monsterBildVon(t)}<br>${art(t).name}
+    <div class="typ">${art(t).typ} · Stufe ${t.stufe}${t.stark ? ` · ✨+${t.stark}` : ""}</div></button>`;
 }
 function zeigeKombi() {
   const k = stand.kombi;
@@ -13910,10 +15212,10 @@ function zeigeKombi() {
     const rest = k.fertig - Date.now();
     if (rest > 0) {
       oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2><p>Die Maschine brummt und blitzt … <b>${k.ultra ? "Der Werkzeugtitan" : art(k.ergebnis).name}</b> wird gerade gebaut.</p>
-        <div>${monsterBild(k.ergebnis.art, "gross")}</div><p>⏳ Noch <b>${restZeit(rest)}</b>. Komm später wieder!</p>${weiterKnopf}`);
+        <div>${monsterBildVon(k.ergebnis, "gross")}</div><p>⏳ Noch <b>${restZeit(rest)}</b>. Komm später wieder!</p>${weiterKnopf}`);
       return;
     }
-    oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2><p>🔔 Pling! Die Maschine ist fertig!</p><div>${monsterBild(k.ergebnis.art, "gross")}</div>
+    oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2><p>🔔 Pling! Die Maschine ist fertig!</p><div>${monsterBildVon(k.ergebnis, "gross")}</div>
       <div class="aktionen"><button onclick="kombiAbholen()">🎁 Abholen</button></div>`);
     return;
   }
@@ -13922,25 +15224,27 @@ function zeigeKombi() {
       <div class="aktionen"><button onclick="ultraFrage()">🧰 Werkzeugtitan bauen</button></div>`
     : `<p class="klein">🧰 Werkzeugtitan: ${WERKZEUG_ENDEN.filter(hatWerkzeugEnde).length} von 7 Werkzeug-Endformen${stand.werkzeugkasten ? " · Werkzeugkasten ✔" : " · der Werkzeugkasten fehlt noch (bei der Windkanalhalle soll einer liegen …)"}</p>`;
   oeffneFenster(`<h2>⚡ Kombinier-Maschine</h2>
-    <p>Hier kannst du <b>zwei Monster zu einem</b> kombinieren. Das neue Monster sieht aus wie das <b>erste</b>, lernt die stärkste Attacke vom <b>zweiten</b> und wird stärker (✨ mehr Leben und mehr Schaden). Das zweite Monster ist danach weg. Die Maschine braucht <b>${KOMBI_ZEIT / 60000} Minuten</b>.</p>
+    <p>Hier kannst du <b>zwei Monster zu einem</b> kombinieren – aber nur, wenn ihre <b>Typen zusammenpassen</b> (z. B. Feuer + Drache) und sie nicht aus derselben Familie sind. Das neue Monster ist eine <b>Mischung aus beiden</b>, lernt die stärkste Attacke vom zweiten und wird stärker. Das zweite Monster ist danach weg. Die Maschine braucht <b>${KOMBI_ZEIT / 60000} Minuten</b>.</p>
+    <div class="aktionen"><button onclick="zeigeAufwertungen()">🛡️ Aufwertungen anbauen (${freieAufwertungen().length} frei)</button></div>
     ${ultra}
     ${liste.length < 2 ? "<p>Du brauchst mindestens 2 Monster.</p>" : `<p><b>Welches Monster soll bleiben (Aussehen)?</b></p>
-    <div class="auswahl">${liste.map(x => kombiKarte(x.t, `kombiWahl('${x.wo}')`)).join("")}</div>`}
+    <div class="auswahl">${liste.map(x => kombiKarte(x.t, `kombiWahl('${x.wo}')`, !liste.some(y => y !== x && kombiPasst(x.t, y.t)))).join("")}</div>
+    <p class="klein">Grau = du hast gerade kein passendes Monster dafür.</p>`}
     <div class="aktionen"><button onclick="schliesseFenster()">Zurück</button></div>`);
 }
 function kombiWahl(woA) {
   const a = kombiMonster(woA);
-  const andere = kombiListe().filter(x => x.wo !== woA);
+  const andere = kombiListe().filter(x => x.wo !== woA && kombiPasst(a, x.t));
   oeffneFenster(`<h2>⚡ ${art(a).name} kombinieren mit …</h2>
-    <p>Welches Monster gibt seine Kraft ab? <span class="klein">(Es ist danach weg.)</span></p>
-    <div class="auswahl">${andere.map(x => kombiKarte(x.t, `kombiVorschau('${woA}', '${x.wo}')`, x.wo[0] === "t" && woA[0] === "t" && stand.team.length <= 2)).join("")}</div>
+    <p>${art(a).typ} passt zu: <b>${passtZuTyp(art(a).typ).join(", ")}</b>. Welches Monster gibt seine Kraft ab? <span class="klein">(Es ist danach weg.)</span></p>
+    <div class="auswahl">${andere.length ? andere.map(x => kombiKarte(x.t, `kombiVorschau('${woA}', '${x.wo}')`, x.wo[0] === "t" && woA[0] === "t" && stand.team.length <= 2)).join("") : "<p>Du hast gerade kein passendes Monster.</p>"}</div>
     <p class="klein">Ein Monster muss immer in deinem Team bleiben.</p>
     <div class="aktionen"><button onclick="zeigeKombi()">Zurück</button></div>`);
 }
 function kombiVorschau(woA, woB) {
   const a = kombiMonster(woA), b = kombiMonster(woB), { neu, fremd } = kombiErgebnis(a, b);
   oeffneFenster(`<h2>⚡ Kombinieren?</h2>
-    <div>${monsterBild(a.art)} ➕ ${monsterBild(b.art)} ➡️ ${monsterBild(neu.art, "gross")}</div>
+    <div>${monsterBildVon(a)} ➕ ${monsterBildVon(b)} ➡️ ${monsterBildVon(neu, "gross")}</div>
     <p><b>${art(neu).name}</b> · Stufe ${neu.stufe} · ❤️ ${maxLeben(neu)} (vorher ${maxLeben(a)}) · ✨ +${neu.stark}</p>
     <p>${fremd ? `Lernt <b>${fremd.name}</b> von ${art(b).name}.` : `${art(b).name} hat keine neue Attacke für ${art(a).name}.`}<br>⚔️ ${neu.attacken.join(", ")}</p>
     <p class="klein">⏳ Dauert ${KOMBI_ZEIT / 60000} Minuten. ${art(b).name} ist danach weg.</p>
@@ -13948,7 +15252,7 @@ function kombiVorschau(woA, woB) {
 }
 function kombiStart(woA, woB) {
   const a = kombiMonster(woA), b = kombiMonster(woB);
-  if (!a || !b || stand.kombi) return;
+  if (!a || !b || stand.kombi || !kombiPasst(a, b)) return;
   const inTeam = [woA, woB].filter(w => w[0] === "t").length;
   if (stand.team.length - inTeam < 1) { zeigeMeldung("Ein Monster muss immer in deinem Team bleiben!"); return; }
   const { neu } = kombiErgebnis(a, b);
@@ -13981,7 +15285,7 @@ function kombiAbholen() {
   (insTeam ? stand.team : stand.lager).push(neu);
   if (!stand.dex.includes(neu.art)) stand.dex.push(neu.art);
   stand.kombi = null; speichere(); aktualisiereHud();
-  oeffneFenster(`<h2>${k.ultra ? "🧰 Der Werkzeugtitan ist erwacht!" : "⚡ Fertig kombiniert!"}</h2><div>${monsterBild(neu.art, "gross")}</div>
+  oeffneFenster(`<h2>${k.ultra ? "🧰 Der Werkzeugtitan ist erwacht!" : "⚡ Fertig kombiniert!"}</h2><div>${monsterBildVon(neu, "gross")}</div>
     <p><b>${art(neu).name}</b> (Stufe ${neu.stufe})${neu.stark ? ` · ✨ +${neu.stark}` : ""} ${insTeam ? "ist jetzt in deinem Team." : "ist im Lager, weil dein Team voll ist."}</p>${weiterKnopf}`);
 }
 // Der Werkzeugkasten: liegt bei der Windkanalhalle (nur einmal, bis man den Werkzeugtitan baut)
@@ -14024,6 +15328,414 @@ function zeichneWerkzeugkasten(kx, ky, kp, zeit, fx, fy) {
   R(2, 6, 12, 9, "#1d1d28"); R(3, 7, 10, 7, "#d32f2f"); R(3, 7, 10, 2, "#ef5350"); R(5, 3, 6, 4, "#1d1d28"); R(6, 4, 4, 2, "#d32f2f"); R(7, 10, 2, 2, "#ffd54f");
   const glanz = (Math.sin(zeit / 250) + 1) / 2; R(13, 3, 1, 3, `rgba(255,255,255,${glanz})`); R(12, 4, 3, 1, `rgba(255,255,255,${glanz})`);
   if (Math.abs(WERKZEUGKASTEN_PLATZ.tx - fx) <= 4 && Math.abs(WERKZEUGKASTEN_PLATZ.ty - fy) <= 4) beschrifte("🧰 Werkzeugkasten", x + kp / 2, y - 4 * u, "#c62828");
+}
+
+// =====================================================================
+// 10h) EIER: im hohen Gras finden oder aus einem Monsternest holen (erst die Mutter besiegen!)
+//      Ausbrüten kann man sie nur in der 🥚 Brutstation im KIT.
+// =====================================================================
+const EI_ARTEN = [ // von normal bis mythisch. zeit = Minuten zum Ausbrüten, stufe = so stark ist das Monster
+  { id: "normal",    name: "Normales Ei",        kurz: "Normal",        farbe: "#f3ead8", punkt: "#a1887f", zeit: 1,  stufe: 5 },
+  { id: "selten",    name: "Seltenes Ei",        kurz: "Selten",        farbe: "#a5d6a7", punkt: "#2e7d32", zeit: 2,  stufe: 8 },
+  { id: "super",     name: "Super seltenes Ei",  kurz: "Super selten",  farbe: "#90caf9", punkt: "#1565c0", zeit: 3,  stufe: 12 },
+  { id: "episch",    name: "Episches Ei",        kurz: "Episch",        farbe: "#ce93d8", punkt: "#6a1b9a", zeit: 5,  stufe: 18 },
+  { id: "legendaer", name: "Legendäres Ei",      kurz: "Legendär",      farbe: "#ffd54f", punkt: "#e65100", zeit: 8,  stufe: 35 },
+  { id: "mythisch",  name: "Mythisches Ei",      kurz: "Mythisch",      farbe: "#311b92", punkt: "#e040fb", zeit: 12, stufe: 45 },
+];
+const EI = Object.fromEntries(EI_ARTEN.map(e => [e.id, e]));
+const EI_EPISCH = [197, 86, 207, 216, 217, 222, 140, 69, 25, 10]; // besondere Monster für epische Eier
+function eiMonsterListe(id) { // welche Monster können aus diesem Ei schlüpfen? (immer die erste Stufe einer Familie)
+  const erste = MONSTER.filter(m => familieWurzel(m.id) === m.id && !m.legendaer && !m.nurEigene && !m.ausEi);
+  if (id === "normal") return erste.filter(m => m.selten >= 15).map(m => m.id);
+  if (id === "selten") return erste.filter(m => m.selten >= 8 && m.selten < 15).map(m => m.id);
+  if (id === "super") return erste.filter(m => m.selten >= 1 && m.selten < 8 && !EI_EPISCH.includes(m.id)).map(m => m.id);
+  if (id === "episch") return [...EI_EPISCH, 329, 331, 333]; // dazu die Ei-Küken (entwickeln sich später!)
+  if (id === "legendaer") return [157, 158, 315, 316, 317, 320, 321, 322, 323, 324];
+  return [318, 319, 325, 326, 327, 328]; // mythisch
+}
+function zufallsEi(gewichte) { // gewichte in der Reihenfolge von EI_ARTEN
+  let z = Math.random() * gewichte.reduce((s, g) => s + g, 0);
+  for (let i = 0; i < EI_ARTEN.length; i++) { z -= gewichte[i]; if (z <= 0 && gewichte[i] > 0) return EI_ARTEN[i].id; }
+  return EI_ARTEN[0].id;
+}
+stand.eier ||= [];   // Eier in deiner Tasche (z. B. ["selten", "normal"])
+stand.brut ||= [];   // in der Brutstation: { ei, art, fertig }
+stand.nester ||= {}; // Nest-id → wann es wieder ein Ei hat
+const BRUT_PLAETZE = 3;
+function bekommeEi(id, woher) {
+  stand.eier.push(id); speichere(); aktualisiereHud();
+  const e = EI[id];
+  return `${eiBild(id, 40)}<br>🥚 ${woher} <b style="color:${e.punkt}">${e.name}</b>! Bring es zur Brutstation im KIT, dort wird es ausgebrütet.`;
+}
+
+// --- Eier im hohen Gras: liegen gut versteckt herum, man sieht sie nur, wenn man nah dran ist
+const GRAS_EI_GEWICHTE = [62, 26, 9, 2.6, 0.35, 0.05];
+const grasEier = []; // { tx, ty, ei, geboren }
+let naechstesGrasEi = 0;
+function bewegeGrasEier(jetzt) {
+  if (!stand.starter || drinnen || sucheZuhause()) return;
+  for (let i = grasEier.length - 1; i >= 0; i--) { const g = grasEier[i];
+    if (Math.abs(g.tx - spieler.tx) > 24 || Math.abs(g.ty - spieler.ty) > 18 || jetzt - g.geboren > 150000) grasEier.splice(i, 1); }
+  if (jetzt < naechstesGrasEi) return;
+  naechstesGrasEi = jetzt + 6000;
+  if (grasEier.length >= 2 || Math.random() > 0.35) return;
+  for (let versuch = 0; versuch < 40; versuch++) {
+    const tx = spieler.tx + Math.round((Math.random() * 2 - 1) * 14), ty = spieler.ty + Math.round((Math.random() * 2 - 1) * 10);
+    if (Math.abs(tx - spieler.tx) < 3 && Math.abs(ty - spieler.ty) < 3) continue;
+    if (artBei(tx, ty) !== ART.GRAS || grasEier.some(g => g.tx === tx && g.ty === ty)) continue;
+    grasEier.push({ tx, ty, ei: zufallsEi(GRAS_EI_GEWICHTE), geboren: jetzt });
+    return;
+  }
+}
+
+// --- Monsternester: eine Mutter bewacht das Nest. Besiege sie, dann bekommst du ein Ei. Nach 20 Minuten liegt ein neues drin.
+const NEST_PAUSE = 20 * 60000;
+const MONSTERNESTER = [ // gewichte: normal, selten, super, episch, legendär, mythisch
+  { id: "nest_sws",    name: "Taubennest",       mutter: 10,  stufe: 14, lat: 49.0010, lon: 8.3905, gewichte: [0, 45, 40, 13, 2, 0] },
+  { id: "nest_west",   name: "Pfauennest",       mutter: 25,  stufe: 18, lat: 49.0070, lon: 8.3870, gewichte: [0, 40, 40, 16, 4, 0] },
+  { id: "nest_zoo",    name: "Drachennest im Zoo", mutter: 87, stufe: 24, lat: 49.0015, lon: 8.4030, gewichte: [0, 25, 40, 27, 7, 1] },
+  { id: "nest_stadt",  name: "Falkenhorst",      mutter: 213, stufe: 26, lat: 49.0075, lon: 8.4020, gewichte: [0, 20, 40, 30, 9, 1] },
+  { id: "nest_akad",   name: "Rabennest",        mutter: 62,  stufe: 30, lat: 49.0135, lon: 8.3890, gewichte: [0, 10, 35, 40, 13, 2] },
+  { id: "nest_schloss", name: "Phönixnest",      mutter: 56,  stufe: 36, lat: 49.0135, lon: 8.4020, gewichte: [0, 0, 30, 45, 21, 4] },
+  { id: "nest_kit",    name: "Donnernest",       mutter: 239, stufe: 42, lat: 49.0140, lon: 8.4140, gewichte: [0, 0, 20, 45, 28, 7] },
+  { id: "nest_stern",  name: "Sternennest",      mutter: 262, stufe: 50, lat: 49.0142, lon: 8.4178, gewichte: [0, 0, 0, 40, 42, 18] },
+];
+function nestPlatzBei(lat, lon) { // Nester liegen am liebsten im hohen Gras (oder wenigstens auf einer Wiese)
+  const m = zuMeter(lat, lon), mx = Math.floor(m.x / T), my = Math.floor(m.y / T);
+  for (const art of [ART.GRAS, ART.WIESE]) for (let r = 0; r < 30; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+    const tx = mx + dx, ty = my + dy;
+    if (artBei(tx, ty) === art && begehbar(tx, ty) && regionBei(tx, ty) >= 0 && npcBei(tx, ty) < 0 && !nebenBelegt.has(ty * KW + tx)) { nebenBelegt.add(ty * KW + tx); return { tx, ty }; }
+  }
+  return freierPlatzBei(lat, lon);
+}
+for (const n of MONSTERNESTER) n.platz = nestPlatzBei(n.lat, n.lon);
+const nestVoll = (n) => !(stand.nester[n.id] > Date.now());
+function pruefeEiFund() { // beim Laufen: ein Ei im Gras oder ein Nest?
+  const g = grasEier.findIndex(e => e.tx === spieler.tx && e.ty === spieler.ty);
+  if (g >= 0) {
+    const ei = grasEier.splice(g, 1)[0].ei;
+    stand.eier.push(ei); speichere(); aktualisiereHud(); // sofort sicher in der Tasche – die Enthüllung ist nur zum Spaß
+    eiEnthuellen(ei, "Du hast ein Ei im Gras gefunden!");
+    return true;
+  }
+  const n = MONSTERNESTER.find(n => n.platz && n.platz.tx === spieler.tx && n.platz.ty === spieler.ty);
+  if (!n) return false;
+  const mutter = monsterMit(n.mutter);
+  if (!nestVoll(n)) {
+    oeffneFenster(`<h2>🪺 ${n.name}</h2><p>Das Nest ist leer. In <b>${restZeit(stand.nester[n.id] - Date.now())}</b> liegt wieder ein Ei darin.</p>${weiterKnopf}`);
+    return true;
+  }
+  oeffneFenster(`<h2>🪺 ${n.name}</h2><div>${monsterBild(n.mutter, "gross")}</div>
+    <p>In dem Nest liegt ein Ei! Aber die Mutter <b>${mutter.name}</b> (Stufe ${n.stufe}) bewacht es und lässt dich nicht ran.</p>
+    <p class="klein">Besiege die Mutter, dann bekommst du das Ei. Fangen kannst du sie nicht. In diesem Nest gibt es: ${EI_ARTEN.filter((e, i) => n.gewichte[i] > 0).map(e => e.kurz).join(", ")}.</p>
+    <div class="aktionen"><button onclick="nestKampf('${n.id}')">⚔️ Kämpfen</button><button onclick="schliesseFenster()">Lieber nicht</button></div>`);
+  return true;
+}
+function nestKampf(id) {
+  const n = MONSTERNESTER.find(x => x.id === id);
+  if (!n || !nestVoll(n)) return;
+  starteKampf([neuesMonster(n.mutter, n.stufe)], null, `Die Mutter <b>${monsterMit(n.mutter).name}</b> (Stufe ${n.stufe}) verteidigt ihr Nest!`);
+  kampf.nest = id;
+}
+function nestBesiegt(id) { // nach dem Sieg gegen die Mutter
+  const n = MONSTERNESTER.find(x => x.id === id);
+  if (!n) return "";
+  stand.nester[id] = Date.now() + NEST_PAUSE;
+  const ei = zufallsEi(n.gewichte);
+  stand.eier.push(ei); eiNachKampf = ei; // nach dem Kampf wird enthüllt, was für ein Ei es ist
+  return "<br>🥚 Die Mutter flieht. Im Nest liegt ein Ei! Was für eins? Drück auf Weiter …";
+}
+
+// --- Die Brutstation im KIT
+function eiInBrut(i) { // ein Ei aus der Tasche in die Brutstation legen
+  const ei = stand.eier[i];
+  if (ei == null || stand.brut.length >= BRUT_PLAETZE) return;
+  stand.eier.splice(i, 1);
+  const liste = eiMonsterListe(ei);
+  stand.brut.push({ ei, art: liste[Math.floor(Math.random() * liste.length)], fertig: Date.now() + EI[ei].zeit * 60000 });
+  speichere(); aktualisiereHud(); zeigeBrut();
+}
+function brutAbholen(i) {
+  const b = stand.brut[i];
+  if (!b || b.fertig > Date.now()) return;
+  stand.brut.splice(i, 1);
+  const neu = neuesMonster(b.art, EI[b.ei].stufe), insTeam = stand.team.length < TEAM_MAX;
+  (insTeam ? stand.team : stand.lager).push(neu);
+  const neuImDex = !stand.dex.includes(b.art);
+  if (neuImDex) stand.dex.push(b.art);
+  speichere(); aktualisiereHud();
+  oeffneFenster(`<h2>🐣 Es schlüpft!</h2><div class="ei-schluepfen">${eiBild(b.ei, 70)}</div><div class="ei-baby">${monsterBild(b.art, "gross")}</div>
+    <p>Aus dem <b style="color:${EI[b.ei].punkt}">${EI[b.ei].name}</b> ist <b>${monsterMit(b.art).name}</b> (Stufe ${neu.stufe}) geschlüpft!${neuImDex ? " 📖 Neu im Monsterdex!" : ""}</p>
+    <p class="klein">${insTeam ? "Es ist jetzt in deinem Team." : "Es ist im Lager, weil dein Team voll ist."}</p>
+    <div class="aktionen"><button onclick="zeigeBrut()">Zurück zur Brutstation</button><button onclick="schliesseFenster()">Fertig</button></div>`);
+}
+function zeigeBrut() {
+  const jetzt = Date.now();
+  const plaetze = [];
+  for (let i = 0; i < BRUT_PLAETZE; i++) {
+    const b = stand.brut[i];
+    if (!b) { plaetze.push(`<div class="technik leer" style="text-align:center">🪹<br><span class="typ">frei</span></div>`); continue; }
+    const fertig = b.fertig <= jetzt;
+    plaetze.push(`<div class="technik" style="text-align:center"><div class="${fertig ? "ei-wackelt" : "ei-brut"}">${eiBild(b.ei, 46)}</div><b style="color:${EI[b.ei].punkt}">${EI[b.ei].kurz}</b><br>
+      ${fertig ? `<button onclick="brutAbholen(${i})">🐣 Schlüpfen!</button>` : `<span class="typ">⏳ noch ${restZeit(b.fertig - jetzt)}</span>`}</div>`);
+  }
+  const tasche = stand.eier.map((id, i) => `<button ${stand.brut.length >= BRUT_PLAETZE ? "disabled" : ""} onclick="eiInBrut(${i})">${eiBild(id, 34)}<br>
+    <b style="color:${EI[id].punkt}">${EI[id].kurz}</b><div class="typ">⏳ ${EI[id].zeit} Min.</div></button>`).join("");
+  oeffneFenster(`<h2>🥚 Brutstation</h2>
+    <p>Leg deine Eier in die warmen Brutplätze. Nach einer Weile schlüpft ein Monster! Je seltener das Ei, desto länger dauert es – und desto besser ist das Monster.</p>
+    <div style="display:grid;grid-template-columns:repeat(${BRUT_PLAETZE},1fr);gap:8px">${plaetze.join("")}</div>
+    <h3>Deine Eier (${stand.eier.length})</h3>
+    ${tasche ? `<div class="auswahl">${tasche}</div>${stand.brut.length >= BRUT_PLAETZE ? `<p class="klein">Alle Brutplätze sind belegt. Warte, bis ein Ei schlüpft.</p>` : ""}`
+      : "<p>Du hast gerade keine Eier. Such im hohen Gras oder besiege eine Nest-Mutter!</p>"}
+    ${weiterKnopf}`);
+}
+// Übersicht (Knopf oben): Eier in der Tasche, Brutstation und alle Nester
+function zeigeEier() {
+  const zaehl = (id) => stand.eier.filter(e => e === id).length;
+  const arten = EI_ARTEN.map(e => `<div class="technik" style="display:flex;gap:10px;align-items:center;text-align:left">${eiBild(e.id, 38)}
+    <div><b style="color:${e.punkt}">${e.name}</b> · du hast <b>${zaehl(e.id)}</b><div class="typ">⏳ ${e.zeit} Min. ausbrüten · schlüpft mit Stufe ${e.stufe}${e.id === "legendaer" ? " · legendäre Monster!" : e.id === "mythisch" ? " · mythische Monster!" : ""}</div></div></div>`).join("");
+  const nester = MONSTERNESTER.filter(n => n.platz).map(n => {
+    const offen = gebietFrei(regionBei(n.platz.tx, n.platz.ty));
+    return `<p>🪺 <b>${offen ? n.name : "???"}</b> ${imGebiet(regionBei(n.platz.tx, n.platz.ty))} · ${offen ? `Mutter: ${monsterMit(n.mutter).name} (St. ${n.stufe})` : ""}
+      ${nestVoll(n) ? " · 🥚 Ei liegt drin" : ` · leer, wieder in ${restZeit(stand.nester[n.id] - Date.now())}`}</p>`; }).join("");
+  const brut = stand.brut.map(b => `${eiBild(b.ei, 24)} ${b.fertig <= Date.now() ? "🐣 fertig!" : restZeit(b.fertig - Date.now())}`).join(" · ");
+  oeffneFenster(`<h2>🥚 Eier</h2>
+    <p class="klein">Eier findest du versteckt im <b>hohen Gras</b> oder in <b>Monsternestern</b> – da musst du erst die Mutter besiegen. Ausgebrütet werden sie in der <b>🥚 Brutstation im KIT</b>.</p>
+    ${stand.brut.length ? `<p>In der Brutstation: ${brut}</p>` : ""}
+    ${arten}<h3>Monsternester</h3>${nester}${weiterKnopf}`);
+}
+document.getElementById("eierKnopf").onclick = () => { if (stand.starter) zeigeEier(); };
+
+// --- Ei-Enthüllung (wie eine Überraschungs-Kiste): erst ein graues ?-Ei, bei jedem Tippen steigt es eine Stufe auf
+let eiNachKampf = null, enthuellung = null;
+const RAETSEL_EI = { id: "raetsel", name: "???", farbe: "#bdbdbd", punkt: "#757575" };
+function eiEnthuellen(id, titel) {
+  enthuellung = { ziel: EI_ARTEN.findIndex(e => e.id === id), stufe: -1, fertig: false, titel };
+  oeffneFenster(`<h2>🥚 ${titel}</h2><div id="eiBuehne"></div>`);
+  zeigeEnthuellung();
+}
+function eiTippen() {
+  const e = enthuellung;
+  if (!e || e.fertig) return;
+  if (e.stufe < e.ziel) e.stufe++; // eine Stufe höher!
+  else e.fertig = true;            // höher geht es nicht: das ist dein Ei!
+  zeigeEnthuellung();
+}
+function zeigeEnthuellung() {
+  const e = enthuellung, buehne = document.getElementById("eiBuehne");
+  if (!e || !buehne) return;
+  const ei = e.stufe < 0 ? RAETSEL_EI : EI_ARTEN[e.stufe];
+  const leiste = EI_ARTEN.map((a, i) => `<span class="ei-rang ${i <= e.stufe ? "an" : ""}" style="--f:${a.punkt}">${i <= e.stufe ? a.kurz : "?"}</span>`).join("");
+  const text = e.fertig ? `Es ist ein <b style="color:${ei.punkt}">${ei.name}</b>! Bring es zur 🥚 Brutstation im KIT.`
+    : e.stufe < 0 ? "Was für ein Ei ist das? <b>Tipp drauf!</b>" : `<b style="color:${ei.punkt};font-size:1.4em">${ei.kurz.toUpperCase()}!</b><br>Tipp noch mal – vielleicht wird es noch besser …`;
+  buehne.innerHTML = `
+    <button class="ei-knopf ${e.fertig ? "ei-fertig" : e.stufe >= 0 ? "ei-hoch" : "ei-wartet"} ${e.stufe >= 3 ? "ei-stark" : ""}" style="--f:${ei.punkt};--h:${ei.farbe}" onclick="eiTippen()" ${e.fertig ? "disabled" : ""}>
+      <span class="ei-strahlen"></span><img src="${eiBildURL(ei.id)}" alt=""></button>
+    <div class="ei-leiste">${leiste}</div><p>${text}</p>
+    ${e.fertig ? `<div class="aktionen"><button onclick="schliesseFenster()">Super!</button>${NPCS.some(n => n.brut && Math.abs(n.tx - spieler.tx) < 4 && Math.abs(n.ty - spieler.ty) < 4) ? `<button onclick="zeigeBrut()">🥚 Zur Brutstation</button>` : ""}</div>` : ""}`;
+}
+
+// --- Ei-Bilder (für Fenster) und Eier auf der Karte
+const _eiBilder = {};
+function eiBildURL(id) {
+  if (_eiBilder[id]) return _eiBilder[id];
+  const e = id === "raetsel" ? RAETSEL_EI : EI[id], c = document.createElement("canvas"); c.width = 16; c.height = 20;
+  const k = c.getContext("2d"); malEi(k, 0, 0, 1, e, 0);
+  return (_eiBilder[id] = c.toDataURL());
+}
+function eiBild(id, groesse = 32) { return `<img src="${eiBildURL(id)}" alt="" style="width:${groesse * 0.8}px;height:${groesse}px;image-rendering:pixelated">`; }
+function malEi(k, x, y, u, e, zeit) { // ein Pixel-Ei, 16 x 20
+  const reihen = [[6, 4], [4, 8], [3, 10], [2, 12], [2, 12], [1, 14], [1, 14], [1, 14], [0, 16], [0, 16], [0, 16], [0, 16], [0, 16], [0, 16], [1, 14], [1, 14], [2, 12], [3, 10], [5, 6]];
+  const R = (px, py, w, h, f) => { k.fillStyle = f; k.fillRect(x + px * u, y + py * u, w * u, h * u); };
+  reihen.forEach(([a, w], i) => R(a, i + 1, w, 1, "#1d1d28"));
+  reihen.forEach(([a, w], i) => { if (i > 0 && i < reihen.length - 1 && w > 2) R(a + 1, i + 1, w - 2, 1, e.farbe); });
+  if (e.id === "raetsel") { // ein Fragezeichen statt Punkten
+    R(6, 5, 4, 1, "#424242"); R(10, 6, 1, 3, "#424242"); R(5, 6, 1, 2, "#424242"); R(8, 9, 2, 1, "#424242"); R(7, 10, 1, 3, "#424242"); R(7, 15, 1, 2, "#424242");
+    R(4, 4, 2, 3, "rgba(255,255,255,.7)"); return;
+  }
+  if (e.id === "mythisch") { const f = ["#e040fb", "#40c4ff", "#69f0ae", "#ffd740"]; for (let i = 0; i < 4; i++) R(3 + i * 2.5, 8 + (i % 2) * 5, 2, 2, f[(i + Math.floor(zeit / 300)) % 4]); }
+  else for (const [px, py] of [[5, 6], [10, 9], [4, 13], [9, 15], [12, 13]]) R(px, py, 2, 2, e.punkt);
+  R(4, 4, 2, 3, "rgba(255,255,255,.7)"); // Glanz
+  if (e.id === "legendaer" || e.id === "mythisch" || e.id === "episch") { // funkelt
+    const g = (Math.sin(zeit / 200) + 1) / 2; R(14, 2, 1, 3, `rgba(255,255,255,${g})`); R(13, 3, 3, 1, `rgba(255,255,255,${g})`);
+  }
+}
+function zeichneEier(kx, ky, kp, zeit, fx, fy) {
+  const u = ZOOM * 0.6;
+  for (const g of grasEier) {
+    const x = g.tx * kp - kx, y = g.ty * kp - ky;
+    if (x < -kp || y < -kp || x > canvas.width || y > canvas.height) continue;
+    const nah = Math.abs(g.tx - spieler.tx) <= 4 && Math.abs(g.ty - spieler.ty) <= 4;
+    ctx.globalAlpha = nah ? 1 : 0.55; // von weitem sieht man im Gras nur ein bisschen
+    malEi(ctx, x + kp / 2 - 8 * u, y + kp - 21 * u + Math.sin(zeit / 250 + g.tx) * u, u, RAETSEL_EI, zeit); // geheim: welche Seltenheit, siehst du erst beim Aufheben
+    ctx.globalAlpha = 1;
+  }
+  for (const n of MONSTERNESTER) {
+    if (!n.platz) continue;
+    const x = n.platz.tx * kp - kx, y = n.platz.ty * kp - ky;
+    if (x < -kp * 2 || y < -kp * 2 || x > canvas.width + kp || y > canvas.height + kp) continue;
+    const v = ZOOM, R = (px, py, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x + px * v, y + py * v, w * v, h * v); };
+    R(-1, 9, 18, 6, "#1d1d28"); R(0, 10, 16, 4, "#8d6e63"); R(1, 9, 14, 2, "#a1887f"); // Nest aus Zweigen
+    for (let i = 0; i < 6; i++) R(i * 3, 11 + (i % 2), 2, 1, "#5d4037");
+    if (nestVoll(n)) malEi(ctx, x + 4 * v, y + 1 * v, v * 0.5, RAETSEL_EI, zeit);
+    if (Math.abs(n.platz.tx - fx) <= 5 && Math.abs(n.platz.ty - fy) <= 5) beschrifte("🪺 " + n.name, x + kp / 2, y - 2 * v, "#6d4c41");
+  }
+}
+function zeichneBrutstation(x, y, zeit) { // warmer Kasten mit Glaskuppel und Eiern darin
+  const u = ZOOM, R = (px, py, w, h, f) => { ctx.fillStyle = f; ctx.fillRect(x + px * u, y + py * u, w * u, h * u); };
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(x + 8 * u, y + 15 * u, 11 * u, 3 * u, 0, 0, Math.PI * 2); ctx.fill();
+  R(-3, 6, 22, 10, "#1d1d28"); R(-2, 7, 20, 8, "#ff8a65"); R(-2, 7, 20, 2, "#ffab91"); R(-2, 13, 20, 2, "#d84315");
+  R(-1, -6, 18, 13, "#1d1d28"); R(0, -5, 16, 12, "rgba(255,243,224,.85)"); R(1, -4, 3, 6, "rgba(255,255,255,.8)");
+  const warm = (Math.sin(zeit / 400) + 1) / 2; R(0, 4, 16, 3, `rgba(255,152,0,${0.25 + warm * 0.35})`);
+  stand.brut.forEach((b, i) => malEi(ctx, x + (1 + i * 5) * u, y - 2 * u, u * 0.3, EI[b.ei], zeit));
+  for (const lx of [1, 7, 13]) R(lx, 10, 2, 2, stand.brut.some(b => b.fertig <= Date.now()) && Math.floor(zeit / 300) % 2 ? "#76ff03" : "#ffeb3b");
+}
+
+// =====================================================================
+// 10i) GEBIETS-GESCHICHTEN: Zoostadt, Innenstadt und Akademieviertel bekommen je ein eigenes Abenteuer.
+//      Ablauf: Auftraggeber ansprechen → 3 Aufgaben (wilde Ausreißer besiegen oder Hinweise finden) → Boss → Belohnung
+// =====================================================================
+const GEBIET_STORIES = [
+  { id: "zoo", region: 2, titel: "🦁 Der Ausbruch im Zoo", geber: "gs_zoo_wiesel", boss: "gs_zoo_krallmann", art: "wild", symbol: "🐾", wort: "Ausreißer", mehrzahl: "Ausreißern",
+    intro: "Oh nein, oh nein! Heute Nacht hat jemand die Gehege aufgeschlossen! <b>Drei Zoo-Monster</b> sind ausgebüxt und rennen jetzt durch die Zoostadt. Bitte finde sie und besiege sie – dann sind sie müde genug, dass wir sie zurück in ihr Gehege bringen können. Achte auf die Pfotenspuren 🐾!",
+    schritte: [
+      { monster: 102, stufe: 22, lat: 49.00300, lon: 8.39750, ort: "bei der Festhalle", text: "Da ist das ausgebüxte <b>Mähnenjunge</b>! Es versteckt sich hinter einem Busch und brüllt dich an." },
+      { monster: 108, stufe: 23, lat: 49.00400, lon: 8.40500, ort: "am Rand der Zoostadt im Osten", text: "Brrr! Das ausgebüxte <b>Eisbärchen</b> sitzt mitten im Weg und will nicht zurück ins Gehege." },
+      { monster: 122, stufe: 24, lat: 49.00120, lon: 8.40600, ort: "im Süden beim Lauterberg", text: "Schnapp! Der ausgebüxte <b>Krokodrache</b> faucht dich an!" }],
+    nachSchritten: "Alle drei Ausreißer sind zurück! Aber wer hat die Gehege aufgeschlossen? Ein Besucher hat einen Mann mit einem großen Netz gesehen – oben im <b>Nordwesten der Zoostadt</b>!",
+    ende: "Krallmann ist weg und alle Monster sind sicher! Als Dank bekommst du etwas ganz Besonderes aus unserem Brutkasten: ein <b>Legendäres Ei</b>! Und 600 Münzen.",
+    ei: "legendaer", muenzen: 600 },
+  { id: "stadt", region: 3, titel: "🗝️ Der gestohlene Stadtschlüssel", geber: "gs_stadt_faecher", boss: "gs_stadt_elster", art: "hinweis", symbol: "🔍", wort: "Hinweis", mehrzahl: "Hinweisen",
+    intro: "Eine Katastrophe! Der <b>goldene Stadtschlüssel</b> von Karlsruhe ist gestohlen worden – mitten aus dem Rathaus! Ohne ihn können wir kein Stadtfest feiern. Der Dieb hat bestimmt Spuren hinterlassen. Such nach <b>drei Hinweisen</b> 🔍 in der Innenstadt!",
+    schritte: [
+      { lat: 49.00600, lon: 8.39900, ort: "im Westen der Innenstadt", text: "🪶 Eine schwarz-weiße <b>Elsterfeder</b>! Der Dieb hat also ein Vogel-Monster dabei …" },
+      { lat: 49.00750, lon: 8.40600, ort: "im Osten der Innenstadt", text: "👣 <b>Fußspuren</b> mit glitzerndem Goldstaub! Sie führen nach Westen …" },
+      { lat: 49.00500, lon: 8.40300, ort: "im Süden der Innenstadt", text: "📜 Ein <b>Zettel</b>: „Versteck für die Beute: das alte Dach im Nordwesten. Gezeichnet: E.“" }],
+    nachSchritten: "Feder, Goldstaub-Spuren und ein Zettel mit „E.“ – das muss der berüchtigte <b>Meisterdieb Elster</b> sein! Er versteckt sich im <b>Nordwesten der Innenstadt</b>.",
+    ende: "Der goldene Stadtschlüssel ist zurück! Das Stadtfest ist gerettet. Als Dank schenkt dir die Stadt 800 Münzen – und ein <b>Legendäres Ei</b> aus dem Rathausgarten!",
+    ei: "legendaer", muenzen: 800 },
+  { id: "akad", region: 4, titel: "🎨 Die lebendigen Bilder", geber: "gs_akad_palette", boss: "gs_akad_pinselbart", art: "wild", symbol: "🖌️", wort: "Bild-Monster", mehrzahl: "Bild-Monstern",
+    intro: "Hilfe! In der Kunstakademie sind heute Nacht <b>drei Bilder lebendig geworden</b>! Die gemalten Monster sind aus den Rahmen gesprungen und kleckern jetzt das ganze Viertel voll. Besiege sie, dann flutschen sie zurück ins Bild. Achte auf die Farbkleckse 🖌️!",
+    schritte: [
+      { monster: 182, stufe: 28, lat: 49.01050, lon: 8.38700, ort: "im Südwesten vom Akademieviertel", text: "Ein gemaltes <b>Graffitix</b> sprüht bunte Farbe an eine Wand!" },
+      { monster: 48, stufe: 29, lat: 49.01380, lon: 8.38800, ort: "im Norden vom Akademieviertel", text: "Ein gemaltes <b>Farbchamäleon</b> wechselt wild seine Farben!" },
+      { monster: 207, stufe: 30, lat: 49.01400, lon: 8.39350, ort: "im Osten vom Akademieviertel", text: "Ein gemalter <b>Krakeldrache</b> kritzelt mit seinem Schwanz Linien in die Luft!" }],
+    nachSchritten: "Alle drei Bilder hängen wieder an der Wand. Aber wer hat sie lebendig gemacht? Ein Student hat einen Mann mit einem <b>leuchtenden Pinsel</b> gesehen – im <b>Südosten vom Akademieviertel</b>!",
+    ende: "Der Zauberpinsel ist zerbrochen und die Bilder sind wieder ganz normal! Als Dank bekommst du 1000 Münzen und etwas, das sonst fast niemand hat: ein <b>Mythisches Ei</b>!",
+    ei: "mythisch", muenzen: 1000 },
+];
+stand.gebietStory ||= {};
+for (const g of GEBIET_STORIES) { stand.gebietStory[g.id] ||= { start: false, erledigt: [], fertig: false }; for (const s of g.schritte) s.platz = freierPlatzBei(s.lat, s.lon); }
+for (const g of GEBIET_STORIES) for (const s of g.schritte) if (s.monster && typeof Image !== "undefined") monsterImg(s.monster); // Bilder schon mal laden
+const gsVon = (id) => GEBIET_STORIES.find(g => g.id === id);
+const gsStand = (g) => stand.gebietStory[g.id];
+const gsSchritteFertig = (g) => gsStand(g).erledigt.length >= g.schritte.length;
+const gsBossBereit = (g) => gsStand(g).start && gsSchritteFertig(g);
+let gsKampf = null; // { id, i } – gerade ein Kampf gegen einen Ausreißer
+function gsFenster(npc, text, extra = "") {
+  oeffneFenster(`<div>${npcBild(npc)}</div><h2>${npc.name}</h2><p>${text}</p>${extra}${extra.includes("aktionen") ? "" : weiterKnopf}`);
+}
+function gsTipp(g) {
+  const s = gsStand(g);
+  if (!gsSchritteFertig(g)) return `Du hast schon <b>${s.erledigt.length} von ${g.schritte.length}</b> ${g.mehrzahl} geschafft. Such noch ` +
+    g.schritte.filter((x, i) => !s.erledigt.includes(i)).map(x => x.ort).join(" und ") + ` (${g.symbol})!`;
+  if (!stand.besiegt[g.boss]) return g.nachSchritten;
+  return "Du hast es geschafft! Komm, ich habe eine Belohnung für dich!";
+}
+function gsGeberGespraech(npc) {
+  const g = gsVon(npc.gebietGeber), s = gsStand(g);
+  if (s.fertig) { gsFenster(npc, `„${npc.text}“`); return; }
+  if (!s.start) {
+    s.start = true; speichere();
+    gsFenster(npc, `„${g.intro}“`, `<p class="klein">📖 Neue Geschichte: <b>${g.titel}</b></p>`);
+    return;
+  }
+  if (stand.besiegt[g.boss]) {
+    s.fertig = true; stand.muenzen += g.muenzen; stand.eier.push(g.ei); speichere(); aktualisiereHud();
+    gsFenster(npc, `„${g.ende}“`, `<p class="klein">✅ Geschichte geschafft: <b>${g.titel}</b></p>
+      <div class="aktionen"><button onclick="eiEnthuellen('${g.ei}', 'Ein Geschenk für dich!')">🥚 Ei auspacken</button></div>`);
+    return;
+  }
+  gsFenster(npc, `„${gsTipp(g)}“`);
+}
+function gsBossGespraech(npc) {
+  const g = gsVon(npc.gebietBoss);
+  if (stand.besiegt[npc.id]) { gsFenster(npc, `„${npc.nachher}“`); return; }
+  if (!gsBossBereit(g)) { gsFenster(npc, "„Was guckst du so? Ich stehe hier nur ganz zufällig herum. Geh weiter!“"); return; }
+  trainerHerausforderung(npc);
+}
+// Beim Laufen: bist du auf einer Aufgaben-Stelle?
+function pruefeGebietStory() {
+  for (const g of GEBIET_STORIES) {
+    const s = gsStand(g);
+    if (!s.start || s.fertig) continue;
+    const i = g.schritte.findIndex((x, k) => x.platz && x.platz.tx === spieler.tx && x.platz.ty === spieler.ty && !s.erledigt.includes(k));
+    if (i < 0) continue;
+    const x = g.schritte[i];
+    if (g.art === "hinweis") {
+      s.erledigt.push(i); speichere();
+      oeffneFenster(`<h2>🔍 Ein Hinweis! (${s.erledigt.length}/${g.schritte.length})</h2><p>${x.text}</p>
+        ${gsSchritteFertig(g) ? `<p class="klein">Alle Hinweise gefunden! Erzähl es ${NPCS.find(n => n.id === g.geber).name}.</p>` : ""}${weiterKnopf}`);
+    } else {
+      oeffneFenster(`<h2>${g.symbol} ${g.titel}</h2><div>${monsterBild(x.monster, "gross")}</div><p>${x.text}</p>
+        <p class="klein">Besiege es, dann geht es zurück. Fangen kannst du es nicht – es gehört ja jemandem!</p>
+        <div class="aktionen"><button onclick="gsAusreisserKampf('${g.id}', ${i})">⚔️ Kämpfen</button><button onclick="schliesseFenster()">Später</button></div>`);
+    }
+    return true;
+  }
+  return false;
+}
+function gsAusreisserKampf(id, i) {
+  const g = gsVon(id), x = g.schritte[i];
+  starteKampf([neuesMonster(x.monster, x.stufe)], null, `${x.text.replace(/<[^>]*>/g, "")} (Stufe ${x.stufe})`);
+  kampf.nest = "gs"; // wie bei den Nestern: kein Fangen
+  gsKampf = { id, i };
+}
+function gsAusreisserBesiegt() { // nach dem Sieg im Kampf
+  if (!gsKampf) return "";
+  const g = gsVon(gsKampf.id), s = gsStand(g);
+  if (!s.erledigt.includes(gsKampf.i)) s.erledigt.push(gsKampf.i);
+  gsKampf = null;
+  return `<br>${g.symbol} Geschafft! (${s.erledigt.length}/${g.schritte.length})${gsSchritteFertig(g) ? ` Erzähl es ${NPCS.find(n => n.id === g.geber).name}!` : ""}`;
+}
+// Auf der Karte: Spuren bei den Aufgaben, das Monster selbst, und ein gelbes „!“ über dem, der als Nächstes dran ist
+function zeichneGebietStory(kx, ky, kp, zeit, fx, fy) {
+  const u = ZOOM;
+  for (const g of GEBIET_STORIES) {
+    const s = gsStand(g);
+    if (s.fertig) continue;
+    if (s.start) g.schritte.forEach((x, i) => {
+      if (!x.platz || s.erledigt.includes(i)) return;
+      const px = x.platz.tx * kp - kx, py = x.platz.ty * kp - ky;
+      if (px < -kp * 2 || py < -kp * 2 || px > canvas.width + kp || py > canvas.height + kp) return;
+      if (g.art === "wild") {
+        const b = monsterImg(x.monster), h = Math.abs(Math.sin(zeit / 200 + i)) * kp * 0.15;
+        if (b.complete) ctx.drawImage(b, px - kp * 0.1, py - kp * 0.25 - h, kp * 1.2, kp * 1.2);
+      } else { // ein Funkeln
+        const f = (Math.sin(zeit / 180 + i) + 1) / 2;
+        ctx.fillStyle = `rgba(255,215,64,${0.4 + f * 0.6})`; ctx.fillRect(px + 7 * u, py + 3 * u, 2 * u, 10 * u); ctx.fillRect(px + 3 * u, py + 7 * u, 10 * u, 2 * u);
+      }
+      if (Math.abs(x.platz.tx - fx) <= 5 && Math.abs(x.platz.ty - fy) <= 5) beschrifte(`${g.symbol} ${g.wort}`, px + kp / 2, py - 6 * u, "#6a1b9a");
+    });
+    const wer = !s.start || stand.besiegt[g.boss] ? g.geber : gsBossBereit(g) ? g.boss : null;
+    const npc = wer && NPCS.find(n => n.id === wer);
+    if (!npc || npc.tx == null || !gebietFrei(g.region)) continue;
+    const x = npc.tx * kp - kx, y = npc.ty * kp - ky;
+    if (x < -kp || y < -kp * 2 || x > canvas.width || y > canvas.height) continue;
+    const h = Math.abs(Math.sin(zeit / 250)) * 3 * u;
+    ctx.fillStyle = "#1d1d28"; ctx.fillRect(x + 5 * u, y - 18 * u - h, 6 * u, 11 * u);
+    ctx.fillStyle = "#ffd600"; ctx.fillRect(x + 6 * u, y - 17 * u - h, 4 * u, 6 * u); ctx.fillRect(x + 6 * u, y - 10 * u - h, 4 * u, 2 * u);
+  }
+}
+function gebietStoriesHtml() {
+  return GEBIET_STORIES.map(g => {
+    const s = gsStand(g), geber = NPCS.find(n => n.id === g.geber);
+    if (s.fertig) return `<p>✅ <b>${g.titel}</b></p>`;
+    if (!gebietFrei(g.region)) return `<p>🔒 <b>???</b><br><span class="klein">Irgendwo ${imGebiet(g.region)} braucht jemand deine Hilfe.</span></p>`;
+    if (!s.start) return `<p>❔ <b>${g.titel}</b><br><span class="klein">Sprich ${imGebiet(g.region)} mit ${geber.name}.</span></p>`;
+    return `<p>🔸 <b>${g.titel}</b><br><span class="klein">${gsTipp(g).replace(/<[^>]*>/g, "")}</span></p>`;
+  }).join("");
 }
 
 // Fortschritt für das Buch der Nebengeschichten
@@ -14304,6 +16016,8 @@ function zeigeHandyMenue() {
     <div class="menue-liste">
       ${k("partnerKnopf", p ? `⭐ ${art(p).name}` : "⭐ Partner")}
       ${k("dexKnopf", `📖 Monsterdex ${stand.dex.length}/${MONSTER.length}`)}
+      ${k("eierKnopf", `🥚 Eier ${stand.eier.length}`)}
+      ${k("ruestungKnopf", `🛡️ Rüstungen ${stand.aufwertungen.length}/${Object.keys(AUFWERTUNGEN).length}`)}
       ${k("taschenKnopf", `🎒 Tasche · 💰 ${stand.muenzen}`)}
       ${k("geschichteKnopf", "📜 Geschichte")}
       ${k("nebenKnopf", "🗺️ Nebengeschichten")}
